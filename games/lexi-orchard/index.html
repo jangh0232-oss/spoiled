@@ -1,0 +1,505 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Lexi Orchard</title><style>
+*{box-sizing:border-box} :root{color-scheme:dark;font-family:'Segoe UI',system-ui,-apple-system,BlinkMacSystemFont,'Malgun Gothic',sans-serif;--surface:#17242c;--ink:#f1f8f4;--muted:#9db5b2;--accent:#ffcf7b;--accent2:#82e0ca;--edge:#314652;--night:#081316}
+body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 15% 0,#243a3c,transparent 50%),radial-gradient(ellipse at 90% 45%,#33364a,transparent 60%),var(--night);color:var(--ink);font-size:16px}
+button{font:inherit;color:inherit;border:1px solid var(--edge);background:#1c303a;border-radius:12px;padding:10px 14px;cursor:pointer;touch-action:manipulation;transition:background .13s,transform .13s,border-color .13s}
+button:hover{background:#34505b;border-color:#6f9991}button:active{transform:scale(.97)}button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}button:disabled{opacity:.45;cursor:default;transform:none}
+button.primary{background:linear-gradient(125deg,var(--accent),#e5a25b);color:#172124;border-color:transparent;font-weight:800}
+main{max-width:890px;margin:auto;padding:clamp(14px,4vw,38px)}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent)}
+.brand{display:flex;align-items:center;gap:14px}.brandmark{width:50px;height:50px;border-radius:17px;background:linear-gradient(145deg,#d69d54,#836b4e);box-shadow:0 8px 20px #0006;display:grid;place-items:center;font-size:24px}
+h1{font-size:clamp(25px,5vw,42px);line-height:1.05;margin:3px 0;font-weight:850;letter-spacing:-1px}h2{font-size:clamp(19px,4vw,27px);margin:0 0 12px}p{margin:0;color:var(--muted);line-height:1.6}
+.panel{border:1px solid var(--edge);background:linear-gradient(145deg,#1c3037,#122128);border-radius:22px;padding:clamp(15px,4vw,24px);box-shadow:0 12px 30px #0003}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,245px);gap:16px;align-items:start}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 18px}
+.stat{padding:10px;border:1px solid var(--edge);border-radius:13px;background:#102229;min-width:0}.stat span{display:block;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:3px}
+.stat strong{font-size:clamp(17px,4vw,24px);font-variant-numeric:tabular-nums}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.levels{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}.levels button{padding:8px;min-width:44px;font-weight:bold}.levels button.active{border-color:var(--accent);color:var(--accent);background:#29342e}
+.status{min-height:55px;border:1px solid var(--edge);border-radius:13px;padding:12px;display:flex;align-items:center;margin:12px 0;font-size:14px;line-height:1.5;color:var(--accent2)}
+.progress{height:7px;background:#0c1c20;border-radius:99px;overflow:hidden;margin-top:15px}.progress div{height:100%;background:linear-gradient(90deg,#8ae0b6,var(--accent));width:0;transition:width .25s}
+footer{font-size:12px;color:var(--muted);margin-top:22px;text-align:center}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.brandmark{width:39px;height:39px;border-radius:12px;font-size:20px}.brand{gap:8px}.panel{border-radius:17px}.stats{margin:10px 0}.toolbar button{flex:1}.levels button{min-width:36px}.eyebrow{font-size:9px;letter-spacing:1.4px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+:root{--accent:#d1ed8b;--accent2:#b9e7d1;--night:#101b16;--edge:#3d5747}.brandmark{background:linear-gradient(140deg,#b4d78f,#4e8669);color:#183225}.panel{background:linear-gradient(145deg,#243b32,#182821)}.clue{border-radius:17px;border:1px solid #576d51;background:#263e33;padding:20px;min-height:110px}.clue p{color:#e1f1d2;font-size:17px;font-weight:600;margin:10px 0 0}.answer,.letters{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;margin:10px 0}.answer{min-height:60px;padding:5px}.answer button,.letters button{border-radius:10px;min-width:33px;min-height:44px;font-size:clamp(16px,4.4vw,23px);font-weight:800;padding:5px 8px;line-height:1.1}.answer button{background:#16281d;border:dashed 1px #739773;color:#dcf1bc;min-width:35px}.answer button.filled{background:#c5da93;color:#193325;border-style:solid}.letters button:not(:disabled){background:linear-gradient(145deg,#456e50,#325141);border-color:#86aa79;color:#f7f9d9}.letters button:disabled{visibility:hidden}.letters button:hover{background:#719a57;color:#12251a}.seeds{font-size:24px;letter-spacing:3px}
+@media(max-width:420px){.answer,.letters{gap:3px}.answer button,.letters button{min-width:27px;font-size:16px;padding:4px 5px}}
+
+/* Mobile QA revision: finger-sized actions, no horizontal page overflow. */
+header{min-width:0}.brand{min-width:0}.brand>div:last-child{min-width:0}
+main{padding-left:max(clamp(14px,4vw,38px),env(safe-area-inset-left));padding-right:max(clamp(14px,4vw,38px),env(safe-area-inset-right))}
+.layout>section,.layout>aside{min-width:0}
+header button,.toolbar button,.levels button{min-height:44px}
+header button{flex-shrink:0;min-width:44px}
+.toolbar button{min-width:44px}
+.levels button{min-width:44px}
+@media(max-width:360px){h1{font-size:24px}.brandmark{width:34px;height:34px;flex-shrink:0}.eyebrow{letter-spacing:.8px}}
+@media(hover:none){button:hover{background:#1c303a;border-color:var(--edge)}button.primary:hover{background:linear-gradient(125deg,var(--accent),#e5a25b);border-color:transparent}.levels button.active:hover{background:#29342e;border-color:var(--accent)}}
+
+/* Keep answer and character targets in clear ordered rows on mobile. */
+@media(max-width:680px){
+  .answer,.letters{display:grid;grid-template-columns:repeat(var(--tile-cols,5),minmax(44px,1fr));gap:6px;width:min(100%,calc(var(--tile-cols,5)*54px + 22px));margin:12px auto;padding:0;justify-content:center;min-height:44px}
+  .answer button,.letters button{min-width:44px;min-height:46px;width:100%;font-size:20px;padding:5px;line-height:1}
+}
+@media(max-width:355px){.answer,.letters{gap:4px;grid-template-columns:repeat(var(--tile-cols,5),minmax(44px,1fr));width:100%}.answer button,.letters button{min-width:44px}}
+@media(hover:none){.letters button:not(:disabled):hover{background:linear-gradient(145deg,#456e50,#325141);border-color:#86aa79;color:#f7f9d9}.answer button.filled:hover{background:#c5da93;color:#193325;border-color:#739773}}
+</style><style id="os-bridge-css">
+:root{--os-safe-top:0px;--os-safe-right:0px;--os-safe-bottom:0px;--os-safe-left:0px;}
+#osBoot{position:fixed;inset:0;z-index:9000;background:radial-gradient(circle at 50% 0%,#2b1b52 0%,#120b28 62%,#07050f 100%);display:flex;align-items:center;justify-content:center;padding:24px;color:#f7f2ff;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;}
+#osBoot.done{display:none;}
+.osBootCard{width:100%;max-width:300px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;}
+.osBootKicker{font-size:10.5px;font-weight:800;letter-spacing:.18em;color:#ffd166;}
+.osBootTitle{font-size:27px;font-weight:900;line-height:1.1;letter-spacing:-.02em;}
+.osBootBar{width:200px;max-width:100%;height:8px;border-radius:999px;background:#2a2154;overflow:hidden;}
+.osBootFill{height:100%;width:0%;background:linear-gradient(90deg,#ff9de0,#ffd166);transition:width .12s linear;}
+.osBootText{font-size:12px;color:#b9a8e0;font-weight:600;}
+.osBadges{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:2px 0 0;}
+.osBadge{font-size:10px;font-weight:700;line-height:1.35;color:#f3f6ff;background:rgba(15,22,44,.72);border:1px solid rgba(190,170,255,.45);border-radius:999px;padding:3px 9px;letter-spacing:.01em;display:inline-block;}
+#osPause{position:fixed;inset:0;z-index:9400;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(6,9,20,.74);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#f2f6ff;}
+#osPause.show{display:flex;}
+.osPauseCard{width:100%;max-width:320px;background:linear-gradient(180deg,#22335c,#121a33);border:2px solid rgba(150,170,255,.5);border-radius:22px;padding:20px 16px 16px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.55);}
+.osPauseTitle{margin:0;font-size:26px;font-weight:900;line-height:1.1;}
+.osPauseSub{margin:0 0 6px;font-size:13px;color:#c3d0ea;font-weight:600;}
+.osBtn{width:100%;min-height:48px;border-radius:15px;border:0;cursor:pointer;padding:8px 14px;font-size:18px;font-weight:800;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px;touch-action:manipulation;}
+.osBtnGold{background:linear-gradient(180deg,#ffe29a,#f5b700);color:#1b1b3a;box-shadow:0 4px 0 #9a6c00;}
+.osBtnGold:active{transform:translateY(3px);box-shadow:0 1px 0 #9a6c00;}
+.osBtnGhost{background:rgba(255,255,255,.08);color:#e6e9ff;border:2px solid rgba(150,170,255,.45);box-shadow:0 3px 0 rgba(8,10,24,.6);}
+.osBtnGhost:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(8,10,24,.6);}
+</style>
+<!-- ===== ONE store H5 Game SDK v1.2.0 bridge (official CDN, before game interaction) ===== -->
+<script type="module">
+import { createSDK } from "https://h5sdk.onestore.net/lib/v1.2.0/onestore-h5-sdk.min.js";
+
+/* ============================================================
+   ONE store H5 Game SDK bridge (v1.2.0) — IAA (interstitial + rewarded)
+   - 전면 광고 지면 ID: ONEconsole [수익화 > 인앱 광고] 발급 후 INTERSTITIAL_PLACEMENT_ID 교체
+   - 리워드 광고 지면 ID: 같은 화면에서 발급 후 REWARDED_PLACEMENT_ID 교체
+     (자리표시자 PLACEHOLDER_* 인 동안에는 광고 호출을 건너뛴다)
+   - 서버 없는 게임 → 리워드 보상 확인은 sdk.ads.getRewardStatusAsync(requestId) 로 조회
+   - (향후) 사업자 등록 후 IAP: window.__OS_HOST__.purchaseIap(key) 훅 참고
+   ============================================================ */
+var SDK_VERSION = "v1.2.0";
+var INTERSTITIAL_PLACEMENT_ID = "PLACEHOLDER_INTERSTITIAL_ID";
+var REWARDED_PLACEMENT_ID = "PLACEHOLDER_REWARDED_ID";
+var INTERSTITIAL_MIN_INTERVAL_MS = 45000;
+var REWARD_CHECK_INTERVAL_MS = 1500;
+var REWARD_CHECK_TIMEOUT_MS = 20000;
+var IAP_ENABLED = false; /* 사업자 등록 + ONEconsole 인앱 상품 등록 후 true */
+
+var sdk = null;
+var sdkInitialized = false;
+var interstitialSupported = false;
+var rewardedSupported = false;
+var rewardStatusSupported = false;
+var interstitialBusy = false;
+var rewardedBusy = false;
+var lastInterstitialAt = 0;
+
+var gameApi = null;
+var pendingCalls = [];
+var readyHooked = false;
+
+var causes = { sdk: false, back: false };
+var gamePaused = false;
+var pendingRingerSilent;
+
+function placementConfigured(id){
+  return typeof id === "string" && id.length > 0 &&
+    id !== "PLACEHOLDER_INTERSTITIAL_ID" && id !== "PLACEHOLDER_REWARDED_ID" &&
+    id.indexOf("PLACEHOLDER") !== 0;
+}
+
+function flushPending(){
+  if (!gameApi && window.__OS_GAME__) gameApi = window.__OS_GAME__;
+  if (!gameApi) return;
+  while (pendingCalls.length){
+    var fn = pendingCalls.shift();
+    try { fn(gameApi); } catch (e) { console.error("[onestore] game hook error", e); }
+  }
+}
+
+function withGame(fn){
+  if (!gameApi && window.__OS_GAME__) gameApi = window.__OS_GAME__;
+  if (gameApi){ try { fn(gameApi); } catch (e) { console.error("[onestore] game hook error", e); } return; }
+  pendingCalls.push(fn);
+  if (readyHooked) return;
+  readyHooked = true;
+  window.addEventListener("os:game-ready", flushPending);
+}
+
+function withGameSync(fn, fallback){
+  var g = gameApi || window.__OS_GAME__;
+  if (!g) return fallback;
+  try { return fn(g); } catch (e) { console.error("[onestore] game hook error", e); return fallback; }
+}
+
+/* ---------- boot / loading overlay ---------- */
+var bootEl = null, bootFill = null, pauseEl = null;
+function q(id){ return document.getElementById(id); }
+function hideBoot(){
+  if (bootEl) bootEl.classList.add("done");
+  try { document.documentElement.classList.add("os-ready"); } catch (e) {}
+}
+function setBootProgress(p){
+  if (bootFill) bootFill.style.width = Math.max(0, Math.min(100, Number(p) || 0)) + "%";
+}
+
+function applySafeArea(sa){
+  if (!sa) return;
+  var root = document.documentElement.style;
+  var keys = ["top", "right", "bottom", "left"];
+  for (var i = 0; i < keys.length; i++){
+    var v = Number(sa[keys[i]]);
+    if (!isFinite(v) || v < 0) v = 0;
+    root.setProperty("--os-safe-" + keys[i], Math.round(v) + "px");
+  }
+}
+
+/* ---------- pause / resume ---------- */
+function syncPause(){
+  var want = causes.sdk || causes.back;
+  if (want && !gamePaused){
+    gamePaused = true;
+    var reason = causes.back ? "back" : "sdk";
+    withGame(function(g){ if (typeof g.pause === "function") g.pause(reason); });
+  } else if (!want && gamePaused){
+    gamePaused = false;
+    var silent = pendingRingerSilent;
+    pendingRingerSilent = undefined;
+    withGame(function(g){ if (typeof g.resume === "function") g.resume(silent); });
+  }
+}
+function showPauseOverlay(){
+  causes.back = true;
+  if (pauseEl) pauseEl.classList.add("show");
+  syncPause();
+}
+function hidePauseOverlay(){
+  causes.back = false;
+  if (pauseEl) pauseEl.classList.remove("show");
+  syncPause();
+}
+function saveNow(){
+  withGame(function(g){ if (typeof g.saveProgress === "function") g.saveProgress(); });
+}
+
+/* ---------- interstitial (IAA) ---------- */
+function isInterstitialAvailable(){
+  return !!(sdk && sdkInitialized && interstitialSupported && placementConfigured(INTERSTITIAL_PLACEMENT_ID) && !interstitialBusy);
+}
+function preloadInterstitial(){
+  if (!(sdk && sdkInitialized && interstitialSupported && placementConfigured(INTERSTITIAL_PLACEMENT_ID))) return;
+  try { sdk.ads.loadInterstitial({ placementId: INTERSTITIAL_PLACEMENT_ID }); }
+  catch (e) { console.warn("[onestore] loadInterstitial error", e); }
+}
+function showInterstitial(){
+  return new Promise(function(resolve){
+    if (!(sdk && sdkInitialized && interstitialSupported && placementConfigured(INTERSTITIAL_PLACEMENT_ID))){ resolve({ shown: false, skipped: "unavailable" }); return; }
+    if (interstitialBusy){ resolve({ shown: false, skipped: "busy" }); return; }
+    var now = Date.now();
+    if (lastInterstitialAt && now - lastInterstitialAt < INTERSTITIAL_MIN_INTERVAL_MS){ resolve({ shown: false, skipped: "interval" }); return; }
+    interstitialBusy = true;
+    lastInterstitialAt = now;
+    var done = function(res){ interstitialBusy = false; preloadInterstitial(); resolve(res || { shown: false }); };
+    var p;
+    try { p = sdk.ads.showInterstitialAsync({ placementId: INTERSTITIAL_PLACEMENT_ID }); }
+    catch (e){ console.warn("[onestore] showInterstitialAsync threw", e); done({ shown: false, reason: "exception" }); return; }
+    Promise.resolve(p).then(function(r){
+      if (r && r.status === "completed"){ done({ shown: true }); return; }
+      var reason = r && r.reason ? r.reason : ((r && r.status) || "failed");
+      if (reason !== "no_fill") console.warn("[onestore] interstitial failed:", reason);
+      done({ shown: false, reason: reason });
+    }, function(e){
+      console.warn("[onestore] interstitial rejected", e && (e.reason || e.message || e));
+      done({ shown: false, reason: (e && e.reason) || "rejected" });
+    });
+  });
+}
+/* 게임이 광고 뒤에 할 일을 넘기면: 광고가 끝나든 실패하든 항상 콜백을 실행 */
+function runWithAd(cb){
+  if (typeof cb !== "function") return;
+  if (!isInterstitialAvailable()){ cb(); return; }
+  var settled = false;
+  var done = function(){ if (settled) return; settled = true; clearTimeout(guard); cb(); };
+  var guard = setTimeout(done, 45000);
+  try { showInterstitial().then(done, done); } catch (e) { done(); }
+}
+
+/* ---------- rewarded video (IAA, 보상형) ---------- */
+function isRewardedAvailable(){
+  return !!(sdk && sdkInitialized && rewardedSupported && placementConfigured(REWARDED_PLACEMENT_ID) && !rewardedBusy);
+}
+function preloadRewarded(){
+  if (!(sdk && sdkInitialized && rewardedSupported && placementConfigured(REWARDED_PLACEMENT_ID))) return;
+  try { sdk.ads.loadRewarded({ placementId: REWARDED_PLACEMENT_ID }); }
+  catch (e) { console.warn("[onestore] loadRewarded error", e); }
+}
+function makeRequestId(){
+  return "ll" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+}
+function checkRewardReceived(requestId){
+  /* 게임사 서버가 없는 게임: 광고 서버의 보상 수신 여부를 조회 (2초 간격, 최대 20초) */
+  if (!rewardStatusSupported) return Promise.resolve({ status: "received" });
+  var deadline = Date.now() + REWARD_CHECK_TIMEOUT_MS;
+  return new Promise(function(resolve){
+    function poll(){
+      sdk.ads.getRewardStatusAsync(requestId).then(function(r){
+        if (r && r.status === "received"){ resolve({ status: "received" }); return; }
+        if (r && r.status === "failed"){ resolve({ status: "failed", reason: r.reason || "reward_check_failed" }); return; }
+        if (Date.now() >= deadline){ resolve({ status: "failed", reason: "timeout" }); return; }
+        setTimeout(poll, REWARD_CHECK_INTERVAL_MS);
+      }).catch(function(e){ resolve({ status: "failed", reason: (e && e.reason) || "reward_check_error" }); });
+    }
+    poll();
+  });
+}
+function showRewarded(){
+  return new Promise(function(resolve){
+    if (!(sdk && sdkInitialized && rewardedSupported && placementConfigured(REWARDED_PLACEMENT_ID))){ resolve({ shown: false, status: "unavailable", skipped: "unavailable" }); return; }
+    if (rewardedBusy){ resolve({ shown: false, status: "busy", skipped: "busy" }); return; }
+    rewardedBusy = true;
+    var requestId = makeRequestId();
+    var done = function(res){ rewardedBusy = false; preloadRewarded(); resolve(res); };
+    var p;
+    try { p = sdk.ads.showRewardedAsync({ placementId: REWARDED_PLACEMENT_ID, requestId: requestId }); }
+    catch (e){ console.warn("[onestore] showRewardedAsync threw", e); done({ shown: false, status: "failed", reason: "exception" }); return; }
+    Promise.resolve(p).then(function(r){
+      if (!r || r.status !== "rewarded"){
+        var st = (r && r.status) || "failed";
+        if (st === "failed" && r && r.reason && r.reason !== "no_fill") console.warn("[onestore] rewarded failed:", r.reason);
+        done({ shown: false, status: st, reason: r && r.reason });
+        return;
+      }
+      checkRewardReceived((r && r.requestId) || requestId).then(function(chk){
+        if (chk.status === "received"){ done({ shown: true, status: "rewarded", requestId: (r && r.requestId) || requestId }); return; }
+        console.warn("[onestore] reward not confirmed:", chk.reason, requestId);
+        done({ shown: false, status: "failed", reason: chk.reason || "reward_not_received" });
+      });
+    }, function(e){
+      console.warn("[onestore] rewarded rejected", e && (e.reason || e.message || e));
+      done({ shown: false, status: "failed", reason: (e && e.reason) || "rejected" });
+    });
+  });
+}
+/* 리워드 결과(shown true/false)를 항상 콜백으로 전달한다. 보상 지급은 게임이 결정 */
+function runWithReward(cb){
+  if (typeof cb !== "function") return;
+  if (!isRewardedAvailable()){
+    cb({ shown: false, status: "unavailable", skipped: "unavailable" });
+    return;
+  }
+  var settled = false;
+  var done = function(res){ if (settled) return; settled = true; clearTimeout(guard); cb(res); };
+  var guard = setTimeout(function(){ done({ shown: false, status: "failed", reason: "timeout" }); }, 90000);
+  try { showRewarded().then(done, function(){ done({ shown: false, status: "failed", reason: "exception" }); }); }
+  catch (e) { done({ shown: false, status: "failed", reason: "exception" }); }
+}
+
+/* ---------- IAP hooks (사업자 등록 후 현금 상품: 스타터 팩 · VIP 패스) ----------
+   productId 는 ONEconsole [수익화 > 인앱 상품] 등록 후 교체한다.
+   - starterPack : ⚡2배 부스트 ×3 + 💎VIP 시크릿 1회 (1회성 소액 상품)
+   - vipPass     : 모든 인연의 VIP 시크릿 엔딩 + 부스트 상시 적용 (기간/영구 상품)
+--------------------------------------------------------------------- */
+var IAP_PRODUCTS = {
+  starterPack: { productId: "PLACEHOLDER_STARTER_PACK_ID", grants: { boostRuns: 3, vipUnlock: 1 } },
+  vipPass: { productId: "PLACEHOLDER_VIP_PASS_ID", grants: { vipPass: true } }
+};
+function isIapAvailable(){
+  return !!(IAP_ENABLED && sdk && sdkInitialized && sdk.iap && typeof sdk.iap.isSupported === "function" && sdk.iap.isSupported());
+}
+function purchaseIap(key){
+  return new Promise(function(resolve){
+    var prod = IAP_PRODUCTS[key];
+    if (!prod || !isIapAvailable()){ resolve({ ok: false, reason: "disabled" }); return; }
+    if (prod.productId.indexOf("PLACEHOLDER") === 0){ resolve({ ok: false, reason: "not_configured" }); return; }
+    try {
+      sdk.iap.purchase({ productId: prod.productId }).then(function(r){ resolve({ ok: true, result: r || null, grants: prod.grants }); },
+        function(e){ resolve({ ok: false, reason: (e && e.reason) || "purchase_failed" }); });
+    } catch (e) { resolve({ ok: false, reason: "exception" }); }
+  });
+}
+
+/* ---------- back button ---------- */
+function onBackPressed(){
+  var r = withGameSync(function(g){ return typeof g.onBack === "function" ? g.onBack() : undefined; }, undefined);
+  if (r === true) return true;
+  if (r === false) return false;
+  if (causes.back) return false;   /* 일시정지 화면이 이미 떠 있으면 앱의 종료 확인 팝업으로 */
+  showPauseOverlay();
+  return true;
+}
+
+window.__OS_HOST__ = {
+  sdkVersion: SDK_VERSION,
+  isInterstitialAvailable: isInterstitialAvailable,
+  showInterstitial: showInterstitial,
+  runWithAd: runWithAd,
+  isRewardedAvailable: isRewardedAvailable,
+  showRewarded: showRewarded,
+  runWithReward: runWithReward,
+  isIapAvailable: isIapAvailable,
+  purchaseIap: purchaseIap,
+  IAP_PRODUCTS: IAP_PRODUCTS,
+  onBack: onBackPressed,
+  simulatePause: function(){ causes.sdk = true; syncPause(); },
+  simulateResume: function(ringerSilent){ if (typeof ringerSilent === "boolean") pendingRingerSilent = ringerSilent; causes.sdk = false; syncPause(); },
+  setSafeArea: applySafeArea,
+  isPaused: function(){ return gamePaused; },
+  pauseOverlayShown: function(){ return !!(pauseEl && pauseEl.classList.contains("show")); },
+  _testSetPlacement: function(id){ INTERSTITIAL_PLACEMENT_ID = String(id || ""); },
+  _testSetRewardedPlacement: function(id){ REWARDED_PLACEMENT_ID = String(id || ""); },
+  _testResetAdClock: function(){ lastInterstitialAt = 0; interstitialBusy = false; rewardedBusy = false; }
+};
+
+/* ---------- 초기화 ---------- */
+bootEl = q("osBoot"); bootFill = q("osBootFill"); pauseEl = q("osPause");
+(function(){
+  var resumeBtn = q("osResumeBtn"), quitBtn = q("osQuitBtn");
+  if (resumeBtn) resumeBtn.addEventListener("click", function(){ hidePauseOverlay(); });
+  if (quitBtn) quitBtn.addEventListener("click", function(){
+    saveNow();
+    causes.back = false; if (pauseEl) pauseEl.classList.remove("show");
+    if (sdk && sdkInitialized){
+      try { sdk.quit(); } catch (e) { console.warn("[onestore] quit error", e); }
+      syncPause();
+    } else {
+      gamePaused = false; causes.sdk = false; causes.back = false;
+      try { location.reload(); } catch (e) {}
+    }
+  });
+})();
+
+try { sdk = createSDK(); }
+catch (e) { console.error("[onestore] createSDK failed", e); sdk = null; }
+
+if (sdk){
+  /* 리스너는 initializeAsync() 이전에 등록한다 */
+  sdk.on("pause", function(){ causes.sdk = true; saveNow(); syncPause(); });
+  sdk.on("resume", function(ev){
+    if (ev && typeof ev.ringerSilent === "boolean") pendingRingerSilent = ev.ringerSilent;
+    causes.sdk = false; syncPause();
+  });
+  sdk.on("exit", function(){ saveNow(); });
+  sdk.onBackPressed(function(){ return onBackPressed(); });
+
+  sdk.initializeAsync().then(function(info){
+    if (!info || info.err){
+      console.info("[onestore] SDK unavailable:", info && info.err);
+      hideBoot();
+      return;
+    }
+    sdkInitialized = true;
+    withGame(function(g){
+      if (info.playerId && typeof g.setPlayerId === "function") g.setPlayerId(info.playerId);
+      var lang = info.userLanguage || (info.locale ? String(info.locale).split("-")[0] : "");
+      if (lang && typeof g.applySdkLanguage === "function") g.applySdkLanguage(lang);
+    });
+    if (info.safeArea) applySafeArea(info.safeArea);
+    beginLoading();
+  }).catch(function(e){
+    console.error("[onestore] initializeAsync failed:", e && e.reason, e && e.message);
+    hideBoot();
+  });
+} else {
+  hideBoot();
+}
+
+function beginLoading(){
+  var started = false;
+  var deadline = Date.now() + 4000;
+  var timer = setInterval(function(){
+    if (started) return;
+    var p = 100;
+    try { p = gameApi && typeof gameApi.loadProgress === "function" ? gameApi.loadProgress() : 100; } catch (e) { p = 100; }
+    if (Date.now() > deadline) p = 100;
+    p = Math.max(0, Math.min(100, Math.round(p)));
+    try { sdk.setLoadingProgress(p); } catch (e) {}
+    setBootProgress(p);
+    if (p < 100) return;
+    started = true;
+    clearInterval(timer);
+    sdk.startGameAsync().then(function(){
+      try { interstitialSupported = !!(sdk.ads && sdk.ads.isSupported("interstitial")); }
+      catch (e) { interstitialSupported = false; }
+      try { rewardedSupported = !!(sdk.ads && sdk.ads.isSupported("rewarded")); }
+      catch (e) { rewardedSupported = false; }
+      try { rewardStatusSupported = !!(sdk.ads && sdk.ads.isSupported("getRewardStatus")); }
+      catch (e) { rewardStatusSupported = false; }
+      hideBoot();
+      preloadInterstitial();
+      preloadRewarded();
+    }).catch(function(e){
+      console.error("[onestore] startGameAsync failed:", e && e.reason, e && e.message);
+      hideBoot();
+    });
+  }, 100);
+}
+</script>
+</head>
+<body>
+<div id="osBoot" role="status" aria-live="polite">
+  <div class="osBootCard">
+    <div class="osBootKicker">HYUNGMIN GAMES · AI GAME</div>
+    <div class="osBootTitle">단어 과수원</div>
+    <div class="osBootBar"><div class="osBootFill" id="osBootFill"></div></div>
+    <div class="osBootText" id="osBootText">불러오는 중…</div>
+  </div>
+</div>
+<div id="osPause" role="dialog" aria-modal="true" aria-label="일시정지">
+  <div class="osPauseCard">
+    <div class="osBootKicker">PAUSED</div>
+    <h2 class="osPauseTitle">일시정지</h2>
+    <p class="osPauseSub">잠깐 쉬는 중이에요.</p>
+    <button id="osResumeBtn" class="osBtn osBtnGold" type="button">▶ 계속하기</button>
+    <button id="osQuitBtn" class="osBtn osBtnGhost" type="button">게임 종료</button>
+  </div>
+</div>
+<main><header><div class="brand"><div class="brandmark" aria-hidden="true">❧</div><div><div class="eyebrow">HYUNGMIN GAMES • WORD / LOGIC</div><h1 id="title">Lexi Orchard</h1></div></div><button id="language" aria-label="Switch language">EN</button></header>
+<div class="osBadges" id="osBadges"><span class="osBadge">이용등급: 전체이용가</span><span class="osBadge">AI 활용 제작 (AI Game)</span><span class="osBadge">무료 플레이 · 광고 포함</span></div>
+<div class="layout"><section class="panel" id="mainPanel"><h2 id="headline"></h2><p id="subtitle"></p><div class="stats"><div class="stat"><span id="labelLevel"></span><strong id="stage"></strong></div><div class="stat"><span id="labelLives"></span><strong id="lives"></strong></div><div class="stat"><span id="labelScore"></span><strong id="score"></strong></div></div><div class="clue"><div id="category" class="eyebrow"></div><p id="clue"></p></div><div class="answer" id="answer" role="group"></div><div class="letters" id="letters" role="group"></div><div class="toolbar"><button id="backspace"></button><button id="hint"></button><button id="check" class="primary"></button></div><div class="toolbar"><button id="restart"></button><button id="reward"></button><button id="next" class="primary" disabled></button></div><div class="status" role="status" aria-live="polite" id="status"></div><div class="progress" role="presentation"><div id="bar"></div></div></section>
+<aside class="panel"><div class="eyebrow" id="sideTitle"></div><div id="levels" class="levels"></div><h2 id="tipTitle"></h2><p id="instructions"></p><p id="best"></p><div class="toolbar"><button id="reset"></button></div></aside></div><footer id="footer"></footer></main>
+<script>'use strict';const GAME="lexi-orchard";
+const $=id=>document.getElementById(id);
+let keyPrefix=GAME;
+function safeGet(key,def){try{return JSON.parse(localStorage.getItem(keyPrefix+':'+key))??def}catch(_){return def}}
+function safeSet(key,val){try{localStorage.setItem(keyPrefix+':'+key,JSON.stringify(val))}catch(_){}}
+let lang=safeGet('lang','ko');if(!['ko','en'].includes(lang))lang='ko';
+function T(ko,en){return lang==='ko'?ko:en}
+function txt(id,ko,en){$(id).textContent=T(ko,en)}
+function setLang(){lang=lang==='ko'?'en':'ko';safeSet('lang',lang);if(typeof languageChanged==='function')languageChanged();else renderText();document.documentElement.lang=lang}
+$('language').addEventListener('click',setLang);
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function setStatus(message){$('status').textContent=message}
+function normalizeProgress(p,count){let u=(p&&Number.isInteger(p.unlocked))?Math.max(0,Math.min(p.unlocked,count-1)):0;let b={};if(p&&p.best&&typeof p.best==='object'){for(let [k,v] of Object.entries(p.best))if(/^\d+$/.test(k)&&+k<count&&Number.isFinite(v)&&v>=0)b[k]=v}return {unlocked:u,best:b}}
+function setProgress(p){$('bar').style.width=Math.max(0,Math.min(100,p))+'%'}
+function renderLevels(count,unlocked,current,onSelect,bests){$('levels').replaceChildren(); for(let i=0;i<count;i++){let b=document.createElement('button');b.textContent=(i+1)+(bests[i]?' ★':'');b.disabled=i>unlocked;b.classList.toggle('active',i===current);b.setAttribute('aria-label',T('단계 ','Level ')+(i+1)+(b.disabled?T(' 잠김',' locked'):''));b.onclick=()=>onSelect(i);$('levels').append(b)}}
+function baseText(){txt('language','EN','한국어');$('language').setAttribute('aria-label',T('영어로 전환','Switch to Korean'));txt('labelLevel','스테이지','Stage');txt('sideTitle','항해 기록','YOUR JOURNEY');txt('tipTitle','게임 방법','HOW TO PLAY');txt('footer','HYUNGMIN GAMES · 무료 플레이 · 광고 포함 · 개인정보 수집 없음','HYUNGMIN GAMES · Free to play · Contains ads · No data collection');}
+
+const banks={"ko": [["민들레", "바람에 씨앗을 날리는 노란 들꽃", "정원"], ["수선화", "봄에 피며 가운데가 나팔처럼 생긴 향기로운 꽃", "정원"], ["해바라기", "햇빛을 향해 얼굴을 돌리는 커다란 꽃", "정원"], ["무지개", "비가 그친 뒤 하늘에 피는 일곱 가지 색", "하늘"], ["북극성", "밤하늘에서 북쪽을 찾도록 돕는 별", "하늘"], ["초승달", "음력 초하루 무렵 가늘게 휜 달", "하늘"], ["도토리", "참나무에서 열리는 작은 열매", "숲"], ["소나무", "겨울에도 푸른 바늘 모양 잎을 가진 나무", "숲"], ["다람쥐", "나무를 오르며 열매를 모으는 꼬리 긴 작은 동물", "숲"], ["우체통", "편지를 넣으면 집배원이 거두어 가는 상자", "마을"], ["횡단보도", "사람들이 차도를 안전하게 건너는 흰 줄 표시", "마을"], ["도서관", "다양한 책을 읽거나 빌릴 수 있는 곳", "마을"], ["물고기", "물속에서 아가미로 숨 쉬는 동물", "바다"], ["불가사리", "별 모양으로 해저에 사는 동물", "바다"], ["산호초", "산호가 모여 이룬 바닷속의 커다란 군락", "바다"], ["고구마", "달콤하고 구워 먹기 좋은 뿌리 채소", "간식"], ["아이스크림", "차갑고 부드럽게 녹는 얼린 디저트", "간식"], ["생크림", "우유에서 분리한 유지방으로 만든 부드러운 크림", "간식"], ["망원경", "멀리 있는 별이나 물체를 크게 보는 기구", "발명"], ["나침반", "바늘이 북쪽을 가리켜 방향을 알려 주는 기구", "발명"], ["현미경", "눈으로 보기 힘든 아주 작은 물체를 확대하는 기구", "발명"], ["가을바람", "낙엽이 떨어지는 계절에 불어오는 선선한 바람", "추억"], ["종이비행기", "종이를 접어 하늘로 날리는 작은 장난감", "추억"], ["보물지도", "숨겨진 보물의 위치를 표시한 그림", "추억"]], "en": [["TULIP", "A spring flower shaped like a bright cup.", "Garden"], ["ORCHID", "An elegant flower often grown in a pot.", "Garden"], ["SUNFLOWER", "A tall plant with a golden face.", "Garden"], ["CLOUD", "A soft-looking collection of droplets overhead.", "Sky"], ["COMET", "An icy traveler with a glowing tail.", "Sky"], ["RAINBOW", "An arc of colors after rain.", "Sky"], ["ACORN", "A small nut produced by an oak.", "Forest"], ["FERN", "A green plant with divided fronds.", "Forest"], ["SQUIRREL", "A nimble tree climber that gathers nuts.", "Forest"], ["MAILBOX", "Where letters wait to be collected.", "Village"], ["MARKET", "A place to buy fresh goods from stalls.", "Village"], ["LIBRARY", "A quiet place for borrowing books.", "Village"], ["OTTER", "A playful mammal often found near rivers.", "Water"], ["TURTLE", "A reptile that carries its shell.", "Water"], ["STARFISH", "A sea animal named for its shape.", "Water"], ["PEACH", "A fuzzy fruit with a large stone inside.", "Treats"], ["HONEY", "A golden sweet food made by bees.", "Treats"], ["PANCAKE", "A flat breakfast cake cooked on a griddle.", "Treats"], ["COMPASS", "A tool that tells you which way is north.", "Inventors"], ["TELESCOPE", "A tool for observing distant objects.", "Inventors"], ["MICROSCOPE", "A tool for magnifying very small objects.", "Inventors"], ["BALLOON", "A colorful bag filled with air or helium.", "Memories"], ["KITE", "A light toy flown on a string in the wind.", "Memories"], ["TREASURE", "Something precious hidden or discovered.", "Memories"]]};
+let progress={},current=0,question=0,hearts=4,score=0,hints=1,phase='play',tiles=[],selection=[],OS_PAUSED=false;
+function bank(){return banks[lang]}
+function loadProgress(){progress=normalizeProgress(safeGet('progress-'+lang,{unlocked:0,best:{}}),8);current=Math.min(progress.unlocked,7)}
+function item(){return bank()[current*3+question]}
+function makeTiles(){let answer=Array.from(item()[0]);tiles=shuffle(answer);if(tiles.join('')===answer.join('')&&tiles.length>1){tiles.push(tiles.shift())}selection=[]}
+function start(i){current=i;question=0;hearts=4;score=0;hints=1;phase='play';makeTiles();render();setStatus(T('힌트를 읽고 글자 열매를 올바르게 배열하세요.','Read the clue and arrange the letter fruit into a word.'))}
+function renderText(){baseText();txt('title','글자 과수원','Lexi Orchard');txt('headline','낱말의 씨앗을 키우세요','Grow words from tiny seeds');txt('subtitle','한 스테이지에 세 낱말을 완성하면 새 과수원이 열립니다.','Solve three words in each stage to unlock a fresh orchard.');txt('labelLives','기회','Lives');txt('labelScore','점수','Score');txt('backspace','← 한 글자 지우기','← Undo');txt('hint','힌트 ('+hints+')','Hint ('+hints+')');txt('reward','❤ 기회 +1 (AD)','❤ Extra life (AD)');txt('check','정답 확인','Submit');txt('restart','다시 시작','Retry');txt('next',phase==='next'?T('다음 낱말','Next word'):T('다음 단계','Next stage'),phase==='next'?'Next word':'Next stage');txt('reset','기록 초기화','Reset records');txt('instructions','힌트 문장에 맞는 낱말을 아래 글자 버튼을 눌러 배열하세요. 위쪽 칸을 눌러 해당 칸부터 지울 수 있습니다. 틀릴 때 기회가 하나 줄며, 힌트는 단계당 한 번 첫 틀린 칸을 알려 줍니다. 영어판과 한국어판은 각각 다른 낱말과 기록을 저장합니다.','Tap letter tiles to build the word described by the clue. Tap an occupied answer slot to undo from that point. Wrong guesses cost a life; one hint per stage fills the first incorrect letter. Korean and English have independent word banks and progress.');$('best').textContent=T('최고 점수 합계: ','Combined best: ')+Object.values(progress.best).reduce((a,b)=>a+b,0);renderLevels(8,progress.unlocked,current,start,progress.best)}
+function render(){renderText();$('stage').textContent=(current+1)+' · '+(question+1)+'/3';$('lives').textContent='♥'.repeat(hearts);$('score').textContent=Math.max(0,score);const [ans,clue,category]=item();for(const id of ['answer','letters'])$(id).style.setProperty('--tile-cols',String(Math.min(5,Array.from(ans).length)));$('category').textContent=category;$('clue').textContent=clue;$('answer').setAttribute('aria-label',T('정답 칸','Answer slots'));$('letters').setAttribute('aria-label',T('선택 글자','Available letters'));$('answer').replaceChildren();Array.from(ans).forEach((_,i)=>{let b=document.createElement('button');let filled=i<selection.length;b.textContent=filled?tiles[selection[i]]:'·';b.classList.toggle('filled',filled);b.dataset.slot=i;b.disabled=!filled||phase!=='play';b.setAttribute('aria-label',T('칸 ','Slot ')+(i+1)+(filled?' '+tiles[selection[i]]:''));b.onclick=()=>{selection.splice(i);render()};$('answer').append(b)});$('letters').replaceChildren();tiles.forEach((ch,i)=>{let b=document.createElement('button');b.textContent=ch;b.dataset.letter=i;b.disabled=selection.includes(i)||phase!=='play';b.onclick=()=>choose(i);$('letters').append(b)});$('backspace').disabled=selection.length===0||phase!=='play';$('hint').disabled=!hints||phase!=='play';$('check').disabled=selection.length!==Array.from(ans).length||phase!=='play';$('next').disabled=phase!=='next'&&!(phase==='win'&&current<7);$('reward').disabled=!((phase==='play'&&hearts<4)||phase==='loss');setProgress((question+(phase==='next'||phase==='win'?1:0))/3*100)}
+function choose(i){if(OS_PAUSED||phase!=='play'||selection.includes(i)||selection.length>=tiles.length)return;selection.push(i);render()}
+function check(){if(OS_PAUSED||phase!=='play'||selection.length!==tiles.length)return;let guess=selection.map(i=>tiles[i]).join('');if(guess===item()[0]){score+=100+hearts*15;phase=question===2?'win':'next';if(phase==='win'){progress.best[current]=Math.max(progress.best[current]||0,score);progress.unlocked=Math.min(7,Math.max(current+1,progress.unlocked));safeSet('progress-'+lang,progress)}render();setStatus(phase==='win'?T('과수원이 활짝 피었습니다! '+score+'점.','Orchard in bloom! '+score+' points.'):T('정답! 새 씨앗을 얻었어요.','Correct! You earned a new seed.'))}else{hearts--;selection=[];if(!hearts)phase='loss';render();setStatus(phase==='loss'?T('기회를 모두 사용했어요. 다시 시작하세요.','Out of lives. Try this stage again.'):T('아쉽네요. 힌트를 다시 읽어보세요.','Not quite. Read the clue again.'))}}
+$('check').onclick=check;$('backspace').onclick=()=>{if(phase==='play'){selection.pop();render()}};$('hint').onclick=()=>{if(!hints||phase!=='play')return;hints--;score-=30;const target=Array.from(item()[0]);let pos=0;while(pos<selection.length&&tiles[selection[pos]]===target[pos])pos++;selection.splice(pos);let pick=tiles.findIndex((ch,i)=>ch===target[pos]&&!selection.includes(i));if(pick>=0)selection.push(pick);render();setStatus(T('올바른 글자를 하나 심었습니다.','Planted one correct letter.'))};$('restart').onclick=()=>osAfterAd(()=>start(current));$('reward').onclick=()=>{if(OS_PAUSED)return;if(!((phase==='play'&&hearts<4)||phase==='loss'))return;osRewardAd(()=>{hearts=Math.min(4,hearts+1);if(phase==='loss')phase='play';render();setStatus(T('기회를 하나 더 받았어요!','You got one more life!'))})};$('next').onclick=()=>{if(phase==='next'){question++;phase='play';makeTiles();render();setStatus(T('새 낱말에 도전하세요!','Try the next word!'))}else if(phase==='win'&&current<7)osAfterAd(()=>start(current+1))};$('reset').onclick=()=>{if(confirm(T('현재 언어의 단계와 점수를 초기화할까요?','Clear stages and scores for this language?'))){progress={unlocked:0,best:{}};safeSet('progress-'+lang,progress);start(0)}};function languageChanged(){loadProgress();start(current)}
+document.addEventListener('keydown',ev=>{if(ev.target instanceof HTMLButtonElement&&ev.key==='Enter')return;if(phase!=='play')return;if(ev.key==='Backspace'){ev.preventDefault();selection.pop();render();return}if(ev.key==='Enter'){check();return}if(lang==='en'&&/^[a-z]$/i.test(ev.key)){let i=tiles.findIndex((c,i)=>c===ev.key.toUpperCase()&&!selection.includes(i));if(i>=0)choose(i)}});
+loadProgress();start(current)
+
+function osAfterAd(cb){var h=window.__OS_HOST__;if(h&&typeof h.runWithAd==='function')h.runWithAd(cb);else cb();}
+function osRewardAd(cb){var h=window.__OS_HOST__;if(h&&typeof h.runWithReward==='function')h.runWithReward(function(r){if(r&&r.shown)cb(r);});else cb({shown:true,status:'test'});}
+window.__OS_GAME__={
+ pause:function(){OS_PAUSED=true;},
+ resume:function(){OS_PAUSED=false;},
+ saveProgress:function(){try{safeSet('progress-'+lang,progress)}catch(e){}},
+ loadProgress:function(){return 100;},
+ setPlayerId:function(pid){if(!pid||typeof pid!=='string')return;keyPrefix=GAME+'-'+pid;loadProgress();start(current)},
+ applySdkLanguage:function(l){l=String(l||'').toLowerCase();if(l!=='ko'&&l!=='en')return;if(lang!==l){lang=l;safeSet('lang',lang);document.documentElement.lang=lang;loadProgress();start(current)}},
+ onBack:function(){return undefined;}
+};
+try{window.dispatchEvent(new Event('os:game-ready'));}catch(e){}
+</script><script>setTimeout(function(){var b=document.getElementById("osBoot");if(b&&!b.classList.contains("done"))b.classList.add("done");},6000);</script></body></html>
