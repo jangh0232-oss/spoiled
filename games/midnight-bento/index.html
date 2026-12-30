@@ -1,0 +1,379 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Midnight Bento</title>
+<style>
+:root{--bg:#161a32;--panel:#23304d;--ink:#fff0d9;--muted:#a1b0ca;--rose:#ff7295;--gold:#ffd187;--jade:#67e1bd;--line:#465373}*{box-sizing:border-box}body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 20% 0,#693d5e88,transparent 55%),radial-gradient(ellipse at 100% 50%,#27637c66,transparent 60%),var(--bg);color:var(--ink);font-family:system-ui,sans-serif;padding:calc(12px + var(--os-safe-top)) calc(12px + var(--os-safe-right)) calc(12px + var(--os-safe-bottom)) calc(12px + var(--os-safe-left))}button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:3px solid #fff2c7;outline-offset:2px}button:active{transform:translateY(2px)}button:disabled{opacity:.42;cursor:not-allowed}#app{max-width:950px;margin:auto}header{display:flex;justify-content:space-between;align-items:center;gap:5px;margin:6px 4px 12px}.brand{font-size:clamp(18px,3vw,27px);font-weight:900;color:var(--gold);line-height:1}.brand small{display:block;font-size:9px;letter-spacing:.23em;color:var(--muted);margin-top:5px}.top{display:flex;gap:5px;align-items:center}.badge,.thin{border:1px solid var(--line);background:#303d56;border-radius:9px;padding:7px 10px;font-weight:700;font-size:13px}.scene{position:relative;isolation:isolate;min-height:170px;display:grid;place-items:center;border:1px solid #a35e88;overflow:hidden;border-radius:18px;background:#351e4b}.scene svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.hero{text-align:center;padding:22px;text-shadow:0 3px 9px #191020}.hero h1{font-size:clamp(35px,7vw,65px);margin:0;line-height:1;color:#ffe0af;letter-spacing:-.06em}.hero p{margin:10px 0;color:#f8e3f0;font-size:14px;font-weight:650}.grid{display:grid;grid-template-columns:1fr .8fr;gap:12px;margin-top:12px}.panel{background:linear-gradient(140deg,#263552,#1c2743);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 7px 15px #080c1b50}.panel h2{font-size:15px;color:var(--gold);margin:0 0 8px}.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.choice{display:flex;flex-direction:column;text-align:left;gap:5px;padding:11px;border:1px solid #5b617e;background:#35425d;border-radius:10px;min-height:75px}.choice strong{color:#ffdfaa;font-size:15px}.choice small,.hint{font-size:11px;color:var(--muted)}.choice:not(:disabled):hover{background:#4b5571}.upgrades{display:grid;gap:7px}.up{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#303c57;border-radius:10px;padding:9px}.up b{font-size:13px;display:block}.up small{font-size:10px;color:var(--muted)}.buy{background:#e2ae69;color:#2a2138;border-radius:8px;padding:9px 10px;font-weight:900;font-size:12px}.primary{background:linear-gradient(145deg,#7cf1c4,#42c7ac);color:#142c3a;font-weight:900;border-radius:11px;padding:12px 18px;box-shadow:0 4px 0 #258879}.footer{font-size:10px;color:#a0adc2;text-align:center;margin:12px 0}.headrow{display:flex;justify-content:space-between;align-items:center;gap:6px}.headrow h2{margin-bottom:6px}.stats{display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:6px;margin-bottom:9px}.stat{padding:8px;background:#25324e;border:1px solid var(--line);border-radius:10px}.stat small{font-size:10px;color:var(--muted);display:block;letter-spacing:.05em}.stat strong{font-size:23px;font-variant-numeric:tabular-nums;color:var(--gold)}.stat:first-child strong{color:var(--jade)}.gauge{height:5px;border-radius:10px;background:#111c33;overflow:hidden;margin-top:5px}.gauge i{display:block;height:100%;background:var(--jade);width:100%;border-radius:10px;transition:width .2s}.orders{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.order{display:flex;flex-direction:column;gap:5px;text-align:left;background:#344463;border:2px solid transparent;border-radius:11px;padding:9px;min-height:110px;position:relative}.order.selected{background:#4a4260;border-color:var(--gold)}.order.urgent .gauge i{background:var(--rose)}.order .label{font-size:14px;font-weight:800;color:#ffe6b9}.order .cust{font-size:11px;color:var(--muted)}.order .row{display:flex;gap:3px;flex-wrap:wrap}.order .gauge{margin-top:auto}.dish{background:#18233d;border-radius:8px;width:35px;height:35px;padding:2px}.dish svg{width:100%;height:100%}.key{position:absolute;right:5px;top:4px;color:#9baac6;font-size:10px}.empty{display:grid;place-items:center;text-align:center;min-height:110px;border:1px dashed #596987;border-radius:11px;color:var(--muted);font-size:11px}.work{display:grid;grid-template-columns:1fr 1fr;margin-top:9px;gap:10px}.counter{padding:12px;background:linear-gradient(135deg,#a9674f,#754655);border:2px solid #dc936f;border-radius:14px}.counter h2,.prep h2{margin:0 0 8px;color:#ffe1b1;font-size:14px}.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;border:4px solid #b65d60;border-radius:13px;background:#4c354b;padding:6px;box-shadow:0 4px 3px #422941}.slot{aspect-ratio:1.05;background:radial-gradient(ellipse at 50% 35%,#fff7e3,#d9c9a8);display:grid;place-items:center;border-radius:7px;overflow:hidden}.slot svg{width:87%;height:87%;filter:drop-shadow(0 2px 2px #41343770)}.blank:after{content:'+';color:#aea584;font-size:23px}.good{outline:3px solid #65dcb0;outline-offset:-3px}.bad{outline:3px solid #ff7899;outline-offset:-3px}.actionrow{display:flex;gap:7px;margin-top:9px}.actionrow button{flex:1}.clear{border-radius:10px;border:1px solid #b08375;background:#4e3b57;font-weight:800;padding:10px}.prep{background:#25334e;padding:10px;border:1px solid var(--line);border-radius:14px}.ingredients{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.item{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px;border-radius:10px;background:#3c4a66;font-size:11px;font-weight:700;min-height:64px}.item svg{width:39px;height:39px}.item:not(:disabled):hover{background:#53607c}.toast{height:22px;text-align:center;margin-top:7px;font-size:12px;color:var(--gold);font-weight:750}.toast.ok{color:var(--jade)}.toast.err{color:#ffb9c6}.target{font-size:11px;color:#b8c7df}.hidden{display:none!important}.overlay{position:fixed;inset:0;z-index:20;background:#0c1025d4;display:flex;align-items:center;justify-content:center;padding:10px;backdrop-filter:blur(4px)}.modal{background:linear-gradient(135deg,#384864,#252b46);width:100%;max-width:455px;max-height:90vh;overflow:auto;text-align:center;border:1px solid #8d7095;padding:22px;border-radius:20px;box-shadow:0 10px 40px #050a1d}.modal h2{margin:9px 0;color:var(--gold);font-size:28px;line-height:1.05}.modal p{font-size:14px;color:#d0d7e8;line-height:1.6}.stars{color:var(--gold);font-size:35px;letter-spacing:4px}.results{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin:13px 0}.result{background:#253650;padding:9px;border-radius:9px}.result b{font-size:22px;color:var(--jade);display:block}.result small{font-size:10px;color:var(--muted)}.buttons{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}@media(max-width:650px){body{padding:calc(7px + var(--os-safe-top)) calc(7px + var(--os-safe-right)) calc(7px + var(--os-safe-bottom)) calc(7px + var(--os-safe-left))}.scene{min-height:135px}.hero p{font-size:12px}.grid{grid-template-columns:1fr;gap:8px}.panel{padding:8px}.work{grid-template-columns:1fr;gap:7px}.ingredients{grid-template-columns:repeat(6,1fr);gap:4px}.item{font-size:9px;padding:4px 1px;min-height:52px}.item svg{width:31px;height:31px}.stats{gap:4px}.stat{padding:6px}.stat strong{font-size:17px}.stat small{font-size:9px}.orders{gap:4px}.order{padding:5px;min-height:96px}.order .label{font-size:11px}.order .cust{font-size:9px;padding-right:5px}.dish{width:26px;height:26px}.empty{min-height:96px}.bento{max-width:370px;margin:auto}.slot{aspect-ratio:1.32}.counter{padding:8px}.actionrow button{padding:9px}.toast{margin-top:5px}.top .thin,.top .badge{padding:5px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<!-- ===== ONE store H5 Game SDK v1.2.0 additions ===== -->
+<style id="os-bridge-css">
+:root{--os-safe-top:0px;--os-safe-right:0px;--os-safe-bottom:0px;--os-safe-left:0px;}
+
+#osBoot{position:fixed;inset:0;z-index:9000;background:radial-gradient(circle at 50% 0%,#1b2b52 0%,#0b1022 60%,#060914 100%);display:flex;align-items:center;justify-content:center;padding:24px;color:#f2f6ff;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;}
+#osBoot.done{display:none;}
+.osBootCard{width:100%;max-width:300px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;}
+.osBootKicker{font-size:10.5px;font-weight:800;letter-spacing:.18em;color:#ffd166;}
+.osBootTitle{font-size:28px;font-weight:900;line-height:1.1;letter-spacing:-.02em;}
+.osBootBar{width:200px;max-width:100%;height:8px;border-radius:999px;background:#22305a;overflow:hidden;}
+.osBootFill{height:100%;width:0%;background:linear-gradient(90deg,#ffe29a,#f5b700);transition:width .12s linear;}
+.osBootText{font-size:12px;color:#9fb0d0;font-weight:600;}
+.osBadges{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:8px 0 0;}
+.osBadge{font-size:10px;font-weight:700;line-height:1.35;color:#f3f6ff;background:rgba(15,22,44,.72);border:1px solid rgba(160,180,255,.45);border-radius:999px;padding:3px 9px;letter-spacing:.01em;display:inline-block;}
+#osPause{position:fixed;inset:0;z-index:9500;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(6,9,20,.74);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#f2f6ff;}
+#osPause.show{display:flex;}
+.osPauseCard{width:100%;max-width:320px;background:linear-gradient(180deg,#22335c,#121a33);border:2px solid rgba(150,170,255,.5);border-radius:22px;padding:20px 16px 16px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.55);}
+.osPauseTitle{margin:0;font-size:26px;font-weight:900;line-height:1.1;}
+.osPauseSub{margin:0 0 6px;font-size:13px;color:#c3d0ea;font-weight:600;}
+.osBtn{width:100%;min-height:48px;border-radius:15px;border:0;cursor:pointer;padding:8px 14px;font-size:18px;font-weight:800;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px;touch-action:manipulation;}
+.osBtnGold{background:linear-gradient(180deg,#ffe29a,#f5b700);color:#1b1b3a;box-shadow:0 4px 0 #9a6c00;}
+.osBtnGold:active{transform:translateY(3px);box-shadow:0 1px 0 #9a6c00;}
+.osBtnGhost{background:rgba(255,255,255,.08);color:#e6e9ff;border:2px solid rgba(150,170,255,.45);box-shadow:0 3px 0 rgba(8,10,24,.6);}
+.osBtnGhost:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(8,10,24,.6);}
+</style>
+<!-- ===== ONE store H5 Game SDK v1.2.0 bridge (official CDN, before game interaction) ===== -->
+<script type="module">
+import { createSDK } from "https://h5sdk.onestore.net/lib/v1.2.0/onestore-h5-sdk.min.js";
+
+/* ============================================================
+   ONE store H5 Game SDK bridge (v1.2.0)
+   - 전면 광고 지면 ID는 ONEconsole [수익화 > 인앱 광고]에서 발급받은 뒤
+     아래 INTERSTITIAL_PLACEMENT_ID 값만 교체한다.
+     자리표시자(PLACEHOLDER_INTERSTITIAL_ID)인 동안에는 광고 호출을 건너뛴다.
+   ============================================================ */
+var SDK_VERSION = "v1.2.0";
+var INTERSTITIAL_PLACEMENT_ID = "PLACEHOLDER_INTERSTITIAL_ID";
+var INTERSTITIAL_MIN_INTERVAL_MS = 45000;
+
+var sdk = null;
+var sdkInitialized = false;
+var interstitialSupported = false;
+var interstitialBusy = false;
+var lastInterstitialAt = 0;
+
+var gameApi = null;
+var pendingCalls = [];
+var readyHooked = false;
+
+var causes = { sdk: false, back: false };
+var gamePaused = false;
+var pendingRingerSilent;
+
+function placementConfigured(){
+  return typeof INTERSTITIAL_PLACEMENT_ID === "string" &&
+    INTERSTITIAL_PLACEMENT_ID.length > 0 &&
+    INTERSTITIAL_PLACEMENT_ID !== "PLACEHOLDER_INTERSTITIAL_ID" &&
+    INTERSTITIAL_PLACEMENT_ID.indexOf("PLACEHOLDER") !== 0;
+}
+
+function flushPending(){
+  if (!gameApi && window.__OS_GAME__) gameApi = window.__OS_GAME__;
+  if (!gameApi) return;
+  while (pendingCalls.length){
+    var fn = pendingCalls.shift();
+    try { fn(gameApi); } catch (e) { console.error("[onestore] game hook error", e); }
+  }
+}
+
+function withGame(fn){
+  if (!gameApi && window.__OS_GAME__) gameApi = window.__OS_GAME__;
+  if (gameApi){ try { fn(gameApi); } catch (e) { console.error("[onestore] game hook error", e); } return; }
+  pendingCalls.push(fn);
+  if (readyHooked) return;
+  readyHooked = true;
+  window.addEventListener("os:game-ready", flushPending);
+}
+
+function withGameSync(fn, fallback){
+  var g = gameApi || window.__OS_GAME__;
+  if (!g) return fallback;
+  try { return fn(g); } catch (e) { console.error("[onestore] game hook error", e); return fallback; }
+}
+
+/* ---------- boot / loading overlay ---------- */
+var bootEl = null, bootFill = null, pauseEl = null;
+function q(id){ return document.getElementById(id); }
+function hideBoot(){
+  if (bootEl) bootEl.classList.add("done");
+  try { document.documentElement.classList.add("os-ready"); } catch (e) {}
+}
+function setBootProgress(p){
+  if (bootFill) bootFill.style.width = Math.max(0, Math.min(100, Number(p) || 0)) + "%";
+}
+
+function applySafeArea(sa){
+  if (!sa) return;
+  var root = document.documentElement.style;
+  var keys = ["top", "right", "bottom", "left"];
+  for (var i = 0; i < keys.length; i++){
+    var v = Number(sa[keys[i]]);
+    if (!isFinite(v) || v < 0) v = 0;
+    root.setProperty("--os-safe-" + keys[i], Math.round(v) + "px");
+  }
+}
+
+/* ---------- pause / resume ---------- */
+function syncPause(){
+  var want = causes.sdk || causes.back;
+  if (want && !gamePaused){
+    gamePaused = true;
+    var reason = causes.back ? "back" : "sdk";
+    withGame(function(g){ if (typeof g.pause === "function") g.pause(reason); });
+  } else if (!want && gamePaused){
+    gamePaused = false;
+    var silent = pendingRingerSilent;
+    pendingRingerSilent = undefined;
+    withGame(function(g){ if (typeof g.resume === "function") g.resume(silent); });
+  }
+}
+function showPauseOverlay(){
+  causes.back = true;
+  if (pauseEl) pauseEl.classList.add("show");
+  syncPause();
+}
+function hidePauseOverlay(){
+  causes.back = false;
+  if (pauseEl) pauseEl.classList.remove("show");
+  syncPause();
+}
+function saveNow(){
+  withGame(function(g){ if (typeof g.saveProgress === "function") g.saveProgress(); });
+}
+
+/* ---------- interstitial (IAA) ---------- */
+function isInterstitialAvailable(){
+  return !!(sdk && sdkInitialized && interstitialSupported && placementConfigured() && !interstitialBusy);
+}
+function preloadInterstitial(){
+  if (!(sdk && sdkInitialized && interstitialSupported && placementConfigured())) return;
+  try { sdk.ads.loadInterstitial({ placementId: INTERSTITIAL_PLACEMENT_ID }); }
+  catch (e) { console.warn("[onestore] loadInterstitial error", e); }
+}
+function showInterstitial(){
+  return new Promise(function(resolve){
+    if (!(sdk && sdkInitialized && interstitialSupported && placementConfigured())){ resolve({ shown: false, skipped: "unavailable" }); return; }
+    if (interstitialBusy){ resolve({ shown: false, skipped: "busy" }); return; }
+    var now = Date.now();
+    if (lastInterstitialAt && now - lastInterstitialAt < INTERSTITIAL_MIN_INTERVAL_MS){ resolve({ shown: false, skipped: "interval" }); return; }
+    interstitialBusy = true;
+    lastInterstitialAt = now;
+    var done = function(res){ interstitialBusy = false; preloadInterstitial(); resolve(res || { shown: false }); };
+    var p;
+    try { p = sdk.ads.showInterstitialAsync({ placementId: INTERSTITIAL_PLACEMENT_ID }); }
+    catch (e){ console.warn("[onestore] showInterstitialAsync threw", e); done({ shown: false, reason: "exception" }); return; }
+    Promise.resolve(p).then(function(r){
+      if (r && r.status === "completed"){ done({ shown: true }); return; }
+      var reason = r && r.reason ? r.reason : ((r && r.status) || "failed");
+      if (reason !== "no_fill") console.warn("[onestore] interstitial failed:", reason);
+      done({ shown: false, reason: reason });
+    }, function(e){
+      console.warn("[onestore] interstitial rejected", e && (e.reason || e.message || e));
+      done({ shown: false, reason: (e && e.reason) || "rejected" });
+    });
+  });
+}
+/* 게임이 광고 뒤에 할 일을 넘기면: 광고가 끝나든 실패하든 항상 콜백을 실행 */
+function runWithAd(cb){
+  if (typeof cb !== "function") return;
+  if (!isInterstitialAvailable()){ cb(); return; }
+  var settled = false;
+  var done = function(){ if (settled) return; settled = true; clearTimeout(guard); cb(); };
+  var guard = setTimeout(done, 45000);
+  try { showInterstitial().then(done, done); } catch (e) { done(); }
+}
+
+/* ---------- back button ---------- */
+function onBackPressed(){
+  var r = withGameSync(function(g){ return typeof g.onBack === "function" ? g.onBack() : undefined; }, undefined);
+  if (r === true) return true;
+  if (r === false) return false;
+  if (causes.back) return false;   /* 일시정지 화면이 이미 떠 있으면 앱의 종료 확인 팝업으로 */
+  showPauseOverlay();
+  return true;
+}
+
+window.__OS_HOST__ = {
+  sdkVersion: SDK_VERSION,
+  isInterstitialAvailable: isInterstitialAvailable,
+  showInterstitial: showInterstitial,
+  runWithAd: runWithAd,
+  onBack: onBackPressed,
+  simulatePause: function(){ causes.sdk = true; syncPause(); },
+  simulateResume: function(ringerSilent){ if (typeof ringerSilent === "boolean") pendingRingerSilent = ringerSilent; causes.sdk = false; syncPause(); },
+  setSafeArea: applySafeArea,
+  isPaused: function(){ return gamePaused; },
+  pauseOverlayShown: function(){ return !!(pauseEl && pauseEl.classList.contains("show")); },
+  _testSetPlacement: function(id){ INTERSTITIAL_PLACEMENT_ID = String(id || ""); }
+};
+
+/* ---------- 초기화 ---------- */
+bootEl = q("osBoot"); bootFill = q("osBootFill"); pauseEl = q("osPause");
+(function(){
+  var resumeBtn = q("osResumeBtn"), quitBtn = q("osQuitBtn");
+  if (resumeBtn) resumeBtn.addEventListener("click", function(){ hidePauseOverlay(); });
+  if (quitBtn) quitBtn.addEventListener("click", function(){
+    saveNow();
+    causes.back = false; if (pauseEl) pauseEl.classList.remove("show");
+    if (sdk && sdkInitialized){
+      try { sdk.quit(); } catch (e) { console.warn("[onestore] quit error", e); }
+      syncPause();
+    } else {
+      gamePaused = false; causes.sdk = false; causes.back = false;
+      try { location.reload(); } catch (e) {}
+    }
+  });
+})();
+
+try { sdk = createSDK(); }
+catch (e) { console.error("[onestore] createSDK failed", e); sdk = null; }
+
+if (sdk){
+  /* 리스너는 initializeAsync() 이전에 등록한다 */
+  sdk.on("pause", function(){ causes.sdk = true; saveNow(); syncPause(); });
+  sdk.on("resume", function(ev){
+    if (ev && typeof ev.ringerSilent === "boolean") pendingRingerSilent = ev.ringerSilent;
+    causes.sdk = false; syncPause();
+  });
+  sdk.on("exit", function(){ saveNow(); });
+  sdk.onBackPressed(function(){ return onBackPressed(); });
+
+  sdk.initializeAsync().then(function(info){
+    if (!info || info.err){
+      console.info("[onestore] SDK unavailable:", info && info.err);
+      hideBoot();
+      return;
+    }
+    sdkInitialized = true;
+    withGame(function(g){
+      if (info.playerId && typeof g.setPlayerId === "function") g.setPlayerId(info.playerId);
+      var lang = info.userLanguage || (info.locale ? String(info.locale).split("-")[0] : "");
+      if (lang && typeof g.applySdkLanguage === "function") g.applySdkLanguage(lang);
+    });
+    if (info.safeArea) applySafeArea(info.safeArea);
+    beginLoading();
+  }).catch(function(e){
+    console.error("[onestore] initializeAsync failed:", e && e.reason, e && e.message);
+    hideBoot();
+  });
+} else {
+  hideBoot();
+}
+
+function beginLoading(){
+  var started = false;
+  var deadline = Date.now() + 4000;
+  var timer = setInterval(function(){
+    if (started) return;
+    var p = 100;
+    try { p = gameApi && typeof gameApi.loadProgress === "function" ? gameApi.loadProgress() : 100; } catch (e) { p = 100; }
+    if (Date.now() > deadline) p = 100;
+    p = Math.max(0, Math.min(100, Math.round(p)));
+    try { sdk.setLoadingProgress(p); } catch (e) {}
+    setBootProgress(p);
+    if (p < 100) return;
+    started = true;
+    clearInterval(timer);
+    sdk.startGameAsync().then(function(){
+      try { interstitialSupported = !!(sdk.ads && sdk.ads.isSupported("interstitial")); }
+      catch (e) { interstitialSupported = false; }
+      hideBoot();
+      preloadInterstitial();
+    }).catch(function(e){
+      console.error("[onestore] startGameAsync failed:", e && e.reason, e && e.message);
+      hideBoot();
+    });
+  }, 100);
+}
+</script>
+
+</head>
+<body>
+<div id="osBoot" role="status" aria-live="polite">
+  <div class="osBootCard">
+    <div class="osBootKicker">SPOILED ROTTEN · AI GAME</div>
+    <div class="osBootTitle">Midnight Bento</div>
+    <div class="osBootBar"><div class="osBootFill" id="osBootFill"></div></div>
+    <div class="osBootText" id="osBootText">불러오는 중…</div>
+  </div>
+</div>
+<div id="osPause" role="dialog" aria-modal="true" aria-label="일시정지">
+  <div class="osPauseCard">
+    <div class="osBootKicker">PAUSED</div>
+    <h2 class="osPauseTitle">일시정지</h2>
+    <p class="osPauseSub">잠깐 쉬는 중이에요.</p>
+    <button id="osResumeBtn" class="osBtn osBtnGold" type="button">▶ 계속하기</button>
+    <button id="osQuitBtn" class="osBtn osBtnGhost" type="button">게임 종료</button>
+  </div>
+</div>
+
+<main id="app"><header><div class="brand">MIDNIGHT BENTO<small id="sub">A NEON NIGHT KITCHEN</small></div><div class="top"><span class="badge" id="coins">✦ 0</span><button class="thin" id="lang">한국어</button><button class="thin hidden" id="pause">Ⅱ</button></div></header>
+<section id="home"><div class="scene"><svg viewBox="0 0 1000 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#30244e"/><stop offset="1" stop-color="#985d7b"/></linearGradient></defs><rect width="1000" height="220" fill="url(#sky)"/><circle cx="841" cy="52" r="28" fill="#ffe7b5"/><path d="M0 190V117h48V64h45v63h36V83h44v55h26v52M802 195V98h39v20h35V73h31v58h26V80h42v32h25v83" fill="#222b48"/><g fill="#f6bf78" opacity=".7"><path d="M55 82h7v18h-7zm20 0h7v18h-7zm63 23h7v17h-7zm20 0h6v17h-6zm665 8h7v16h-7zm65-23h7v17h-7zm62 10h7v17h-7z"/></g><path d="M0 182h1000v38H0z" fill="#141b32"/><path d="M50 204h156m520 0h160" stroke="#dab18c" stroke-width="2" opacity=".45"/><g transform="translate(46,11)"><path d="M32 0v17m0 70v18" stroke="#ffdbb1" stroke-width="2"/><rect y="16" width="64" height="76" rx="22" fill="#c65373" stroke="#ffc49f" stroke-width="3"/><path d="M11 36h42m-42 19h42m-42 19h42" stroke="#f99698" stroke-width="2"/></g><g transform="translate(845 150)"><rect width="113" height="46" rx="8" fill="#aa666c"/><path d="M8 10h97v29H8z" fill="#ffbb83"/><path d="M26 10v28m32-28v28m30-28v28" stroke="#573b53" stroke-width="4"/><path d="M-4 0h121" stroke="#ffdb9e" stroke-width="3"/></g></svg><div class="hero"><h1>Midnight Bento</h1><p id="tag">The city is asleep. The kitchen is wide awake.</p></div></div>
+<div class="grid"><section class="panel"><h2 id="chooseTitle">01 / Choose your night</h2><div id="choices" class="choices"></div><p class="hint" id="homehint"></p></section><section class="panel"><div class="headrow"><h2 id="upTitle">02 / Kitchen upgrades</h2><button class="thin" id="how">?</button></div><div class="upgrades" id="upgrades"></div><p class="hint" id="earnHint"></p></section></div><div class="osBadges"><span class="osBadge">이용등급: 자체등급분류 후 표시</span><span class="osBadge">AI 활용 제작 (AI Game)</span></div></section>
+<section id="play" class="hidden"><div class="stats"><div class="stat"><small id="timeLabel"></small><strong id="timer">65</strong><div class="gauge"><i id="timebar"></i></div></div><div class="stat"><small id="scoreLabel"></small><strong id="score">0</strong></div><div class="stat"><small id="comboLabel"></small><strong id="combo">×0</strong></div><div class="stat"><small id="servedLabel"></small><strong id="served">0</strong></div></div><div class="panel"><div class="headrow"><h2 id="orderLabel"></h2><span class="target" id="target"></span></div><div id="orders" class="orders"></div></div><div class="work"><div class="counter"><h2 id="counterLabel"></h2><div id="bento" class="bento"></div><div class="actionrow"><button id="clear" class="clear"></button><button id="serve" class="primary"></button></div><div class="toast" id="toast" role="status" aria-live="polite"></div></div><div class="prep"><h2 id="prepLabel"></h2><div id="ingredients" class="ingredients"></div></div></div></section><div class="footer" id="footer"></div></main>
+<div id="overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div id="modal" class="modal"></div></div>
+<script>
+"use strict";
+const $=x=>document.getElementById(x),svg=s=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" aria-hidden="true">'+s+'</svg>';
+const foods=[
+ ["Rice","밥",svg('<path d="M8 50q-2-19 12-19 3-16 19-12 19-4 23 13 12 3 10 18Z" fill="#fff7df" stroke="#d9c7af" stroke-width="2"/><path d="m22 37 3-4m8 7 3-5m10-7 5 3m6 9 5-3" stroke="#dbceb9" stroke-width="2" stroke-linecap="round"/><path d="M8 48h64q-6 24-32 24T8 48" fill="#e7836d"/><path d="M17 55h46" stroke="#ffc69b" stroke-width="3" stroke-linecap="round"/>')],
+ ["Salmon","연어",svg('<path d="M12 24q4-7 16-7l39 11q10 4 4 16L61 61Q26 64 10 44q-5-8 2-20Z" fill="#ff987d" stroke="#ad6171" stroke-width="2"/><path d="m28 18-11 30m28-25L31 58m27-32L46 61" stroke="#ffdbad" stroke-width="4" stroke-linecap="round"/><path d="m11 44 52 16" stroke="#737b96" stroke-width="5" stroke-linecap="round"/>')],
+ ["Egg","계란",svg('<path d="M14 18q5-5 13-3l40 10q6 2 6 9l-4 30-40-8-14-9Z" fill="#f6bb60" stroke="#ae694f" stroke-width="2"/><path d="m14 18 25 11 34-1m-34 1-4 29M47 30l-3 28m16-30-3 33" stroke="#ffe5a0" stroke-width="2.5"/><path d="M17 43l16 8 35 6" stroke="#d78951" stroke-width="2"/>')],
+ ["Greens","채소",svg('<path d="M41 64C7 66 1 27 21 25q4-17 18-11 14-10 21 8 18-1 17 17Q76 67 41 64Z" fill="#5fbe81" stroke="#3d7e73" stroke-width="2"/><path d="M41 68Q39 39 22 32M41 58q4-23 19-31m-20 21V23M42 60q12-2 21-12" stroke="#b9edaf" stroke-width="3" fill="none" stroke-linecap="round"/>')],
+ ["Tofu","두부",svg('<path d="m12 27 19-14 38 10v34L48 71 12 58Z" fill="#f8ead0" stroke="#a7949b" stroke-width="2"/><path d="m12 27 36 11 21-15M48 38v33" stroke="#d2bda6" stroke-width="2" fill="none"/><path d="m17 32 25 8v23l-24-8Z" fill="#fff7dd"/><path d="m49 40 17-12v27L50 66Z" fill="#e1c9ad"/><path d="m33 24 15 3m-9 1 8-2" stroke="#61ad76" stroke-width="3" stroke-linecap="round"/>')],
+ ["Pickles","피클",svg('<g stroke="#7d7c40" stroke-width="2"><ellipse cx="26" cy="44" rx="15" ry="22" transform="rotate(-31 26 44)" fill="#b9cf65"/><ellipse cx="53" cy="48" rx="14" ry="22" transform="rotate(24 53 48)" fill="#e1bb69"/><ellipse cx="45" cy="28" rx="17" ry="11" transform="rotate(-13 45 28)" fill="#dfd57a"/></g><g fill="#fff3ad"><ellipse cx="20" cy="32" rx="2.5" ry="4"/><ellipse cx="29" cy="41" rx="2" ry="4"/><ellipse cx="35" cy="54" rx="2" ry="4"/><ellipse cx="56" cy="39" rx="2.5" ry="4"/></g>')]
+];
+const shifts=[["Lantern Lane","등불 골목",65,22,7.3,190,[2,2,3],4],["Rainy Avenue","빗속 거리",70,19,6.7,250,[2,3,3],5],["Last Train","막차 출발",70,16.8,5.8,310,[3,3,3,4],6],["Moon Festival","달빛 축제",75,15,5.2,390,[3,3,4],6],["Midnight Marathon","심야 마라톤",85,13.8,4.7,500,[3,4,4],6]];
+const customers=[["Late train rider","막차 승객"],["Night nurse","야간 간호사"],["Street artist","거리 예술가"],["Bookshop worker","서점 직원"],["Rainy-night guest","비 오는 날 손님"],["Moon gazer","달 구경꾼"],["Delivery rider","배달 기사"],["Jazz club guest","재즈클럽 손님"],["Night student","밤샘 학생"]];
+const ups=[["Cozy Lantern","아늑한 등불","Guests wait +4 sec","대기 시간 +4초",6,3,"pat"],["Chef’s Stamp","셰프 스탬프","+5 points per order","주문당 점수 +5",8,3,"tip"],["Night Extension","야간 연장","+5 seconds per shift","영업 시간 +5초",10,2,"extra"]];
+const dict={
+ en:{sub:"A NEON NIGHT KITCHEN",tag:"The city is asleep. The kitchen is wide awake.",chooseTitle:"01 / Choose your night",upTitle:"02 / Kitchen upgrades",homehint:"Match every dish on the order. Serve quickly and keep the neighborhood happy.",earnHint:"Earn ✦ by serving. Upgrades use in-game credits only.",timeLabel:"Time left",scoreLabel:"Score",comboLabel:"Combo",servedLabel:"Served",orderLabel:"Orders / Select a ticket",counterLabel:"YOUR BENTO BOX",prepLabel:"INGREDIENTS / Tap to add",clear:"Clear [Esc]",serve:"Serve [Enter]",footer:"Midnight Bento • v1.0 • Original vector art • Offline play • No tracking",lock:"Clear previous night to unlock",best:"Best",goal:"Target",wait:"Waiting for guest",dish:"Bento",mismatch:"Not quite! Match every dish on the ticket.",empty:"Select an order first.",full:"Box full: clear or serve.",left:"A guest left. Keep cooking!",success:"Perfect! ",credit:"Credits earned",next:"Next night",again:"Play again",home:"Kitchen menu",pause:"Kitchen break",resume:"Resume",pauseText:"Clock paused. Take a breath.",how:"How to play",start:"Let's cook",howText:"Choose a night. Select an order ticket, then tap ingredients to match its dishes (order does not matter). Serve before the patience bar runs out. Consecutive perfect orders build a combo. Clear the target to unlock the next night. Earn in-game credits to buy permanent upgrades. Keyboard: 1–6 ingredients, Q/W/E tickets, Enter serve, Esc clear, P pause.",win:"Night complete!",lose:"One more try!",lost:"Guests lost",bc:"Best combo",max:"MAX"},
+ ko:{sub:"네온빛 심야 식당",tag:"도시는 잠들었지만, 주방의 불은 꺼지지 않았다.",chooseTitle:"01 / 오늘의 영업",upTitle:"02 / 주방 업그레이드",homehint:"주문표와 같은 음식을 담아 신속하게 서빙하세요.",earnHint:"음식을 서빙하면 ✦를 얻습니다. 실제 결제는 없습니다.",timeLabel:"남은 시간",scoreLabel:"점수",comboLabel:"연속",servedLabel:"서빙",orderLabel:"주문표 / 손님 선택",counterLabel:"도시락 상자",prepLabel:"재료 / 눌러서 담기",clear:"비우기",serve:"서빙하기",footer:"심야도시락 • v1.0 • 오리지널 벡터 그래픽 • 오프라인 플레이 • 추적 없음",lock:"이전 영업 성공 후 해금",best:"최고점",goal:"목표",wait:"손님을 기다리는 중",dish:"도시락",mismatch:"주문표와 재료를 똑같이 담으세요!",empty:"주문표를 먼저 선택하세요.",full:"도시락이 가득 찼어요.",left:"손님이 떠났어요. 다시 힘내요!",success:"완벽한 도시락! ",credit:"획득 크레딧",next:"다음 영업",again:"다시 도전",home:"주방 메뉴",pause:"잠깐 쉬어가기",resume:"계속하기",pauseText:"시간을 멈췄습니다. 잠시 쉬어도 괜찮아요.",how:"게임 방법",start:"요리 시작",howText:"영업을 고르고 주문표를 누르세요. 재료를 주문표와 같게 담고(순서 무관), 손님의 대기 시간이 끝나기 전에 서빙합니다. 연속 성공하면 추가 점수를 얻습니다. 목표 점수를 달성하면 다음 영업이 열립니다. 획득 크레딧으로 업그레이드를 구매하세요. 키보드 1~6 재료, Q/W/E 주문 선택, Enter 서빙, Esc 비우기, P 일시정지.",win:"영업 성공!",lose:"다시 도전해 봐요!",lost:"놓친 손님",bc:"최고 연속",max:"최대"}
+};
+let STORE_KEY="midnight-bento-v1",OS_PAUSED=false,lang="en",save={coins:0,unlocked:0,high:[0,0,0,0,0],stars:[0,0,0,0,0],pat:0,tip:0,extra:0},state=null,raf=0,last=0,modal="";
+const t=k=>dict[lang][k],name=o=>o[lang==="ko"?1:0],foodname=i=>name(foods[i]),nums="123456";
+function loadSave(){save={coins:0,unlocked:0,high:[0,0,0,0,0],stars:[0,0,0,0,0],pat:0,tip:0,extra:0};lang="en";try{let z=JSON.parse(localStorage.getItem(STORE_KEY)||"null");if(z){for(const k of ["coins","unlocked","pat","tip","extra"])if(Number.isFinite(z[k]))save[k]=Math.max(0,Math.floor(z[k]));for(const k of ["high","stars"])if(Array.isArray(z[k]))save[k]=Array.from({length:5},(_,i)=>Math.max(0,Math.floor(z[k][i]||0)));save.unlocked=Math.min(4,save.unlocked);save.pat=Math.min(3,save.pat);save.tip=Math.min(3,save.tip);save.extra=Math.min(2,save.extra);if(z.lang==="ko")lang="ko";}}catch(e){}}
+loadSave();
+function store(){try{localStorage.setItem(STORE_KEY,JSON.stringify({...save,lang}));}catch(e){}}
+function labels(){Object.keys(dict[lang]).forEach(k=>{if($(k)&&k!=="home"&&k!=="pause")$(k).textContent=t(k)});$("lang").textContent=lang==="en"?"한국어":"EN";$("coins").textContent="✦ "+save.coins;document.documentElement.lang=lang;}
+function renderHome(){labels();$("choices").innerHTML=shifts.map((s,i)=>'<button class="choice" data-shift="'+i+'" '+(i>save.unlocked?"disabled":"")+'><strong>'+String(i+1).padStart(2,"0")+" / "+name(s)+'</strong><small>'+(i>save.unlocked?"🔒 "+t("lock"):s[2]+"s · "+t("goal")+" "+s[5])+'</small><small style="color:var(--gold)">'+(save.stars[i]?"★".repeat(save.stars[i])+"☆".repeat(3-save.stars[i])+" · ":"")+t("best")+" "+save.high[i]+'</small></button>').join("");$("upgrades").innerHTML=ups.map(u=>'<div class="up"><div><b>'+name(u)+" Lv."+save[u[6]]+"/"+u[5]+'</b><small>'+u[lang==="ko"?3:2]+'</small></div><button class="buy" data-buy="'+u[6]+'" '+(save[u[6]]>=u[5]||save.coins<u[4]*(save[u[6]]+1)?"disabled":"")+'>'+(save[u[6]]>=u[5]?t("max"):"✦ "+u[4]*(save[u[6]]+1))+'</button></div>').join("");}
+function showHome(){cancelAnimationFrame(raf);state=null;hideModal();$("play").classList.add("hidden");$("pause").classList.add("hidden");$("home").classList.remove("hidden");renderHome();}
+$("choices").onclick=e=>{const b=e.target.closest("[data-shift]");if(b&&!b.disabled)start(+b.dataset.shift)};
+$("upgrades").onclick=e=>{const b=e.target.closest("[data-buy]");if(!b||b.disabled)return;const u=ups.find(x=>x[6]===b.dataset.buy);const cost=u[4]*(save[u[6]]+1);if(save.coins>=cost&&save[u[6]]<u[5]){save.coins-=cost;save[u[6]]++;store();renderHome();}};
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function addGuest(){let i=state.orders.indexOf(null);if(i<0)return false;let s=shifts[state.shift],len=s[6][Math.floor(Math.random()*s[6].length)],pat=s[3]+save.pat*4;state.orders[i]={id:state.serial++,foods:shuffle(Array.from({length:s[7]},(_,k)=>k)).slice(0,len),pat,max:pat,cust:customers[Math.floor(Math.random()*customers.length)]};if(state.selected<0)state.selected=i;renderOrders();return true;}
+function start(i){if(i>save.unlocked)return;cancelAnimationFrame(raf);hideModal();const s=shifts[i],total=s[2]+save.extra*5;state={shift:i,time:total,total,orders:[null,null,null],selected:-1,serial:0,box:[],score:0,served:0,lost:0,combo:0,bc:0,next:s[4]*.65,paused:false,active:true,toast:0,render:0};$("home").classList.add("hidden");$("play").classList.remove("hidden");$("pause").classList.remove("hidden");$("target").textContent=t("goal")+": "+s[5];drawFood();addGuest();addGuest();renderBox();stats();toast("",null,0);last=performance.now();raf=requestAnimationFrame(tick);}
+function drawFood(){$("ingredients").innerHTML=foods.map((f,i)=>'<button class="item" data-food="'+i+'" aria-label="'+foodname(i)+'" '+(i>=shifts[state.shift][7]?"disabled":"")+'><span class="key">'+(i+1)+'</span>'+f[2]+foodname(i)+'</button>').join("");}
+function renderOrders(){$("orders").innerHTML=state.orders.map((o,i)=>o?'<button class="order '+(state.selected===i?"selected":"")+'" data-order="'+i+'" aria-label="'+name(o.cust)+': '+o.foods.map(foodname).join(", ")+'" aria-pressed="'+(state.selected===i)+'"><span class="key">'+["Q","W","E"][i]+'</span><span class="label">'+t("dish")+' '+(o.id+1)+'</span><span class="cust">'+name(o.cust)+'</span><span class="row">'+o.foods.map(j=>'<span class="dish" title="'+foodname(j)+'">'+foods[j][2]+'</span>').join("")+'</span><span class="gauge"><i data-gauge="'+i+'" style="width:'+o.pat/o.max*100+'%"></i></span></button>':'<div class="empty">'+t("wait")+'</div>').join("");}
+function renderBox(){let o=state.orders[state.selected],need=o?o.foods.slice():[];$("bento").innerHTML=Array.from({length:4},(_,i)=>{const f=state.box[i];if(f===undefined)return '<div class="slot blank"></div>';let id=need.indexOf(f);if(id>=0)need.splice(id,1);return '<div class="slot '+(id>=0?"good":"bad")+'" title="'+foodname(f)+'">'+foods[f][2]+'</div>'}).join("");}
+function select(i){if(!state||!state.active||state.paused||OS_PAUSED||!state.orders[i])return;state.selected=i;renderOrders();renderBox();}
+$("orders").onclick=e=>{const b=e.target.closest("[data-order]");if(b)select(+b.dataset.order)};
+function add(i){if(!state||!state.active||state.paused||OS_PAUSED||i>=shifts[state.shift][7])return;if(state.selected<0){toast(t("empty"),"err");return;}if(state.box.length>=4){toast(t("full"),"err");return;}state.box.push(i);renderBox();}
+$("ingredients").onclick=e=>{const b=e.target.closest("[data-food]");if(b&&!b.disabled)add(+b.dataset.food)};
+function clear(){if(!state||!state.active||state.paused||OS_PAUSED)return;state.box=[];renderBox();toast("",null,0);}
+function toast(msg,type,dur=2.8){$("toast").textContent=msg;$("toast").className="toast "+(type||"");if(state)state.toast=dur;}
+function stats(){$("timer").textContent=Math.max(0,Math.ceil(state.time));$("timebar").style.width=Math.max(0,state.time/state.total*100)+"%";$("timebar").style.background=state.time<10?"var(--rose)":"var(--jade)";$("score").textContent=state.score;$("combo").textContent="×"+state.combo;$("served").textContent=state.served;}
+function serve(){if(!state||!state.active||state.paused||OS_PAUSED)return;const o=state.orders[state.selected];if(!o){toast(t("empty"),"err");return;}const a=state.box.slice().sort().join(","),b=o.foods.slice().sort().join(",");if(a!==b){state.combo=0;stats();toast(t("mismatch"),"err");return;}state.combo++;state.bc=Math.max(state.bc,state.combo);state.served++;let earned=12+o.foods.length*6+Math.min(state.combo,10)*3+Math.round(6*o.pat/o.max)+save.tip*5;state.score+=earned;state.orders[state.selected]=null;state.selected=state.orders.findIndex(x=>x!==null);state.box=[];state.next=Math.min(state.next,Math.max(.65,shifts[state.shift][4]*.5));renderOrders();renderBox();stats();toast(t("success")+"+"+earned,"ok");}
+$("clear").onclick=clear;$("serve").onclick=serve;
+function tick(now){if(!state||!state.active)return;const d=Math.min(.25,Math.max(0,(now-last)/1000));last=now;if(!state.paused&&!OS_PAUSED){state.time-=d;state.next-=d;state.toast-=d;if(state.toast<=0&&$("toast").textContent)$("toast").textContent="";let changed=false;state.orders.forEach((o,i)=>{if(o){o.pat-=d;if(o.pat<=0){state.orders[i]=null;if(state.selected===i){state.selected=-1;state.box=[];}state.lost++;state.combo=0;toast(t("left"),"err");changed=true;}}});if(state.selected<0){state.selected=state.orders.findIndex(o=>o!==null);if(state.selected>=0)changed=true;}if(state.time<=0){state.time=0;stats();finish();return;}if(state.next<=0){state.next=addGuest()?shifts[state.shift][4]*(.85+Math.random()*.3):.6;}if(changed){renderOrders();renderBox();}if(now-state.render>100){stats();state.orders.forEach((o,i)=>{const p=document.querySelector('[data-gauge="'+i+'"]');if(o&&p){p.style.width=Math.max(0,o.pat/o.max*100)+"%";p.closest(".order").classList.toggle("urgent",o.pat<5)}});state.render=now;}}raf=requestAnimationFrame(tick);}
+function finish(){cancelAnimationFrame(raf);state.active=false;const goal=shifts[state.shift][5];let stars=state.score>=goal*1.55?3:state.score>=goal*1.24?2:state.score>=goal?1:0,earned=Math.floor(state.served/2)+stars*3;save.coins+=earned;save.high[state.shift]=Math.max(save.high[state.shift],state.score);save.stars[state.shift]=Math.max(save.stars[state.shift],stars);if(stars&&state.shift<4)save.unlocked=Math.max(save.unlocked,state.shift+1);store();$("coins").textContent="✦ "+save.coins;state.result={stars,earned};resultModal();}
+function resultModal(){let {stars,earned}=state.result;showModal("result",'<div class="stars">'+"★".repeat(stars)+"☆".repeat(3-stars)+'</div><h2 id="modalTitle">'+t(stars?"win":"lose")+'</h2><p>'+name(shifts[state.shift])+'</p><div class="results">'+[[state.score,"scoreLabel"],["✦ "+earned,"credit"],[state.served,"servedLabel"],["×"+state.bc,"bc"]].map(x=>'<div class="result"><b>'+x[0]+'</b><small>'+t(x[1])+'</small></div>').join("")+'</div><p>'+t("lost")+": "+state.lost+" · "+t("goal")+": "+shifts[state.shift][5]+'</p><div class="buttons"><button class="thin" data-action="home">'+t("home")+'</button><button class="thin" data-action="again">'+t("again")+'</button>'+(stars&&state.shift<4?'<button class="primary" data-action="next">'+t("next")+'</button>':'')+'</div>');}
+function showModal(kind,html){modal=kind;$("modal").innerHTML=html;$("overlay").classList.remove("hidden");$("modal").querySelector("button")?.focus();}
+function hideModal(){modal="";$("overlay").classList.add("hidden");}
+function how(){showModal("how",'<div class="stars">✦</div><h2 id="modalTitle">'+t("how")+'</h2><p style="text-align:left">'+t("howText")+'</p><button class="primary" data-action="close">'+t("start")+'</button>');}
+function pause(){if(!state||!state.active)return;if(state.paused){state.paused=false;last=performance.now();hideModal();return;}state.paused=true;showModal("pause",'<h2 id="modalTitle">'+t("pause")+'</h2><p>'+t("pauseText")+'</p><div class="buttons"><button class="primary" data-action="resume">'+t("resume")+'</button><button class="thin" data-action="home">'+t("home")+'</button></div>');}
+$("how").onclick=how;$("pause").onclick=pause;$("overlay").onclick=e=>{let b=e.target.closest("[data-action]");if(!b)return;let a=b.dataset.action;if(a==="home")showHome();else if(a==="again")osAfterAd(()=>start(state.shift));else if(a==="next")osAfterAd(()=>start(state.shift+1));else if(a==="resume")pause();else if(a==="close")hideModal();};
+$("lang").onclick=()=>{lang=lang==="en"?"ko":"en";store();labels();if(state){$("target").textContent=t("goal")+": "+shifts[state.shift][5];drawFood();renderOrders();renderBox();if(modal==="result")resultModal();else if(modal==="pause"){state.paused=false;pause();}}else{renderHome();if(modal==="how")how();}};
+document.addEventListener("keydown",e=>{let k=e.key.toLowerCase();if(e.repeat)return;if(OS_PAUSED)return;if(k==="p"&&state&&state.active){e.preventDefault();pause();return;}if(modal){if(k==="escape"&&modal==="pause")pause();else if(k==="escape"&&modal==="how")hideModal();return;}if(!state||!state.active||state.paused)return;if(nums.includes(k)&&k.length===1){e.preventDefault();add(+k-1);}else if("qwe".includes(k)&&k.length===1){e.preventDefault();select("qwe".indexOf(k));}else if(k==="enter"){e.preventDefault();serve();}else if(k==="escape"){e.preventDefault();clear();}});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&state&&state.active&&!state.paused)pause();});
+renderHome();
+function osAfterAd(cb){var h=window.__OS_HOST__;if(h&&typeof h.runWithAd==="function")h.runWithAd(cb);else cb();}
+window.__OS_GAME__={
+  pause:function(){OS_PAUSED=true;},
+  resume:function(){OS_PAUSED=false;last=performance.now();},
+  saveProgress:function(){try{store();}catch(e){}},
+  loadProgress:function(){return 100;},
+  setPlayerId:function(pid){if(!pid||typeof pid!=="string")return;STORE_KEY="sr_mb_"+pid+"_midnight-bento-v1";loadSave();if(state&&state.active){store();}else{renderHome();}},
+  applySdkLanguage:function(l){l=String(l||"").toLowerCase();if(l!=="ko"&&l!=="en")return;if(lang!==l){lang=l;store();labels();if(state&&state.active){$("target").textContent=t("goal")+": "+shifts[state.shift][5];drawFood();renderOrders();renderBox();if(modal==="result")resultModal();else if(modal==="pause"){state.paused=false;pause();}}else{renderHome();}}},
+  onBack:function(){if(modal==="result"){showHome();return true;}if(state&&state.active&&!state.paused&&!modal){pause();return true;}return false;}
+};
+try{window.dispatchEvent(new Event("os:game-ready"));}catch(e){}
+</script>
+<script>setTimeout(function(){var b=document.getElementById("osBoot");if(b&&!b.classList.contains("done"))b.classList.add("done");},6000);</script>
+</body></html>

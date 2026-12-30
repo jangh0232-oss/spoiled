@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><title>Moon Courier | Orbital Delivery</title><style>
+:root{color-scheme:dark;--ink:#0b1022;--panel:#111a30;--cyan:#68eadb;--white:#f0f6ff;--muted:#91a5c6;--amber:#ffc76f;--line:#263855}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 25% 0%,#1a2647,#090e1b 58%);color:var(--white);font:500 15px/1.45 system-ui,sans-serif;min-height:100dvh;overflow-x:hidden}button{font:inherit;color:inherit;cursor:pointer;border:0;touch-action:manipulation}button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}button:disabled{opacity:.45;cursor:not-allowed}.shell{max-width:1012px;margin:0 auto;padding:14px 18px 18px;display:flex;flex-direction:column;gap:10px}.top{display:flex;align-items:center;justify-content:space-between;gap:8px}.brand{display:flex;align-items:center;gap:11px}.brandmark{display:grid;place-items:center;font-weight:950;width:40px;height:40px;background:#1e3851;border:1px solid #46778a;border-radius:12px;color:var(--cyan);font-size:23px}.brand h1{font-size:18px;letter-spacing:.07em;line-height:1;margin:0 0 4px}.brand small{color:var(--muted);font-size:10px;letter-spacing:.17em;text-transform:uppercase}.actions{display:flex;gap:6px}.tiny{background:#15243b;border:1px solid #2d4261;border-radius:10px;padding:7px 12px;font-weight:750;min-height:40px}.tiny:hover{background:#263d55}.status{display:grid;grid-template-columns:1.3fr .8fr .9fr 1fr;gap:7px}.metric{background:linear-gradient(130deg,#172743,#111b32);padding:7px 11px;border:1px solid var(--line);border-radius:11px;min-height:51px}.metric label{font-size:9px;letter-spacing:.13em;font-weight:900;color:var(--muted);display:block}.metric strong{font-size:17px;font-variant-numeric:tabular-nums;font-weight:900;white-space:nowrap}.metric #time{color:var(--amber)}.metric #speed{color:var(--cyan)}.arena{position:relative;border:1px solid #435879;border-radius:17px;overflow:hidden;box-shadow:0 20px 80px #0206159c;background:#080d19;isolation:isolate}canvas{display:block;width:100%;aspect-ratio:16/10;touch-action:none;user-select:none}.overlay{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;padding:10px;background:linear-gradient(105deg,#071124e8,#0d1a3544);overflow:auto}.overlay[hidden]{display:none}.card{width:min(490px,94%);text-align:center;padding:22px 25px;border-radius:19px;background:#14223bec;border:1px solid #41577b;box-shadow:0 12px 50px #000a;backdrop-filter:blur(8px)}.kicker{font-size:10px;font-weight:900;letter-spacing:.22em;color:var(--cyan);text-transform:uppercase}.card h2{font-size:clamp(22px,4vw,38px);line-height:1.08;margin:8px 0}.card p{color:#c3d1e7;font-size:14px;margin:10px 0 15px}.guide{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 18px;text-align:center;color:#a9bad6;font-size:11px}.guide div{background:#0c172c;border:1px solid #293f62;border-radius:9px;padding:9px 5px}.guide b{color:var(--white);display:block;font-size:19px;margin-bottom:3px}.primary{background:linear-gradient(120deg,#77f0d8,#47b6df);color:#071925;border-radius:12px;padding:12px 22px;font-weight:950;letter-spacing:.05em;min-width:150px;width:100%;box-shadow:0 5px 20px #42ddd142}.primary:hover{filter:brightness(1.09)}.secondary{background:transparent;color:#9fb4d4;margin-top:8px;padding:5px 15px;font-weight:700}.hint{min-height:31px;display:flex;align-items:center;justify-content:space-between;color:#9cb1cc;font-size:12px;padding:2px 4px;gap:10px}.hint b{color:var(--cyan)}.touch{display:none;align-items:center;justify-content:space-between;gap:10px;padding:2px 18px 6px}.joystick{width:105px;height:105px;border-radius:50%;border:1px solid #6383a3;background:radial-gradient(circle,#152941,#10182c);position:relative;touch-action:none;box-shadow:inset 0 0 32px #0b1124}.joystick:after{content:'+';font-size:34px;font-weight:200;color:#66819e;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}.knob{position:absolute;width:43px;height:43px;border-radius:50%;top:31px;left:31px;background:#75ead7;border:4px solid #439fa9;box-shadow:0 0 22px #4ce6d377;z-index:1;pointer-events:none}.brake{height:87px;width:87px;line-height:1.1;border:2px solid #6c5438;background:#31253a;border-radius:50%;color:#ffd587;font-size:13px;font-weight:900;touch-action:none;box-shadow:0 3px 10px #0009}.brake.on{background:#ffcd7b;color:#4b301b}.touch small{display:block;color:#91a5c6;margin:4px 0;text-align:center;font-size:11px}.foot{color:#7587a5;font-size:10px;text-align:center;letter-spacing:.045em}.medals{font-size:30px;color:#ffd574;letter-spacing:9px;margin:8px}.danger{color:#ff827b!important}.touch-mode .touch{display:flex}.touch-mode .hint .kb{display:none}@media(pointer:coarse),(max-width:650px){.touch{display:flex}.hint .kb{display:none}}@media(max-width:650px){.shell{padding:8px;gap:6px}.brandmark{width:33px;height:33px}.brand h1{font-size:14px}.brand small{font-size:8px}.tiny{padding:6px 8px;min-height:32px;font-size:12px}.status{gap:4px}.metric{padding:5px 7px;min-height:42px}.metric label{font-size:8px}.metric strong{font-size:13px}.arena{border-radius:12px}.card{padding:10px 14px}.card h2{font-size:21px}.card p{font-size:11px;margin:4px 0 7px}.guide{margin:6px 0 9px;font-size:9px}.guide div{padding:4px}.guide b{font-size:14px}.primary{padding:8px}.kicker{font-size:8px}.touch{padding:1px 15px 4px}.joystick{width:95px;height:95px}.knob{top:26px;left:26px}.brake{width:78px;height:78px}.hint{font-size:10px}.foot{font-size:9px}}@media(prefers-reduced-motion:reduce){.card{backdrop-filter:none}}
+</style>
+
+<!-- ===== ONE store H5 Game SDK v1.2.0 additions ===== -->
+<style id="os-bridge-css">
+:root{--os-safe-top:0px;--os-safe-right:0px;--os-safe-bottom:0px;--os-safe-left:0px;}
+body{padding-top:var(--os-safe-top);padding-right:var(--os-safe-right);padding-bottom:var(--os-safe-bottom);padding-left:var(--os-safe-left);}
+#osBoot{position:fixed;inset:0;z-index:9000;background:radial-gradient(circle at 50% 0%,#1b2b52 0%,#0b1022 60%,#060914 100%);display:flex;align-items:center;justify-content:center;padding:24px;color:#f2f6ff;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;}
+#osBoot.done{display:none;}
+.osBootCard{width:100%;max-width:300px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;}
+.osBootKicker{font-size:10.5px;font-weight:800;letter-spacing:.18em;color:#ffd166;}
+.osBootTitle{font-size:28px;font-weight:900;line-height:1.1;letter-spacing:-.02em;}
+.osBootBar{width:200px;max-width:100%;height:8px;border-radius:999px;background:#22305a;overflow:hidden;}
+.osBootFill{height:100%;width:0%;background:linear-gradient(90deg,#ffe29a,#f5b700);transition:width .12s linear;}
+.osBootText{font-size:12px;color:#9fb0d0;font-weight:600;}
+.osBadges{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:8px 0 0;}
+.osBadge{font-size:10px;font-weight:700;line-height:1.35;color:#f3f6ff;background:rgba(15,22,44,.72);border:1px solid rgba(160,180,255,.45);border-radius:999px;padding:3px 9px;letter-spacing:.01em;display:inline-block;}
+#osPause{position:fixed;inset:0;z-index:9500;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(6,9,20,.74);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#f2f6ff;}
+#osPause.show{display:flex;}
+.osPauseCard{width:100%;max-width:320px;background:linear-gradient(180deg,#22335c,#121a33);border:2px solid rgba(150,170,255,.5);border-radius:22px;padding:20px 16px 16px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.55);}
+.osPauseTitle{margin:0;font-size:26px;font-weight:900;line-height:1.1;}
+.osPauseSub{margin:0 0 6px;font-size:13px;color:#c3d0ea;font-weight:600;}
+.osBtn{width:100%;min-height:48px;border-radius:15px;border:0;cursor:pointer;padding:8px 14px;font-size:18px;font-weight:800;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px;touch-action:manipulation;}
+.osBtnGold{background:linear-gradient(180deg,#ffe29a,#f5b700);color:#1b1b3a;box-shadow:0 4px 0 #9a6c00;}
+.osBtnGold:active{transform:translateY(3px);box-shadow:0 1px 0 #9a6c00;}
+.osBtnGhost{background:rgba(255,255,255,.08);color:#e6e9ff;border:2px solid rgba(150,170,255,.45);box-shadow:0 3px 0 rgba(8,10,24,.6);}
+.osBtnGhost:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(8,10,24,.6);}
+</style>
+<!-- ===== ONE store H5 Game SDK v1.2.0 bridge (official CDN, before game interaction) ===== -->
+<script type="module">
+import { createSDK } from "https://h5sdk.onestore.net/lib/v1.2.0/onestore-h5-sdk.min.js";
+
+/* ============================================================
+   ONE store H5 Game SDK bridge (v1.2.0)
+   - 전면 광고 지면 ID는 ONEconsole [수익화 > 인앱 광고]에서 발급받은 뒤
+     아래 INTERSTITIAL_PLACEMENT_ID 값만 교체한다.
+     자리표시자(PLACEHOLDER_INTERSTITIAL_ID)인 동안에는 광고 호출을 건너뛴다.
+   ============================================================ */
+var SDK_VERSION = "v1.2.0";
+var INTERSTITIAL_PLACEMENT_ID = "PLACEHOLDER_INTERSTITIAL_ID";
+var INTERSTITIAL_MIN_INTERVAL_MS = 45000;
+
+var sdk = null;
+var sdkInitialized = false;
+var interstitialSupported = false;
+var interstitialBusy = false;
+var lastInterstitialAt = 0;
+
+var gameApi = null;
+var pendingCalls = [];
+var readyHooked = false;
+
+var causes = { sdk: false, back: false };
+var gamePaused = false;
+var pendingRingerSilent;
+
+function placementConfigured(){
+  return typeof INTERSTITIAL_PLACEMENT_ID === "string" &&
+    INTERSTITIAL_PLACEMENT_ID.length > 0 &&
+    INTERSTITIAL_PLACEMENT_ID !== "PLACEHOLDER_INTERSTITIAL_ID" &&
+    INTERSTITIAL_PLACEMENT_ID.indexOf("PLACEHOLDER") !== 0;
+}
+
+function flushPending(){
+  if (!gameApi && window.__OS_GAME__) gameApi = window.__OS_GAME__;
+  if (!gameApi) return;
+  while (pendingCalls.length){
+    var fn = pendingCalls.shift();
+    try { fn(gameApi); } catch (e) { console.error("[onestore] game hook error", e); }
+  }
+}
+
+function withGame(fn){
+  if (!gameApi && window.__OS_GAME__) gameApi = window.__OS_GAME__;
+  if (gameApi){ try { fn(gameApi); } catch (e) { console.error("[onestore] game hook error", e); } return; }
+  pendingCalls.push(fn);
+  if (readyHooked) return;
+  readyHooked = true;
+  window.addEventListener("os:game-ready", flushPending);
+}
+
+function withGameSync(fn, fallback){
+  var g = gameApi || window.__OS_GAME__;
+  if (!g) return fallback;
+  try { return fn(g); } catch (e) { console.error("[onestore] game hook error", e); return fallback; }
+}
+
+/* ---------- boot / loading overlay ---------- */
+var bootEl = null, bootFill = null, pauseEl = null;
+function q(id){ return document.getElementById(id); }
+function hideBoot(){
+  if (bootEl) bootEl.classList.add("done");
+  try { document.documentElement.classList.add("os-ready"); } catch (e) {}
+}
+function setBootProgress(p){
+  if (bootFill) bootFill.style.width = Math.max(0, Math.min(100, Number(p) || 0)) + "%";
+}
+
+function applySafeArea(sa){
+  if (!sa) return;
+  var root = document.documentElement.style;
+  var keys = ["top", "right", "bottom", "left"];
+  for (var i = 0; i < keys.length; i++){
+    var v = Number(sa[keys[i]]);
+    if (!isFinite(v) || v < 0) v = 0;
+    root.setProperty("--os-safe-" + keys[i], Math.round(v) + "px");
+  }
+}
+
+/* ---------- pause / resume ---------- */
+function syncPause(){
+  var want = causes.sdk || causes.back;
+  if (want && !gamePaused){
+    gamePaused = true;
+    var reason = causes.back ? "back" : "sdk";
+    withGame(function(g){ if (typeof g.pause === "function") g.pause(reason); });
+  } else if (!want && gamePaused){
+    gamePaused = false;
+    var silent = pendingRingerSilent;
+    pendingRingerSilent = undefined;
+    withGame(function(g){ if (typeof g.resume === "function") g.resume(silent); });
+  }
+}
+function showPauseOverlay(){
+  causes.back = true;
+  if (pauseEl) pauseEl.classList.add("show");
+  syncPause();
+}
+function hidePauseOverlay(){
+  causes.back = false;
+  if (pauseEl) pauseEl.classList.remove("show");
+  syncPause();
+}
+function saveNow(){
+  withGame(function(g){ if (typeof g.saveProgress === "function") g.saveProgress(); });
+}
+
+/* ---------- interstitial (IAA) ---------- */
+function isInterstitialAvailable(){
+  return !!(sdk && sdkInitialized && interstitialSupported && placementConfigured() && !interstitialBusy);
+}
+function preloadInterstitial(){
+  if (!(sdk && sdkInitialized && interstitialSupported && placementConfigured())) return;
+  try { sdk.ads.loadInterstitial({ placementId: INTERSTITIAL_PLACEMENT_ID }); }
+  catch (e) { console.warn("[onestore] loadInterstitial error", e); }
+}
+function showInterstitial(){
+  return new Promise(function(resolve){
+    if (!(sdk && sdkInitialized && interstitialSupported && placementConfigured())){ resolve({ shown: false, skipped: "unavailable" }); return; }
+    if (interstitialBusy){ resolve({ shown: false, skipped: "busy" }); return; }
+    var now = Date.now();
+    if (lastInterstitialAt && now - lastInterstitialAt < INTERSTITIAL_MIN_INTERVAL_MS){ resolve({ shown: false, skipped: "interval" }); return; }
+    interstitialBusy = true;
+    lastInterstitialAt = now;
+    var done = function(res){ interstitialBusy = false; preloadInterstitial(); resolve(res || { shown: false }); };
+    var p;
+    try { p = sdk.ads.showInterstitialAsync({ placementId: INTERSTITIAL_PLACEMENT_ID }); }
+    catch (e){ console.warn("[onestore] showInterstitialAsync threw", e); done({ shown: false, reason: "exception" }); return; }
+    Promise.resolve(p).then(function(r){
+      if (r && r.status === "completed"){ done({ shown: true }); return; }
+      var reason = r && r.reason ? r.reason : ((r && r.status) || "failed");
+      if (reason !== "no_fill") console.warn("[onestore] interstitial failed:", reason);
+      done({ shown: false, reason: reason });
+    }, function(e){
+      console.warn("[onestore] interstitial rejected", e && (e.reason || e.message || e));
+      done({ shown: false, reason: (e && e.reason) || "rejected" });
+    });
+  });
+}
+/* 게임이 광고 뒤에 할 일을 넘기면: 광고가 끝나든 실패하든 항상 콜백을 실행 */
+function runWithAd(cb){
+  if (typeof cb !== "function") return;
+  if (!isInterstitialAvailable()){ cb(); return; }
+  var settled = false;
+  var done = function(){ if (settled) return; settled = true; clearTimeout(guard); cb(); };
+  var guard = setTimeout(done, 45000);
+  try { showInterstitial().then(done, done); } catch (e) { done(); }
+}
+
+/* ---------- back button ---------- */
+function onBackPressed(){
+  var r = withGameSync(function(g){ return typeof g.onBack === "function" ? g.onBack() : undefined; }, undefined);
+  if (r === true) return true;
+  if (r === false) return false;
+  if (causes.back) return false;   /* 일시정지 화면이 이미 떠 있으면 앱의 종료 확인 팝업으로 */
+  showPauseOverlay();
+  return true;
+}
+
+window.__OS_HOST__ = {
+  sdkVersion: SDK_VERSION,
+  isInterstitialAvailable: isInterstitialAvailable,
+  showInterstitial: showInterstitial,
+  runWithAd: runWithAd,
+  onBack: onBackPressed,
+  simulatePause: function(){ causes.sdk = true; syncPause(); },
+  simulateResume: function(ringerSilent){ if (typeof ringerSilent === "boolean") pendingRingerSilent = ringerSilent; causes.sdk = false; syncPause(); },
+  setSafeArea: applySafeArea,
+  isPaused: function(){ return gamePaused; },
+  pauseOverlayShown: function(){ return !!(pauseEl && pauseEl.classList.contains("show")); },
+  _testSetPlacement: function(id){ INTERSTITIAL_PLACEMENT_ID = String(id || ""); }
+};
+
+/* ---------- 초기화 ---------- */
+bootEl = q("osBoot"); bootFill = q("osBootFill"); pauseEl = q("osPause");
+(function(){
+  var resumeBtn = q("osResumeBtn"), quitBtn = q("osQuitBtn");
+  if (resumeBtn) resumeBtn.addEventListener("click", function(){ hidePauseOverlay(); });
+  if (quitBtn) quitBtn.addEventListener("click", function(){
+    saveNow();
+    causes.back = false; if (pauseEl) pauseEl.classList.remove("show");
+    if (sdk && sdkInitialized){
+      try { sdk.quit(); } catch (e) { console.warn("[onestore] quit error", e); }
+      syncPause();
+    } else {
+      gamePaused = false; causes.sdk = false; causes.back = false;
+      try { location.reload(); } catch (e) {}
+    }
+  });
+})();
+
+try { sdk = createSDK(); }
+catch (e) { console.error("[onestore] createSDK failed", e); sdk = null; }
+
+if (sdk){
+  /* 리스너는 initializeAsync() 이전에 등록한다 */
+  sdk.on("pause", function(){ causes.sdk = true; saveNow(); syncPause(); });
+  sdk.on("resume", function(ev){
+    if (ev && typeof ev.ringerSilent === "boolean") pendingRingerSilent = ev.ringerSilent;
+    causes.sdk = false; syncPause();
+  });
+  sdk.on("exit", function(){ saveNow(); });
+  sdk.onBackPressed(function(){ return onBackPressed(); });
+
+  sdk.initializeAsync().then(function(info){
+    if (!info || info.err){
+      console.info("[onestore] SDK unavailable:", info && info.err);
+      hideBoot();
+      return;
+    }
+    sdkInitialized = true;
+    withGame(function(g){
+      if (info.playerId && typeof g.setPlayerId === "function") g.setPlayerId(info.playerId);
+      var lang = info.userLanguage || (info.locale ? String(info.locale).split("-")[0] : "");
+      if (lang && typeof g.applySdkLanguage === "function") g.applySdkLanguage(lang);
+    });
+    if (info.safeArea) applySafeArea(info.safeArea);
+    beginLoading();
+  }).catch(function(e){
+    console.error("[onestore] initializeAsync failed:", e && e.reason, e && e.message);
+    hideBoot();
+  });
+} else {
+  hideBoot();
+}
+
+function beginLoading(){
+  var started = false;
+  var deadline = Date.now() + 4000;
+  var timer = setInterval(function(){
+    if (started) return;
+    var p = 100;
+    try { p = gameApi && typeof gameApi.loadProgress === "function" ? gameApi.loadProgress() : 100; } catch (e) { p = 100; }
+    if (Date.now() > deadline) p = 100;
+    p = Math.max(0, Math.min(100, Math.round(p)));
+    try { sdk.setLoadingProgress(p); } catch (e) {}
+    setBootProgress(p);
+    if (p < 100) return;
+    started = true;
+    clearInterval(timer);
+    sdk.startGameAsync().then(function(){
+      try { interstitialSupported = !!(sdk.ads && sdk.ads.isSupported("interstitial")); }
+      catch (e) { interstitialSupported = false; }
+      hideBoot();
+      preloadInterstitial();
+    }).catch(function(e){
+      console.error("[onestore] startGameAsync failed:", e && e.reason, e && e.message);
+      hideBoot();
+    });
+  }, 100);
+}
+</script>
+
+</head><body>
+<div id="osBoot" role="status" aria-live="polite">
+  <div class="osBootCard">
+    <div class="osBootKicker">SPOILED ROTTEN · AI GAME</div>
+    <div class="osBootTitle">Moon Courier</div>
+    <div class="osBootBar"><div class="osBootFill" id="osBootFill"></div></div>
+    <div class="osBootText" id="osBootText">불러오는 중…</div>
+  </div>
+</div>
+<div id="osPause" role="dialog" aria-modal="true" aria-label="일시정지">
+  <div class="osPauseCard">
+    <div class="osBootKicker">PAUSED</div>
+    <h2 class="osPauseTitle">일시정지</h2>
+    <p class="osPauseSub">잠깐 쉬는 중이에요.</p>
+    <button id="osResumeBtn" class="osBtn osBtnGold" type="button">▶ 계속하기</button>
+    <button id="osQuitBtn" class="osBtn osBtnGhost" type="button">게임 종료</button>
+  </div>
+</div>
+
+<main class="shell"><header class="top"><div class="brand"><div class="brandmark">✦</div><div><h1>MOON COURIER</h1><small>Orbital delivery division</small></div></div><div class="actions"><button id="help" class="tiny" aria-label="How to play">?</button><button id="pause" class="tiny">Pause</button><button id="restart" class="tiny" title="Restart run">↻</button></div></header>
+<section class="status" aria-label="Game status"><div class="metric"><label>CONTRACT</label><strong id="contract">01 / 06</strong></div><div class="metric"><label>TIME</label><strong id="time">45.0s</strong></div><div class="metric"><label>SHIELD</label><strong id="shield">● ● ●</strong></div><div class="metric"><label>VELOCITY</label><strong id="speed">0 m/s</strong></div></section>
+<div class="arena"><canvas id="game" width="960" height="600" aria-label="Moon Courier flight field"></canvas><div class="overlay" id="overlay"><article class="card" id="card"></article></div></div>
+<div class="hint"><span id="objective"><b>MISSION:</b> Deliver six priority parcels.</span><span class="kb">WASD / arrows · Space brake · P pause</span><span id="score">SCORE 00000</span></div>
+<div class="touch"><div><div class="joystick" id="joystick" role="button" tabindex="0" aria-label="Virtual steering joystick"><div class="knob" id="knob"></div></div><small>STEER</small></div><div style="text-align:center;color:#91a5c6;font-weight:700;font-size:12px">GLIDE<br><span style="font-size:20px;color:#68eadb">✦</span><br>DOCK GENTLY</div><button class="brake" id="brake" aria-label="Hold to brake">BRAKE<br>◉</button></div><footer class="foot">A precision arcade game · offline play · high score saved on this device · no ads or purchases</footer><div class="osBadges"><span class="osBadge">이용등급: 자체등급분류 후 표시</span><span class="osBadge">AI 활용 제작 (AI Game)</span></div>
+</main><script>
+'use strict';
+const C=document.getElementById('game'),ctx=C.getContext('2d'),$=x=>document.getElementById(x),W=960,H=600;
+const levels=[
+ {name:'Lunar Express',dock:[810,295],start:[120,295],time:45,rocks:[[414,159,32],[476,433,45],[625,175,29]],moving:[]},
+ {name:'Crater Run',dock:[815,430],start:[110,145],time:47,rocks:[[360,225,52],[530,318,70],[688,150,42],[346,454,33]],moving:[[575,122,25,50,0,.82,0]]},
+ {name:'Ice Relay',dock:[135,490],start:[835,110],time:49,rocks:[[674,274,50],[513,410,42],[338,196,48],[275,425,32]],moving:[[499,205,27,0,108,1.3,0],[680,434,24,79,0,1.17,2]]},
+ {name:'Signal Canyon',dock:[810,115],start:[135,490],time:51,rocks:[[270,340,51],[417,256,62],[575,348,55],[736,465,45],[760,266,35]],moving:[[490,120,26,108,0,1.1,0],[635,475,29,0,69,1.55,1]]},
+ {name:'Shadow Station',dock:[115,115],start:[825,480],time:55,rocks:[[720,300,57],[565,175,43],[490,420,64],[310,300,62],[185,425,36]],moving:[[439,130,25,108,0,1.65,0],[725,475,27,0,65,1.6,3],[210,205,23,0,74,1.33,2]]},
+ {name:'Midnight Orbit',dock:[830,300],start:[115,300],time:58,rocks:[[290,140,56],[290,455,64],[492,300,58],[665,126,52],[665,474,51]],moving:[[395,180,28,0,103,1.62,0],[585,420,29,0,106,1.50,1.7],[760,300,24,0,90,2.0,1.4]]}
+];
+let mode='menu',level=0,score=0,best=0,time=45,shield=3,ship={x:120,y:295,vx:0,vy:0,angle:0},elapsed=0,streak=0,inv=0,dockCharge=0,particles=[],trail=[],rocks=[],last=performance.now(),keys=new Set(),joy={x:0,y:0},joyID=null,brakeID=null,touchBrake=false,stageScore=0,medalTotal=0;
+let HIGH_KEY='moonCourierHigh_v1',OS_PAUSED=false;function loadBest(){try{best=Math.max(0,Number(localStorage.getItem(HIGH_KEY))||0)}catch(e){best=0}}loadBest();
+const rnd=(n)=>{let x=Math.sin(n*127.1+311.7)*43758.5453123;return x-Math.floor(x)};const stars=Array.from({length:175},(_,i)=>({x:rnd(i+10)*W,y:rnd(i+367)*H,r:.25+rnd(i+119)*1.55,a:.25+rnd(i+892)*.75}));
+const speed=()=>Math.hypot(ship.vx,ship.vy);const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));const updateBest=()=>{if(score>best){best=score;try{localStorage.setItem(HIGH_KEY,String(best))}catch(e){}}};
+function overlay(k,title,body,guide,button,action,sub,subAction){$('overlay').hidden=false;$('card').innerHTML='<div class="kicker">'+k+'</div><h2>'+title+'</h2><p>'+body+'</p>'+(guide?'<div class="guide"><div><b>↗</b>THRUST<br>Arrows / WASD</div><div><b>◉</b>BRAKE<br>Hold Space</div><div><b>✦</b>DOCK<br>Under 40 m/s</div></div>':'')+'<button class="primary" id="nextButton">'+button+'</button>'+(sub?'<button class="secondary" id="subButton">'+sub+'</button>':'');$('nextButton').onclick=action;if(sub)$('subButton').onclick=subAction;$('nextButton').focus({preventScroll:true});}
+function setLevel(i){level=i;let l=levels[level];ship={x:l.start[0],y:l.start[1],vx:0,vy:0,angle:Math.atan2(l.dock[1]-l.start[1],l.dock[0]-l.start[0])};time=l.time;shield=3;inv=0;elapsed=0;dockCharge=0;particles=[];trail=[];rocks=l.rocks.map((r,j)=>({x:r[0],y:r[1],r:r[2],baseX:r[0],baseY:r[1],seed:j+1+level*13,move:false})).concat(l.moving.map((r,j)=>({x:r[0],y:r[1],baseX:r[0],baseY:r[1],r:r[2],dx:r[3],dy:r[4],freq:r[5],phase:r[6],seed:j+25+level*19,move:true})));resetInput();updateUI()}
+function begin(){score=0;streak=0;medalTotal=0;setLevel(0);play();}
+function play(){mode='play';$('overlay').hidden=true;$('pause').textContent='Pause';resetInput();C.focus({preventScroll:true});last=performance.now();}
+function resetInput(){keys.clear();joy.x=joy.y=0;joyID=null;brakeID=null;touchBrake=false;$('knob').style.transform='translate(0,0)';$('brake').classList.remove('on')}
+function showMenu(){setLevel(0);mode='menu';score=0;updateUI();$('pause').textContent='Pause';overlay('MISSION 001 • SINGLE PLAYER','The moon is waiting.','Your tiny cargo ship carries six urgent parcels. Glide through debris, brake before the dock and deliver with all shields intact.<br><b>Personal best: '+best.toLocaleString()+'</b>',true,'LAUNCH COURIER',begin)}
+function pauseGame(){if(mode==='play'){mode='pause';resetInput();$('pause').textContent='Resume';overlay('SYSTEM HOLD','Flight paused','Your ship and contract timer are frozen.',false,'RESUME',play,'Restart run',showMenu)}else if(mode==='pause')play()}
+function help(){if(mode==='play'||mode==='pause'){mode='pause';resetInput();$('pause').textContent='Resume';overlay('FLIGHT MANUAL','Steer. Drift. Brake.','Use the arrow keys, WASD, or on-screen joystick. Releasing thrust lets you drift. Hold Space or BRAKE to slow down. Reach the green dock, stay inside and below 40 m/s for a short moment. Three asteroid hits end a contract.',true,'BACK TO FLIGHT',play)}else if(mode==='menu'){overlay('FLIGHT MANUAL','Steer. Drift. Brake.','Move with keys or the left virtual joystick. Hold Space or BRAKE to slow. Green rings mark your destination; docking charges automatically below 40 m/s. A clean, fast landing earns extra points. Complete six contracts in a row.',true,'LAUNCH COURIER',begin,'Back',showMenu)}}
+function win(){mode='complete';let clean=shield===3;streak=clean?streak+1:0;let earned=1000+Math.round(time*25)+shield*160+streak*125;score+=earned;let stars=shield===3&&time>levels[level].time*.5?3:shield>=2?2:1;medalTotal+=stars;updateBest();updateUI();resetInput();let body='<div class="medals">'+'★'.repeat(stars)+'☆'.repeat(3-stars)+'</div>+'+earned.toLocaleString()+' credits • '+score.toLocaleString()+' total<br>Time remaining '+time.toFixed(1)+'s'+(clean?' · Perfect shields!':'');if(level===levels.length-1){mode='won';overlay('ALL SIX CONTRACTS COMPLETE','Legend of the moon.',body+'<br>Medals '+medalTotal+' / 18 · Best '+best.toLocaleString(),false,'PLAY AGAIN',begin,'Command center',showMenu)}else overlay('CONTRACT DELIVERED',levels[level].name+' complete!',body,false,'NEXT CONTRACT',()=>{setLevel(level+1);play()},'Command center',showMenu)}
+function lose(reason){mode='lost';updateBest();resetInput();overlay('CONTRACT FAILED',reason,'You reached contract '+(level+1)+' / 6. Current score '+score.toLocaleString()+'. No credits lost from completed deliveries.',false,'RETRY CONTRACT',()=>osAfterAd(()=>{setLevel(level);play()}),'Start new run',showMenu)}
+function hit(x,y){if(inv>0)return;shield--;inv=1.35;dockCharge=0;for(let i=0;i<15;i++){let a=rnd(i+Math.floor(elapsed*100))*Math.PI*2,v=40+rnd(i+10)*140;particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:.7,color:'#ff9e79'})}if(shield<=0)lose('Cargo shield down');}
+function controls(){let x=(keys.has('ArrowRight')||keys.has('d')||keys.has('D')?1:0)-(keys.has('ArrowLeft')||keys.has('a')||keys.has('A')?1:0)+joy.x,y=(keys.has('ArrowDown')||keys.has('s')||keys.has('S')?1:0)-(keys.has('ArrowUp')||keys.has('w')||keys.has('W')?1:0)+joy.y;let n=Math.hypot(x,y);if(n>1){x/=n;y/=n}return{x,y,brake:keys.has(' ')||touchBrake}}
+function update(dt){if(mode!=='play')return;elapsed+=dt;time=Math.max(0,time-dt);if(time<=0){lose('Contract expired');return}inv=Math.max(0,inv-dt);let input=controls(),f=input.brake?5.4:.28;ship.vx+=input.x*290*dt;ship.vy+=input.y*290*dt;ship.vx*=Math.exp(-f*dt);ship.vy*=Math.exp(-f*dt);let v=speed();if(v>250){ship.vx*=250/v;ship.vy*=250/v}if(Math.hypot(input.x,input.y)>.15){let target=Math.atan2(input.y,input.x),delta=Math.atan2(Math.sin(target-ship.angle),Math.cos(target-ship.angle));ship.angle+=delta*Math.min(1,dt*9)}ship.x+=ship.vx*dt;ship.y+=ship.vy*dt;
+ if(ship.x<20||ship.x>W-20){ship.x=clamp(ship.x,20,W-20);if(Math.abs(ship.vx)>100)hit(ship.x,ship.y);ship.vx*=-.52}if(ship.y<20||ship.y>H-20){ship.y=clamp(ship.y,20,H-20);if(Math.abs(ship.vy)>100)hit(ship.x,ship.y);ship.vy*=-.52}
+ for(let r of rocks){if(r.move){r.x=r.baseX+r.dx*Math.sin(elapsed*r.freq+r.phase);r.y=r.baseY+r.dy*Math.sin(elapsed*r.freq+r.phase)}let dx=ship.x-r.x,dy=ship.y-r.y,d=Math.hypot(dx,dy),rr=r.r+14;if(d<rr){let nx=d>.01?dx/d:1,ny=d>.01?dy/d:0;ship.x=r.x+nx*(rr+1);ship.y=r.y+ny*(rr+1);let dot=ship.vx*nx+ship.vy*ny;if(dot<0){ship.vx-=1.45*dot*nx;ship.vy-=1.45*dot*ny;}ship.vx+=nx*45;ship.vy+=ny*45;hit(ship.x,ship.y)}}
+ if(mode!=='play')return;
+ let [dx,dy]=levels[level].dock;let dist=Math.hypot(ship.x-dx,ship.y-dy);if(dist<38&&speed()<40){dockCharge+=dt;if(dockCharge>.85){win();return}}else dockCharge=Math.max(0,dockCharge-dt*2);
+ if(Math.hypot(input.x,input.y)>.14&&Math.random()<.55){particles.push({x:ship.x-Math.cos(ship.angle)*15,y:ship.y-Math.sin(ship.angle)*15,vx:-Math.cos(ship.angle)*75-ship.vx*.125,vy:-Math.sin(ship.angle)*75-ship.vy*.125,life:.3+Math.random()*.3,color:'#6de6dd'})}
+ trail.push({x:ship.x,y:ship.y});if(trail.length>20)trail.shift();for(let p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt}particles=particles.filter(p=>p.life>0).slice(-90);updateUI()}
+function updateUI(){$('contract').textContent=String(level+1).padStart(2,'0')+' / 06';$('time').textContent=Math.max(0,time).toFixed(1)+'s';$('time').classList.toggle('danger',time<10);$('shield').textContent='● '.repeat(shield)+'○ '.repeat(3-shield);$('shield').classList.toggle('danger',shield===1);$('speed').textContent=Math.round(speed())+' m/s';$('score').textContent='SCORE '+String(score).padStart(5,'0');$('objective').innerHTML='<b>MISSION:</b> '+levels[level].name+(dockCharge>0?' · DOCKING…':'')}
+function circ(x,y,r,fill){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill()}
+function ring(x,y,r,color,w=1){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.strokeStyle=color;ctx.lineWidth=w;ctx.stroke()}
+function draw(t){let l=levels[level];const bg=ctx.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#121c36');bg.addColorStop(.47,'#090e20');bg.addColorStop(1,'#172942');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);let neb=ctx.createRadialGradient(760,95,15,760,95,360);neb.addColorStop(0,'#3d65814a');neb.addColorStop(1,'#121c3600');ctx.fillStyle=neb;ctx.fillRect(0,0,W,H);for(let s of stars){circ(s.x,s.y,s.r,'rgba(189,218,254,'+s.a*.68+')')}ctx.save();ctx.globalAlpha=.32;ctx.strokeStyle='#456184';ctx.lineWidth=.5;for(let x=0;x<W;x+=80){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}for(let y=0;y<H;y+=80){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}ctx.restore();
+ ctx.strokeStyle='#638eb25c';ctx.lineWidth=1;ctx.setLineDash([5,9]);ctx.beginPath();ctx.moveTo(l.start[0],l.start[1]);ctx.lineTo(l.dock[0],l.dock[1]);ctx.stroke();ctx.setLineDash([]);
+ let [sx,sy]=l.start;ring(sx,sy,30,'#7f91b15c',2);ctx.fillStyle='#7289aa';ctx.font='700 12px system-ui';ctx.textAlign='center';ctx.fillText('ORIGIN',sx,sy-40);
+ for(let r of rocks){ctx.save();ctx.translate(r.x,r.y);let angle=(r.seed%10)*.5+(r.move?t*.0002:0);ctx.rotate(angle);ctx.beginPath();for(let i=0;i<11;i++){let a=i*Math.PI*2/11,rr=r.r*(.83+rnd(r.seed*17+i)*.29);if(i===0)ctx.moveTo(Math.cos(a)*rr,Math.sin(a)*rr);else ctx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}ctx.closePath();let g=ctx.createLinearGradient(-r.r,-r.r,r.r,r.r);g.addColorStop(0,'#69738e');g.addColorStop(.4,'#3c4865');g.addColorStop(1,'#212941');ctx.fillStyle=g;ctx.fill();ctx.strokeStyle=r.move?'#e8b16d':'#8194b6';ctx.lineWidth=2.1;ctx.stroke();for(let i=0;i<3;i++){let xx=(rnd(r.seed*22+i)-.5)*r.r*1.05,yy=(rnd(r.seed*33+i)-.5)*r.r;ring(xx,yy,r.r*(.09+rnd(r.seed*19+i)*.12),'#1c29475c',2)}ctx.restore();if(r.move){ctx.strokeStyle='#ffb86b44';ctx.lineWidth=1;ctx.setLineDash([3,5]);ctx.beginPath();ctx.moveTo(r.baseX-r.dx,r.baseY-r.dy);ctx.lineTo(r.baseX+r.dx,r.baseY+r.dy);ctx.stroke();ctx.setLineDash([])}}
+ let [dx,dy]=l.dock;let glow=ctx.createRadialGradient(dx,dy,0,dx,dy,82);glow.addColorStop(0,'#6cf5c73e');glow.addColorStop(1,'#6cf5c700');ctx.fillStyle=glow;ctx.fillRect(dx-85,dy-85,170,170);
+ ring(dx,dy,52+4*Math.sin(t*.003),'#73ead448',2);ring(dx,dy,39,'#71f4d2',3);ring(dx,dy,32,'#305f6b',1);ctx.fillStyle='#82ffdf';ctx.font='900 13px system-ui';ctx.textAlign='center';ctx.fillText('DROP ZONE',dx,dy-64);ctx.font='700 12px system-ui';ctx.fillText('< 40 m/s',dx,dy+67);if(dockCharge>0){ctx.beginPath();ctx.arc(dx,dy,45,-Math.PI/2,-Math.PI/2+(dockCharge/.85)*Math.PI*2);ctx.strokeStyle='#f6ffe6';ctx.lineWidth=5;ctx.stroke()}ctx.strokeStyle='#75edc9';ctx.lineWidth=1.75;for(let i=0;i<4;i++){let a=(Math.PI/2)*i;ctx.beginPath();ctx.moveTo(dx+Math.cos(a)*30,dy+Math.sin(a)*30);ctx.lineTo(dx+Math.cos(a)*37,dy+Math.sin(a)*37);ctx.stroke()}
+ trail.forEach((q,i)=>circ(q.x,q.y,2+(i/trail.length)*3,'rgba(111,231,223,'+(.04+i/trail.length*.15)+')'));for(let p of particles)circ(p.x,p.y,2.5,p.color);
+ ctx.save();ctx.translate(ship.x,ship.y);ctx.rotate(ship.angle);if(inv>0&&Math.floor(t/100)%2===0)ctx.globalAlpha=.4;ring(0,0,19,shield===1?'#ff7e725e':'#65f1d45e',2);const input=controls();if(Math.hypot(input.x,input.y)>.15&&mode==='play'){ctx.beginPath();ctx.moveTo(-13,-6);ctx.lineTo(-24-9*Math.sin(t*.035),0);ctx.lineTo(-13,6);ctx.fillStyle='#79fff1';ctx.fill()}ctx.beginPath();ctx.moveTo(21,0);ctx.lineTo(-10,-12);ctx.lineTo(-15,-8);ctx.lineTo(-11,0);ctx.lineTo(-15,8);ctx.lineTo(-10,12);ctx.closePath();ctx.fillStyle='#d6e9f4';ctx.fill();ctx.strokeStyle='#87e4ee';ctx.lineWidth=1.5;ctx.stroke();ctx.beginPath();ctx.moveTo(12,0);ctx.lineTo(-6,-5);ctx.lineTo(-6,5);ctx.closePath();ctx.fillStyle='#43778c';ctx.fill();ctx.fillStyle='#ffc76f';ctx.fillRect(-14,-4,5,8);ctx.restore();
+ if(mode==='play'){let dist=Math.hypot(ship.x-dx,ship.y-dy);if(dist<100){ctx.textAlign='center';ctx.font='900 15px system-ui';ctx.fillStyle=speed()<40?'#93ffe5':'#ffca7b';ctx.fillText(speed()<40?'✓ LANDING SPEED':'BRAKE!',ship.x,ship.y-31)}}
+ ctx.strokeStyle='#435e80';ctx.lineWidth=2;ctx.strokeRect(9,9,W-18,H-18);ctx.fillStyle='#a4bfdf66';ctx.font='700 12px system-ui';ctx.textAlign='left';ctx.fillText('LUNA / SECTOR '+String(level+1).padStart(2,'0'),24,H-24);ctx.textAlign='right';ctx.fillText(Math.round(Math.hypot(ship.x-dx,ship.y-dy))+' m TO DOCK',W-24,H-24)}
+function frame(t){let dt=Math.min(.035,Math.max(0,(t-last)/1000));last=t;if(!OS_PAUSED)update(dt);draw(t);requestAnimationFrame(frame)}
+const movement=['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','a','w','s','d','A','W','S','D',' '];window.addEventListener('keydown',e=>{if(!OS_PAUSED&&movement.includes(e.key)&&mode==='play'){e.preventDefault();keys.add(e.key)}if((e.key==='p'||e.key==='P'||e.key==='Escape')&&!e.repeat)pauseGame()},{passive:false});window.addEventListener('keyup',e=>keys.delete(e.key));window.addEventListener('blur',()=>{if(mode==='play')pauseGame()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='play')pauseGame()});
+function stick(e){let b=$('joystick').getBoundingClientRect(),x=(e.clientX-b.left-b.width/2)/(b.width*.34),y=(e.clientY-b.top-b.height/2)/(b.height*.34),d=Math.hypot(x,y);if(d>1){x/=d;y/=d}joy.x=x;joy.y=y;$('knob').style.transform='translate('+x*b.width*.27+'px,'+y*b.width*.27+'px)'}
+$('joystick').addEventListener('pointerdown',e=>{if(mode!=='play')return;e.preventDefault();joyID=e.pointerId;$('joystick').setPointerCapture(e.pointerId);stick(e)});$('joystick').addEventListener('pointermove',e=>{if(e.pointerId===joyID)stick(e)});for(let ev of ['pointerup','pointercancel','lostpointercapture'])$('joystick').addEventListener(ev,e=>{if(e.pointerId===joyID){joyID=null;joy.x=joy.y=0;$('knob').style.transform='translate(0,0)'}});
+$('brake').addEventListener('pointerdown',e=>{if(mode!=='play')return;e.preventDefault();brakeID=e.pointerId;touchBrake=true;$('brake').setPointerCapture(e.pointerId);$('brake').classList.add('on')});for(let ev of ['pointerup','pointercancel','lostpointercapture'])$('brake').addEventListener(ev,e=>{if(e.pointerId===brakeID){brakeID=null;touchBrake=false;$('brake').classList.remove('on')}});
+$('help').onclick=help;$('pause').onclick=pauseGame;$('restart').onclick=()=>{if(mode==='play'||mode==='pause'){mode='pause';resetInput();$('pause').textContent='Resume';overlay('RESTART CONFIRMATION','Return to command?','Your current run will end. Your personal best stays saved.',false,'START OVER',begin,'Resume',play)}else showMenu()};
+if(matchMedia('(pointer:coarse)').matches)document.body.classList.add('touch-mode');C.tabIndex=0;showMenu();requestAnimationFrame(frame);
+function osAfterAd(cb){var h=window.__OS_HOST__;if(h&&typeof h.runWithAd==='function')h.runWithAd(cb);else cb();}
+window.__OS_GAME__={
+  pause:function(){OS_PAUSED=true;resetInput();},
+  resume:function(){OS_PAUSED=false;last=performance.now();},
+  saveProgress:function(){try{updateBest();}catch(e){}},
+  loadProgress:function(){return 100;},
+  setPlayerId:function(pid){if(!pid||typeof pid!=='string')return;HIGH_KEY='sr_mc_'+pid+'_high';loadBest();},
+  onBack:function(){if(mode==='play'){pauseGame();return true;}return false;}
+};
+try{window.dispatchEvent(new Event('os:game-ready'));}catch(e){}
+</script>
+<script>setTimeout(function(){var b=document.getElementById("osBoot");if(b&&!b.classList.contains("done"))b.classList.add("done");},6000);</script>
+</body></html>

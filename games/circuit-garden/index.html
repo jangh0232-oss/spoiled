@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><meta name="theme-color" content="#102d2a"><title>Circuit Garden · A quiet puzzle</title>
+<style>
+:root{color-scheme:dark;--bg:#0b2422;--card:#153532;--line:#294b43;--white:#f2f8e7;--muted:#aebf9e;--mint:#8cebc4;--gold:#f5ca76;--ink:#153332}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--white);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}body{background:radial-gradient(ellipse at 10% 3%,#24554b 0,transparent 42%),radial-gradient(ellipse at 90% 84%,#234137 0,transparent 37%),#0b2422;min-height:100svh}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}button:disabled{opacity:.36;cursor:not-allowed}a{color:var(--mint)}
+.shell{max-width:1160px;margin:auto;padding:28px 32px 22px}.eyebrow{font-size:11px;letter-spacing:.24em;font-weight:800;text-transform:uppercase;color:var(--mint)}.header{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:0 0 25px}.brand{display:flex;gap:15px;align-items:center}.brand-icon{width:60px;height:60px;border-radius:21px;background:linear-gradient(145deg,#c5f2b5,#62cbae);display:grid;place-items:center;box-shadow:0 10px 35px #0005;color:#164c3d}.brand h1{font-family:Georgia,serif;font-weight:normal;font-size:clamp(30px,5vw,46px);letter-spacing:-.045em;line-height:.95;margin:7px 0 0}.brand-sub{font-size:12px;color:var(--muted);margin:9px 0 0}.head-actions{display:flex;gap:7px}.pill{background:#112d2a;border:1px solid #497368;border-radius:99px;padding:9px 14px;font-size:12px;font-weight:700;white-space:nowrap}.pill:hover{background:#224a41}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 326px;gap:17px;align-items:start}.panel{background:linear-gradient(125deg,#193e38,#122f2c);border:1px solid #49645a;border-radius:25px;box-shadow:0 18px 45px #0003;overflow:hidden}.board-card{padding:22px}.board-top{display:flex;gap:12px;justify-content:space-between;align-items:center;margin-bottom:15px}.board-title{margin:6px 0 0;font-family:Georgia,serif;font-size:27px;font-weight:normal;letter-spacing:-.04em}.pulse{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--mint);white-space:nowrap}.pulse i{width:9px;height:9px;border-radius:50%;background:#9bf8ca;box-shadow:0 0 13px #9bf8ca}.field{display:grid;place-items:center;padding:clamp(7px,1.6vw,15px);background:#0b2425;border-radius:19px;border:1px solid #39534c;position:relative;overflow:hidden}.field::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 48%,#284c3b77,transparent 60%)}.grid{display:grid;width:min(100%,550px);gap:clamp(3px,1vw,8px);aspect-ratio:1;position:relative;z-index:1}.tile{position:relative;border:1px solid #32564c;border-radius:clamp(5px,1.2vw,11px);padding:0;aspect-ratio:1;display:grid;place-items:center;min-width:0;background:linear-gradient(135deg,#234741,#17322f);transition:background .16s ease,border .16s ease,box-shadow .16s ease,transform .1s;overflow:hidden}.tile:not(.source):hover{background:#2c5146;border-color:#91b8a1;z-index:2}.tile:not(.source):active{transform:scale(.93)}.tile.powered{border-color:#5c946c;background:linear-gradient(135deg,#345847,#1f4537);box-shadow:inset 0 0 18px #66f1ac12,0 0 12px #69f7b00b}.tile.source{border:1px solid #edc775;background:radial-gradient(circle,#627752,#3f6244 65%,#284833);box-shadow:inset 0 0 18px #efcd7566}.tile.hinted{animation:flash 1.2s ease}.tile svg{display:block;width:100%;height:100%;pointer-events:none;overflow:visible}.track{fill:none;stroke:#6c8978;stroke-width:12;stroke-linecap:round;stroke-linejoin:round;opacity:.65}.powered .track{stroke:#8ff0c0;opacity:1;filter:drop-shadow(0 0 2px #5fba91)}.trackHi{fill:none;stroke:#e7fde3;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.42}.tile:not(.powered) .trackHi{opacity:.2}.node{fill:#79917d;stroke:#bdd0b5;stroke-width:1.2}.powered .node{fill:#e2f5b8;stroke:#fff8d2;stroke-width:2}.leaf{fill:#f2cb80;stroke:#fff4c2;stroke-width:1}.tile:not(.powered) .leaf{fill:#5d796a;stroke:#90a79b}.ring{fill:#36594d;stroke:#9cc3a0;stroke-width:2}.powered .ring{fill:#467953;stroke:#a5f2b9}.source .ring{fill:#f4d68f;stroke:#fff4cb;stroke-width:2.5}.source .spark{fill:#79552f}.line-tip{fill:#d3e4b5;opacity:.55}.source .track{stroke:#f2cd77}.source .trackHi{stroke:#fff5d6}
+.board-bottom{display:flex;justify-content:space-between;gap:10px;align-items:center;padding-top:18px;flex-wrap:wrap}.help-line{color:#b8cabe;font-size:12px;margin:0}.toolbar{display:flex;gap:7px;flex-wrap:wrap}.control{background:#24473e;border:1px solid #5a7361;border-radius:11px;padding:8px 10px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:5px}.control:hover:not(:disabled){background:#376352}.control span:first-child{font-size:16px}.control.strong{background:#b8edbd;color:#1b4431;border-color:#b8edbd}.control.strong:hover{background:#d3f5d1}
+.side{display:flex;flex-direction:column;gap:13px}.stats{padding:19px}.stats h2,.journal h2,.about h2{font-family:Georgia,serif;font-size:22px;font-weight:normal;margin:6px 0 15px;letter-spacing:-.04em}.stat-row{display:flex;justify-content:space-between;margin-top:10px;color:#c7d4bc;font-size:13px}.stat-big{font-size:28px;color:var(--gold);font-weight:800;letter-spacing:-.045em}.stat-row b{color:var(--white)}.bar{height:9px;background:#0d2823;overflow:hidden;border-radius:99px;margin:7px 0 17px;border:1px solid #355747}.bar div{height:100%;width:0;background:linear-gradient(90deg,#75be92,#bcedac);border-radius:99px;transition:width .18s}.numbers{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin:0}.metric{background:#0e2b29;border:1px solid #36554b;border-radius:12px;padding:10px 8px}.metric b{font-weight:800;font-size:22px;display:block;line-height:1;margin-bottom:6px}.metric span{color:#a6bbae;font-size:10px;text-transform:uppercase;letter-spacing:.06em;font-weight:800}
+.journal{padding:19px}.tabs{display:flex;gap:5px;margin:0 0 12px}.tab{border:1px solid #577b69;border-radius:8px;padding:8px 12px;font-size:12px;background:transparent;flex:1;font-weight:700}.tab[aria-pressed=true]{background:#bce6ab;color:#203a2f;border-color:#bce6ab}.level-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.level{padding:6px 2px;border:1px solid #3e6554;background:#0d2c27;border-radius:8px;aspect-ratio:1;font-size:13px;font-weight:750;position:relative}.level.current{background:#355a46;color:#f9e0a2;border-color:#f5ca76}.level:not(:disabled):hover{background:#446b53}.level.done{color:#a7e4a1}.level small{display:block;color:#e5c178;font-size:7px;letter-spacing:0;white-space:nowrap;line-height:1}.level.locked{background:#122b28;color:#7c9b8b;opacity:.45}.daily{padding:15px;background:#0e2c28;border:1px solid #3d6958;border-radius:14px}.daily p{font-size:13px;color:#bfd2b1;line-height:1.5}.daily strong{font-size:16px;color:var(--gold)}.daily button{width:100%;margin-top:6px;justify-content:center}.about{padding:17px 19px}.about p{font-size:12px;line-height:1.55;color:#adcaad;margin:0}.footer{color:#92b2a0;font-size:11px;text-align:center;padding-top:18px;letter-spacing:.05em}.toast{font-size:12px;color:#f5d290;min-height:17px;margin:10px 0 0;line-height:1.3}
+dialog{max-width:min(92vw,470px);width:100%;border:1px solid #87ad79;border-radius:24px;background:linear-gradient(145deg,#234d40,#12312d);color:#fff;box-shadow:0 22px 90px #0009;padding:26px;text-align:left;margin:auto;max-height:90dvh;overflow:auto}dialog::backdrop{background:#041711b8;backdrop-filter:blur(4px)}dialog h2{font:normal 32px/1.1 Georgia,serif;letter-spacing:-.04em;margin:10px 0}dialog p,dialog li{font-size:14px;color:#d7e3cd;line-height:1.55}dialog ul{padding-left:20px}.modal-actions{display:flex;gap:8px;align-items:center;margin-top:18px;flex-wrap:wrap}.modal-actions button{font-weight:800;font-size:14px;border-radius:11px;padding:12px 16px;border:1px solid #6c9680;background:#31594c}.modal-actions .primary{background:#bdeab1;border-color:#bdeab1;color:#1d3d33;flex:1}.modal-actions button:hover{filter:brightness(1.1)}.mini-art{display:flex;gap:6px;align-items:center;margin:16px 0}.mini-art div{width:58px;height:58px;background:#173d35;border:1px solid #749d7e;border-radius:9px;display:grid;place-items:center;color:#b9f0bb}.mini-art svg{width:48px;height:48px}.stars{font-size:42px;letter-spacing:.13em;color:var(--gold);margin:10px 0}.modal-top{display:flex;gap:12px;align-items:center}.winline{font-size:13px;color:#c3dcb1}.hide{display:none!important}@keyframes flash{0%,100%{box-shadow:0 0 0 transparent}50%{box-shadow:inset 0 0 27px #ebd58e,0 0 15px #ebd58e;border-color:#f5d68c}}
+@media(max-width:800px){.shell{padding:18px 14px}.layout{grid-template-columns:minmax(0,1fr)}.side{display:grid;grid-template-columns:1fr 1fr;align-items:start}.about{grid-column:1/-1}.board-card{padding:15px}.header{margin-bottom:18px}.brand-icon{width:48px;height:48px;border-radius:15px}.brand-sub{font-size:11px}.pill{padding:8px 10px}.grid{width:min(100%,470px)}}@media(max-width:465px){.brand{gap:9px}.brand-icon{display:none}.header{align-items:flex-start}.head-actions{flex-direction:column;gap:4px}.brand-sub{max-width:240px}.shell{padding:14px 9px}.side{grid-template-columns:1fr}.stats,.journal,.about{padding:16px}.board-title{font-size:23px}.board-card{padding:12px}.board-top{margin-bottom:10px}.panel{border-radius:19px}.grid{gap:4px}.board-bottom{padding-top:10px}.help-line{font-size:11px}.level{aspect-ratio:1.25}.pulse{font-size:11px}.toolbar{width:100%;justify-content:space-between}.control{flex:1;justify-content:center;padding:7px 5px}.field{padding:6px}.footer{padding-bottom:5px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<!-- ===== ONE store H5 Game SDK v1.2.0 additions ===== -->
+<style id="os-bridge-css">
+:root{--os-safe-top:0px;--os-safe-right:0px;--os-safe-bottom:0px;--os-safe-left:0px;}
+body{padding-top:var(--os-safe-top);padding-right:var(--os-safe-right);padding-bottom:var(--os-safe-bottom);padding-left:var(--os-safe-left);}
+#osBoot{position:fixed;inset:0;z-index:9000;background:radial-gradient(circle at 50% 0%,#1b2b52 0%,#0b1022 60%,#060914 100%);display:flex;align-items:center;justify-content:center;padding:24px;color:#f2f6ff;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;}
+#osBoot.done{display:none;}
+.osBootCard{width:100%;max-width:300px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;}
+.osBootKicker{font-size:10.5px;font-weight:800;letter-spacing:.18em;color:#ffd166;}
+.osBootTitle{font-size:28px;font-weight:900;line-height:1.1;letter-spacing:-.02em;}
+.osBootBar{width:200px;max-width:100%;height:8px;border-radius:999px;background:#22305a;overflow:hidden;}
+.osBootFill{height:100%;width:0%;background:linear-gradient(90deg,#ffe29a,#f5b700);transition:width .12s linear;}
+.osBootText{font-size:12px;color:#9fb0d0;font-weight:600;}
+.osBadges{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:8px 0 0;}
+.osBadge{font-size:10px;font-weight:700;line-height:1.35;color:#f3f6ff;background:rgba(15,22,44,.72);border:1px solid rgba(160,180,255,.45);border-radius:999px;padding:3px 9px;letter-spacing:.01em;display:inline-block;}
+#osPause{position:fixed;inset:0;z-index:9500;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(6,9,20,.74);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#f2f6ff;}
+#osPause.show{display:flex;}
+.osPauseCard{width:100%;max-width:320px;background:linear-gradient(180deg,#22335c,#121a33);border:2px solid rgba(150,170,255,.5);border-radius:22px;padding:20px 16px 16px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.55);}
+.osPauseTitle{margin:0;font-size:26px;font-weight:900;line-height:1.1;}
+.osPauseSub{margin:0 0 6px;font-size:13px;color:#c3d0ea;font-weight:600;}
+.osBtn{width:100%;min-height:48px;border-radius:15px;border:0;cursor:pointer;padding:8px 14px;font-size:18px;font-weight:800;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px;touch-action:manipulation;}
+.osBtnGold{background:linear-gradient(180deg,#ffe29a,#f5b700);color:#1b1b3a;box-shadow:0 4px 0 #9a6c00;}
+.osBtnGold:active{transform:translateY(3px);box-shadow:0 1px 0 #9a6c00;}
+.osBtnGhost{background:rgba(255,255,255,.08);color:#e6e9ff;border:2px solid rgba(150,170,255,.45);box-shadow:0 3px 0 rgba(8,10,24,.6);}
+.osBtnGhost:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(8,10,24,.6);}
+</style>
+<!-- ===== ONE store H5 Game SDK v1.2.0 bridge (official CDN, before game interaction) ===== -->
+<script type="module">
+import { createSDK } from "https://h5sdk.onestore.net/lib/v1.2.0/onestore-h5-sdk.min.js";
+
+/* ============================================================
+   ONE store H5 Game SDK bridge (v1.2.0)
+   - 전면 광고 지면 ID는 ONEconsole [수익화 > 인앱 광고]에서 발급받은 뒤
+     아래 INTERSTITIAL_PLACEMENT_ID 값만 교체한다.
+     자리표시자(PLACEHOLDER_INTERSTITIAL_ID)인 동안에는 광고 호출을 건너뛴다.
+   ============================================================ */
+var SDK_VERSION = "v1.2.0";
+var INTERSTITIAL_PLACEMENT_ID = "PLACEHOLDER_INTERSTITIAL_ID";
+var INTERSTITIAL_MIN_INTERVAL_MS = 45000;
+
+var sdk = null;
+var sdkInitialized = false;
+var interstitialSupported = false;
+var interstitialBusy = false;
+var lastInterstitialAt = 0;
+
+var gameApi = null;
+var pendingCalls = [];
+var readyHooked = false;
+
+var causes = { sdk: false, back: false };
+var gamePaused = false;
+var pendingRingerSilent;
+
+function placementConfigured(){
+  return typeof INTERSTITIAL_PLACEMENT_ID === "string" &&
+    INTERSTITIAL_PLACEMENT_ID.length > 0 &&
+    INTERSTITIAL_PLACEMENT_ID !== "PLACEHOLDER_INTERSTITIAL_ID" &&
+    INTERSTITIAL_PLACEMENT_ID.indexOf("PLACEHOLDER") !== 0;
+}
+
+function flushPending(){
+  if (!gameApi && window.__OS_GAME__) gameApi = window.__OS_GAME__;
+  if (!gameApi) return;
+  while (pendingCalls.length){
+    var fn = pendingCalls.shift();
+    try { fn(gameApi); } catch (e) { console.error("[onestore] game hook error", e); }
+  }
+}
+
+function withGame(fn){
+  if (!gameApi && window.__OS_GAME__) gameApi = window.__OS_GAME__;
+  if (gameApi){ try { fn(gameApi); } catch (e) { console.error("[onestore] game hook error", e); } return; }
+  pendingCalls.push(fn);
+  if (readyHooked) return;
+  readyHooked = true;
+  window.addEventListener("os:game-ready", flushPending);
+}
+
+function withGameSync(fn, fallback){
+  var g = gameApi || window.__OS_GAME__;
+  if (!g) return fallback;
+  try { return fn(g); } catch (e) { console.error("[onestore] game hook error", e); return fallback; }
+}
+
+/* ---------- boot / loading overlay ---------- */
+var bootEl = null, bootFill = null, pauseEl = null;
+function q(id){ return document.getElementById(id); }
+function hideBoot(){
+  if (bootEl) bootEl.classList.add("done");
+  try { document.documentElement.classList.add("os-ready"); } catch (e) {}
+}
+function setBootProgress(p){
+  if (bootFill) bootFill.style.width = Math.max(0, Math.min(100, Number(p) || 0)) + "%";
+}
+
+function applySafeArea(sa){
+  if (!sa) return;
+  var root = document.documentElement.style;
+  var keys = ["top", "right", "bottom", "left"];
+  for (var i = 0; i < keys.length; i++){
+    var v = Number(sa[keys[i]]);
+    if (!isFinite(v) || v < 0) v = 0;
+    root.setProperty("--os-safe-" + keys[i], Math.round(v) + "px");
+  }
+}
+
+/* ---------- pause / resume ---------- */
+function syncPause(){
+  var want = causes.sdk || causes.back;
+  if (want && !gamePaused){
+    gamePaused = true;
+    var reason = causes.back ? "back" : "sdk";
+    withGame(function(g){ if (typeof g.pause === "function") g.pause(reason); });
+  } else if (!want && gamePaused){
+    gamePaused = false;
+    var silent = pendingRingerSilent;
+    pendingRingerSilent = undefined;
+    withGame(function(g){ if (typeof g.resume === "function") g.resume(silent); });
+  }
+}
+function showPauseOverlay(){
+  causes.back = true;
+  if (pauseEl) pauseEl.classList.add("show");
+  syncPause();
+}
+function hidePauseOverlay(){
+  causes.back = false;
+  if (pauseEl) pauseEl.classList.remove("show");
+  syncPause();
+}
+function saveNow(){
+  withGame(function(g){ if (typeof g.saveProgress === "function") g.saveProgress(); });
+}
+
+/* ---------- interstitial (IAA) ---------- */
+function isInterstitialAvailable(){
+  return !!(sdk && sdkInitialized && interstitialSupported && placementConfigured() && !interstitialBusy);
+}
+function preloadInterstitial(){
+  if (!(sdk && sdkInitialized && interstitialSupported && placementConfigured())) return;
+  try { sdk.ads.loadInterstitial({ placementId: INTERSTITIAL_PLACEMENT_ID }); }
+  catch (e) { console.warn("[onestore] loadInterstitial error", e); }
+}
+function showInterstitial(){
+  return new Promise(function(resolve){
+    if (!(sdk && sdkInitialized && interstitialSupported && placementConfigured())){ resolve({ shown: false, skipped: "unavailable" }); return; }
+    if (interstitialBusy){ resolve({ shown: false, skipped: "busy" }); return; }
+    var now = Date.now();
+    if (lastInterstitialAt && now - lastInterstitialAt < INTERSTITIAL_MIN_INTERVAL_MS){ resolve({ shown: false, skipped: "interval" }); return; }
+    interstitialBusy = true;
+    lastInterstitialAt = now;
+    var done = function(res){ interstitialBusy = false; preloadInterstitial(); resolve(res || { shown: false }); };
+    var p;
+    try { p = sdk.ads.showInterstitialAsync({ placementId: INTERSTITIAL_PLACEMENT_ID }); }
+    catch (e){ console.warn("[onestore] showInterstitialAsync threw", e); done({ shown: false, reason: "exception" }); return; }
+    Promise.resolve(p).then(function(r){
+      if (r && r.status === "completed"){ done({ shown: true }); return; }
+      var reason = r && r.reason ? r.reason : ((r && r.status) || "failed");
+      if (reason !== "no_fill") console.warn("[onestore] interstitial failed:", reason);
+      done({ shown: false, reason: reason });
+    }, function(e){
+      console.warn("[onestore] interstitial rejected", e && (e.reason || e.message || e));
+      done({ shown: false, reason: (e && e.reason) || "rejected" });
+    });
+  });
+}
+/* 게임이 광고 뒤에 할 일을 넘기면: 광고가 끝나든 실패하든 항상 콜백을 실행 */
+function runWithAd(cb){
+  if (typeof cb !== "function") return;
+  if (!isInterstitialAvailable()){ cb(); return; }
+  var settled = false;
+  var done = function(){ if (settled) return; settled = true; clearTimeout(guard); cb(); };
+  var guard = setTimeout(done, 45000);
+  try { showInterstitial().then(done, done); } catch (e) { done(); }
+}
+
+/* ---------- back button ---------- */
+function onBackPressed(){
+  var r = withGameSync(function(g){ return typeof g.onBack === "function" ? g.onBack() : undefined; }, undefined);
+  if (r === true) return true;
+  if (r === false) return false;
+  if (causes.back) return false;   /* 일시정지 화면이 이미 떠 있으면 앱의 종료 확인 팝업으로 */
+  showPauseOverlay();
+  return true;
+}
+
+window.__OS_HOST__ = {
+  sdkVersion: SDK_VERSION,
+  isInterstitialAvailable: isInterstitialAvailable,
+  showInterstitial: showInterstitial,
+  runWithAd: runWithAd,
+  onBack: onBackPressed,
+  simulatePause: function(){ causes.sdk = true; syncPause(); },
+  simulateResume: function(ringerSilent){ if (typeof ringerSilent === "boolean") pendingRingerSilent = ringerSilent; causes.sdk = false; syncPause(); },
+  setSafeArea: applySafeArea,
+  isPaused: function(){ return gamePaused; },
+  pauseOverlayShown: function(){ return !!(pauseEl && pauseEl.classList.contains("show")); },
+  _testSetPlacement: function(id){ INTERSTITIAL_PLACEMENT_ID = String(id || ""); }
+};
+
+/* ---------- 초기화 ---------- */
+bootEl = q("osBoot"); bootFill = q("osBootFill"); pauseEl = q("osPause");
+(function(){
+  var resumeBtn = q("osResumeBtn"), quitBtn = q("osQuitBtn");
+  if (resumeBtn) resumeBtn.addEventListener("click", function(){ hidePauseOverlay(); });
+  if (quitBtn) quitBtn.addEventListener("click", function(){
+    saveNow();
+    causes.back = false; if (pauseEl) pauseEl.classList.remove("show");
+    if (sdk && sdkInitialized){
+      try { sdk.quit(); } catch (e) { console.warn("[onestore] quit error", e); }
+      syncPause();
+    } else {
+      gamePaused = false; causes.sdk = false; causes.back = false;
+      try { location.reload(); } catch (e) {}
+    }
+  });
+})();
+
+try { sdk = createSDK(); }
+catch (e) { console.error("[onestore] createSDK failed", e); sdk = null; }
+
+if (sdk){
+  /* 리스너는 initializeAsync() 이전에 등록한다 */
+  sdk.on("pause", function(){ causes.sdk = true; saveNow(); syncPause(); });
+  sdk.on("resume", function(ev){
+    if (ev && typeof ev.ringerSilent === "boolean") pendingRingerSilent = ev.ringerSilent;
+    causes.sdk = false; syncPause();
+  });
+  sdk.on("exit", function(){ saveNow(); });
+  sdk.onBackPressed(function(){ return onBackPressed(); });
+
+  sdk.initializeAsync().then(function(info){
+    if (!info || info.err){
+      console.info("[onestore] SDK unavailable:", info && info.err);
+      hideBoot();
+      return;
+    }
+    sdkInitialized = true;
+    withGame(function(g){
+      if (info.playerId && typeof g.setPlayerId === "function") g.setPlayerId(info.playerId);
+      var lang = info.userLanguage || (info.locale ? String(info.locale).split("-")[0] : "");
+      if (lang && typeof g.applySdkLanguage === "function") g.applySdkLanguage(lang);
+    });
+    if (info.safeArea) applySafeArea(info.safeArea);
+    beginLoading();
+  }).catch(function(e){
+    console.error("[onestore] initializeAsync failed:", e && e.reason, e && e.message);
+    hideBoot();
+  });
+} else {
+  hideBoot();
+}
+
+function beginLoading(){
+  var started = false;
+  var deadline = Date.now() + 4000;
+  var timer = setInterval(function(){
+    if (started) return;
+    var p = 100;
+    try { p = gameApi && typeof gameApi.loadProgress === "function" ? gameApi.loadProgress() : 100; } catch (e) { p = 100; }
+    if (Date.now() > deadline) p = 100;
+    p = Math.max(0, Math.min(100, Math.round(p)));
+    try { sdk.setLoadingProgress(p); } catch (e) {}
+    setBootProgress(p);
+    if (p < 100) return;
+    started = true;
+    clearInterval(timer);
+    sdk.startGameAsync().then(function(){
+      try { interstitialSupported = !!(sdk.ads && sdk.ads.isSupported("interstitial")); }
+      catch (e) { interstitialSupported = false; }
+      hideBoot();
+      preloadInterstitial();
+    }).catch(function(e){
+      console.error("[onestore] startGameAsync failed:", e && e.reason, e && e.message);
+      hideBoot();
+    });
+  }, 100);
+}
+</script>
+
+</head><body>
+<div id="osBoot" role="status" aria-live="polite">
+  <div class="osBootCard">
+    <div class="osBootKicker">SPOILED ROTTEN · AI GAME</div>
+    <div class="osBootTitle">Circuit Garden</div>
+    <div class="osBootBar"><div class="osBootFill" id="osBootFill"></div></div>
+    <div class="osBootText" id="osBootText">불러오는 중…</div>
+  </div>
+</div>
+<div id="osPause" role="dialog" aria-modal="true" aria-label="일시정지">
+  <div class="osPauseCard">
+    <div class="osBootKicker">PAUSED</div>
+    <h2 class="osPauseTitle">일시정지</h2>
+    <p class="osPauseSub">잠깐 쉬는 중이에요.</p>
+    <button id="osResumeBtn" class="osBtn osBtnGold" type="button">▶ 계속하기</button>
+    <button id="osQuitBtn" class="osBtn osBtnGhost" type="button">게임 종료</button>
+  </div>
+</div>
+
+<main class="shell">
+<header class="header"><div class="brand"><div class="brand-icon" aria-hidden="true"><svg width="43" height="43" viewBox="0 0 48 48"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M24 37V12M24 24H11V13M24 29h13V17"/><g fill="currentColor"><circle cx="24" cy="10" r="5"/><circle cx="11" cy="11" r="4"/><circle cx="37" cy="15" r="4"/></g></svg></div><div><span class="eyebrow" data-en="A quiet connection puzzle" data-ko="고요한 연결 퍼즐">A quiet connection puzzle</span><h1>Circuit Garden</h1><p class="brand-sub" data-en="Turn little paths into a living garden." data-ko="작은 길을 돌려 살아 있는 정원을 만드세요.">Turn little paths into a living garden.</p></div></div><div class="head-actions"><button class="pill" id="lang" aria-label="Switch language">한국어</button><button class="pill" id="help" data-en="How to play" data-ko="게임 방법">How to play</button></div></header>
+<div class="layout"><section class="panel board-card" aria-labelledby="level-name"><div class="board-top"><div><div class="eyebrow" id="chapter">Plot 01 · Spring</div><h2 class="board-title" id="level-name">First Light</h2></div><span class="pulse"><i></i><span id="pulse">Garden offline</span></span></div><div class="field"><div class="grid" id="grid" role="group" aria-label="Puzzle grid"></div></div><div class="board-bottom"><p class="help-line" data-en="Tap to turn · Right-click to reverse · Arrows + Enter" data-ko="탭으로 회전 · 우클릭으로 반대 회전 · 방향키 + Enter">Tap to turn · Right-click to reverse · Arrows + Enter</p><div class="toolbar"><button id="undo" class="control" title="Undo (Z)"><span aria-hidden="true">↶</span><span data-en="Undo" data-ko="되돌리기">Undo</span></button><button id="hint" class="control" title="Hint (H)"><span aria-hidden="true">✧</span><span data-en="Hint" data-ko="힌트">Hint</span></button><button id="restart" class="control" title="Reset level"><span aria-hidden="true">⟲</span><span data-en="Reset" data-ko="재시작">Reset</span></button></div></div><p class="toast" id="toast" role="status" aria-live="polite"></p></section>
+<aside class="side"><section class="panel stats"><span class="eyebrow" data-en="Garden monitor" data-ko="정원 상태">Garden monitor</span><h2 data-en="Bring it to life" data-ko="정원에 생명을">Bring it to life</h2><div class="stat-row"><span data-en="Tiles powered" data-ko="연결된 타일">Tiles powered</span><b id="count">0 / 9</b></div><div class="bar" role="progressbar" aria-label="Powered tiles" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress"><div id="bar"></div></div><div class="numbers"><div class="metric"><b id="moves">0</b><span data-en="Turns" data-ko="회전">Turns</span></div><div class="metric"><b id="leaks">0</b><span data-en="Open ends" data-ko="끊긴 길">Open ends</span></div><div class="metric"><b id="hints">3</b><span data-en="Hints left" data-ko="남은 힌트">Hints left</span></div></div></section>
+<section class="panel journal"><span class="eyebrow" data-en="Your journal" data-ko="나의 정원">Your journal</span><h2 data-en="Choose a plot" data-ko="정원 고르기">Choose a plot</h2><div class="tabs"><button class="tab" id="storyTab" aria-pressed="true" data-en="Campaign" data-ko="캠페인">Campaign</button><button class="tab" id="dailyTab" aria-pressed="false" data-en="Daily garden" data-ko="오늘의 정원">Daily garden</button></div><div class="level-grid" id="levels"></div><div class="daily hide" id="daily"><strong id="dailyDate"></strong><p id="dailyMsg"></p><button class="control strong" id="dailyPlay" data-en="Play today's garden" data-ko="오늘의 정원 재생">Play today's garden</button></div><p class="toast" id="journalStatus"></p></section><section class="panel about"><span class="eyebrow" data-en="Slow down & grow" data-ko="천천히 자라는 시간">Slow down & grow</span><p data-en="No timer and no rush. Every turn is a chance to see the same garden differently. Progress is stored on this device." data-ko="시간 제한도 서두를 이유도 없어요. 타일을 돌릴 때마다 정원의 새로운 모습을 발견하세요. 진행 상황은 이 기기에만 저장됩니다.">No timer and no rush. Every turn is a chance to see the same garden differently. Progress is stored on this device.</p></section></aside></div>
+<div class="osBadges"><span class="osBadge">이용등급: 자체등급분류 후 표시</span><span class="osBadge">AI 활용 제작 (AI Game)</span></div>
+<footer class="footer">CIRCUIT GARDEN · MADE WITH CARE · v1.0.0</footer></main>
+<dialog id="helpDialog"><span class="eyebrow" data-en="A moment of calm" data-ko="잠시 쉬어 가세요">A moment of calm</span><h2 data-en="Let the garden glow." data-ko="정원을 밝히세요.">Let the garden glow.</h2><div class="mini-art" aria-hidden="true"><div><svg viewBox="0 0 60 60"><path d="M30 10V50M30 30H50" stroke="#789889" stroke-width="9" stroke-linecap="round"/><circle cx="30" cy="30" r="9" fill="#a9b7a0"/></svg></div><span style="font-size:22px">↻</span><div><svg viewBox="0 0 60 60"><path d="M10 30H50M30 30V50" stroke="#a4edbf" stroke-width="9" stroke-linecap="round"/><circle cx="30" cy="30" r="9" fill="#f4d68f"/></svg></div><span style="font-size:22px">✧</span><div><svg viewBox="0 0 60 60"><path d="M10 30H30" stroke="#a4edbf" stroke-width="9" stroke-linecap="round"/><path d="M30 16Q47 18 43 33Q39 43 22 43Q19 27 30 16Z" fill="#f2cb80"/></svg></div></div><ul><li data-en="Tap any tile to rotate its paths clockwise. Right-click rotates the other way." data-ko="타일을 누르면 길이 시계 방향으로 회전합니다. 우클릭으로 반대로 돌릴 수 있습니다.">Tap any tile to rotate its paths clockwise. Right-click rotates the other way.</li><li data-en="The golden sun is fixed. Make matching paths all the way out from it." data-ko="금빛 태양은 고정됩니다. 태양에서 이어지는 길을 서로 연결하세요.">The golden sun is fixed. Make matching paths all the way out from it.</li><li data-en="Power every tile and close every open end to finish the garden." data-ko="모든 타일에 에너지를 전달하고 끊긴 길이 없어야 정원이 완성됩니다.">Power every tile and close every open end to finish the garden.</li><li data-en="Keyboard: arrow keys move focus; Enter/Space turns, Shift+Enter reverses. Z undoes, H hints." data-ko="키보드: 방향키로 이동, Enter/Space 회전, Shift+Enter 반대 회전. Z 되돌리기, H 힌트.">Keyboard: arrow keys move focus; Enter/Space turns, Shift+Enter reverses. Z undoes, H hints.</li></ul><p data-en="Stars reward fewer turns and unused hints. There is no time limit." data-ko="회전을 적게 할수록, 힌트를 아낄수록 별을 더 많이 받습니다. 시간 제한은 없습니다.">Stars reward fewer turns and unused hints. There is no time limit.</p><div class="modal-actions"><button class="primary" id="closeHelp" data-en="Let's grow" data-ko="시작하기">Let's grow</button></div></dialog>
+<dialog id="winDialog"><span class="eyebrow" data-en="A little triumph" data-ko="작은 성취">A little triumph</span><h2 data-en="A garden in bloom!" data-ko="정원이 활짝 피었어요!">A garden in bloom!</h2><div class="stars" id="stars" aria-label="Stars earned"></div><p id="winText"></p><p class="winline" id="winSubtitle"></p><div class="modal-actions"><button id="viewGarden" data-en="View garden" data-ko="정원 보기">View garden</button><button class="primary" id="nextLevel" data-en="Next plot" data-ko="다음 정원">Next plot</button></div></dialog>
+<script>
+"use strict";
+const Q=s=>document.getElementById(s),DIR=[[-1,0],[0,1],[1,0],[0,-1]],BITS=[1,2,4,8],MAX=24;
+const namesEN=['First Light','Morning Dew','Little Sprout','Fern Corner','Soft Rain','Greenhouse','Honey Path','Ivy Gate','Lily Pond','Orchard','Silver Moss','Sun Terrace','Quiet Creek','Wild Meadow','Golden Fern','Willow Bend','Night Bloom','Tea Garden','Moon Ivy','Hidden Vale','Firefly Grove','Everglow','The Long Path','Garden of Stars'];
+const namesKO=['첫 빛','아침 이슬','작은 새싹','양치식물','보슬비','온실','꿀빛 길','담쟁이 문','연못','과수원','은빛 이끼','햇빛 테라스','고요한 시냇물','야생초원','황금 양치','버드나무','밤꽃','차 정원','달빛 담쟁이','숨은 골짜기','반딧불 숲','영원의 빛','긴 오솔길','별의 정원'];
+const seasonEN=['Spring','Summer','Autumn','Winter'],seasonKO=['봄','여름','가을','겨울'];
+let STORAGE='circuit-garden-v1',OS_PAUSED=false;
+function defaultState(){return {lang:'en',unlocked:1,stars:{},daily:{},active:null,first:true}}
+function load(){try{const x=JSON.parse(localStorage.getItem(STORAGE));if(x&&typeof x==='object')return{...defaultState(),...x}}catch(e){}return defaultState()}
+let prefs=load(),lang=prefs.lang==='ko'?'ko':'en',storyLevel=1,mode='story',level=1,n=3,source=0,solution=[],board=[],initial=[],moves=0,hints=3,history=[],powered=new Set(),leaks=0,won=false,optimal=0,day='',focusID=0,toastTimer;
+function persist(){try{localStorage.setItem(STORAGE,JSON.stringify(prefs))}catch(e){}}
+function t(en,ko){return lang==='ko'?ko:en}
+function dateKey(){let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function rand(seed){let x=seed>>>0;return()=>{x=(x+0x6D2B79F5)|0;let v=Math.imul(x^(x>>>15),1|x);v^=v+Math.imul(v^(v>>>7),61|v);return((v^(v>>>14))>>>0)/4294967296}}
+function rot(mask,k=1){k=((k%4)+4)%4;return ((mask<<k)|(mask>>>(4-k)))&15}
+function neighbors(i,size){const r=Math.floor(i/size),c=i%size;let out=[];for(let d=0;d<4;d++){let y=r+DIR[d][0],x=c+DIR[d][1];if(y>=0&&y<size&&x>=0&&x<size)out.push([y*size+x,d])}return out}
+function gen(size,seed){let r=rand(seed),m=Array(size*size).fill(0),root=size<=4?0:Math.floor(size*size/2),seen=new Set([root]),stack=[root];while(stack.length){let idx=stack[stack.length-1],choices=neighbors(idx,size).filter(([i])=>!seen.has(i));if(!choices.length){stack.pop();continue}let [next,d]=choices[Math.floor(r()*choices.length)];m[idx]|=BITS[d];m[next]|=BITS[(d+2)%4];seen.add(next);if(r()<.23&&stack.length>3)stack.splice(Math.floor(r()*(stack.length-1)),0,next);else stack.push(next)}
+// Restore connectivity if branch insertion changed the DFS frontier order; every added tile has one prior connecting edge.
+let starting=m.map((v,i)=>i===root?v:rot(v,Math.floor(r()*4)));if(starting.every((v,i)=>v===m[i])){const idx=m.findIndex((v,i)=>i!==root&&rot(v)!==v);starting[idx]=rot(starting[idx])}
+let min=0;for(let i=0;i<m.length;i++){for(let j=0;j<3;j++){if(rot(starting[i],j)===m[i]||rot(starting[i],-j)===m[i]){min+=j;break}}}
+return{m,root,starting,min}}
+function levelSize(l){return l<=3?3:l<=8?4:l<=15?5:l<=21?6:7}
+function snapshot(){prefs.active={mode,level,day,board:board.slice(),moves,hints,won};persist()}
+function start(m,l=1,restore=null){mode=m;level=l;if(mode==='story')storyLevel=level;day=dateKey();n=mode==='daily'?6:levelSize(level);const seed=mode==='daily'?Number(day.replaceAll('-',''))*143+683:982657+level*125139;let p=gen(n,seed);source=p.root;solution=p.m;initial=p.starting;optimal=p.min;board=initial.slice();moves=0;hints=3;history=[];won=false;focusID=0;
+if(restore&&restore.board&&restore.board.length===board.length&&restore.board.every((v,i)=>Number.isInteger(v)&&v>0&&v<=15&&(rot(solution[i],0)===v||rot(solution[i],1)===v||rot(solution[i],2)===v||rot(solution[i],3)===v))&&restore.board[source]===solution[source]){board=restore.board.slice();moves=Math.max(0,Number(restore.moves)||0);hints=Math.max(0,Math.min(3,Number(restore.hints)||0));won=!!restore.won}
+Q('toast').textContent='';if(Q('winDialog').open)Q('winDialog').close();renderGrid();renderJournal();renderText();update(false);snapshot()}
+function scan(){powered=new Set([source]);const stack=[source];while(stack.length){let i=stack.pop();for(let [j,d]of neighbors(i,n)){if((board[i]&BITS[d])&&(board[j]&BITS[(d+2)%4])&&!powered.has(j)){powered.add(j);stack.push(j)}}}leaks=0;for(let i=0;i<board.length;i++)for(let d=0;d<4;d++){if(!(board[i]&BITS[d]))continue;const near=neighbors(i,n).find(v=>v[1]===d);if(!near||!(board[near[0]]&BITS[(d+2)%4]))leaks++}}
+function icon(mask,root){let p='',hi='';const points=[[50,0],[100,50],[50,100],[0,50]];for(let d=0;d<4;d++)if(mask&BITS[d]){p+='M50 50L'+points[d][0]+' '+points[d][1]+' ';hi+='M48 48L'+(points[d][0]===50?48:points[d][0])+' '+(points[d][1]===50?48:points[d][1])+' '}
+let degree=BITS.filter(k=>mask&k).length;
+let center=root?'<circle class="ring" cx="50" cy="50" r="22"/><path class="spark" d="M50 33L55 45L67 50L55 55L50 67L45 55L33 50L45 45Z"/>':degree===1?'<path class="leaf" d="M49 37Q68 31 67 47Q65 64 42 64Q35 49 49 37Z"/><path d="M44 59L58 45" stroke="#5a906f" stroke-width="2" opacity=".7"/>':degree>2?'<circle class="ring" cx="50" cy="50" r="13"/><circle class="node" cx="50" cy="50" r="5"/>':'<circle class="node" cx="50" cy="50" r="5"/>';
+return '<svg aria-hidden="true" viewBox="0 0 100 100"><path class="track" d="'+p+'"/><path class="trackHi" d="'+hi+'"/>'+center+'</svg>'}
+function renderGrid(){Q('grid').style.gridTemplateColumns='repeat('+n+',minmax(0,1fr))';Q('grid').innerHTML='';board.forEach((mask,i)=>{let el=document.createElement('button');el.className='tile'+(i===source?' source':'');el.type='button';el.dataset.index=i;el.tabIndex=i===focusID?0:-1;el.addEventListener('click',e=>{setFocus(i,false);turn(i,e.shiftKey?-1:1)});el.addEventListener('contextmenu',e=>{e.preventDefault();setFocus(i,true);turn(i,-1)});el.addEventListener('focus',()=>setFocus(i,false));el.addEventListener('keydown',e=>{let d={'ArrowUp':0,'ArrowRight':1,'ArrowDown':2,'ArrowLeft':3}[e.key];if(d!==undefined){e.preventDefault();let j=neighbors(i,n).find(a=>a[1]===d);if(j)setFocus(j[0],true)}else if(e.key==='Enter'||e.key===' '){e.preventDefault();turn(i,e.shiftKey?-1:1)}});Q('grid').append(el)})}
+function setFocus(i,actually){focusID=i;let els=Q('grid').children;for(let j=0;j<els.length;j++)els[j].tabIndex=j===i?0:-1;if(actually&&els[i])els[i].focus({preventScroll:true})}
+function tell(en,ko){clearTimeout(toastTimer);Q('toast').textContent=t(en,ko);toastTimer=setTimeout(()=>Q('toast').textContent='',3000)}
+function turn(i,k){if(won||OS_PAUSED)return;if(i===source){tell('The sun is fixed. Turn the other tiles.','태양은 고정됩니다. 다른 타일을 돌리세요.');return}let next=rot(board[i],k);if(next===board[i]){tell('This tile is already symmetric.','이 타일은 대칭이라 회전해도 동일합니다.');return}history.push({i,mask:board[i]});board[i]=next;moves++;update(true);snapshot()}
+function undo(){if(!history.length||won||OS_PAUSED)return;let old=history.pop();board[old.i]=old.mask;moves=Math.max(0,moves-1);update(false);snapshot();tell('One turn undone.','한 번의 회전을 되돌렸습니다.')}
+function hint(){if(!hints||won||OS_PAUSED)return;let i=board.findIndex((mask,k)=>k!==source&&mask!==solution[k]);if(i<0)return;history.push({i,mask:board[i]});board[i]=solution[i];moves++;hints--;update(true);snapshot();let el=Q('grid').children[i];el.classList.remove('hinted');void el.offsetWidth;el.classList.add('hinted');tell('A little sunbeam shows the way.','작은 햇살이 길을 알려 줍니다.')}
+function update(check){scan();for(let i=0;i<board.length;i++){let el=Q('grid').children[i];el.classList.toggle('powered',powered.has(i));el.innerHTML=icon(board[i],i===source);let ds=BITS.map((b,d)=>board[i]&b?t(['north','east','south','west'][d],['위','오른쪽','아래','왼쪽'][d]):'').filter(Boolean).join(', ');el.setAttribute('aria-label',t('Tile ','타일 ')+(i+1)+': '+(i===source?t('fixed sun, ','고정 태양, '):'')+ds+' · '+(powered.has(i)?t('powered','연결됨'):t('unpowered','미연결')))}
+let pct=Math.round(powered.size/board.length*100);Q('bar').style.width=pct+'%';Q('progress').setAttribute('aria-valuenow',pct);Q('count').textContent=powered.size+' / '+board.length;Q('moves').textContent=moves;Q('leaks').textContent=leaks;Q('hints').textContent=hints;Q('undo').disabled=won||!history.length;Q('hint').disabled=won||!hints;Q('pulse').textContent=won?t('Fully in bloom','정원 완성'):powered.size===1?t('Garden offline','연결 시작'):t('Life returning','에너지 전달 중');if(check&&!won&&powered.size===board.length&&leaks===0)finish()}
+function finish(){won=true;const s=hints===3&&moves<=optimal+Math.ceil(board.length*.25)?3:hints>0&&moves<=optimal+board.length?2:1;
+if(mode==='story'){prefs.stars[level]=Math.max(Number(prefs.stars[level])||0,s);prefs.unlocked=Math.max(Math.min(MAX,level+1),prefs.unlocked)}else{prefs.daily[day]=Math.max(Number(prefs.daily[day])||0,s);let d=Object.keys(prefs.daily).sort();while(d.length>60)delete prefs.daily[d.shift()]}
+update(false);renderJournal();snapshot();Q('stars').textContent='★'.repeat(s)+'☆'.repeat(3-s);Q('winText').textContent=t('You connected all '+board.length+' tiles in '+moves+' turns.','타일 '+board.length+'개를 '+moves+'번 회전하여 모두 연결했습니다.');Q('winSubtitle').textContent=mode==='daily'?t("Today's garden has joined your journal.","오늘의 정원이 일지에 기록되었습니다."):level===MAX?t('Every plot is now alive. Come back for a new daily garden.','모든 정원에 생명을 되찾았습니다. 매일 새로운 정원을 즐겨 보세요.'):t('A new plot awaits in your journal.','새로운 정원이 열렸습니다.');Q('nextLevel').textContent=mode==='daily'||level===MAX?t('Back to journal','일지로 돌아가기'):t('Next plot','다음 정원');Q('winDialog').showModal()}
+function renderText(){document.documentElement.lang=lang;document.querySelectorAll('[data-en][data-ko]').forEach(el=>el.textContent=el.dataset[lang]);Q('lang').textContent=lang==='ko'?'English':'한국어';Q('chapter').textContent=mode==='daily'?t('Daily garden · ','오늘의 정원 · ')+day:t('Plot ','정원 ')+String(level).padStart(2,'0')+' · '+(lang==='ko'?seasonKO[Math.floor((level-1)/6)]:seasonEN[Math.floor((level-1)/6)]);Q('level-name').textContent=mode==='daily'?t('Garden of the day','오늘의 정원'):(lang==='ko'?namesKO[level-1]:namesEN[level-1]);Q('grid').setAttribute('aria-label',t('Puzzle grid','퍼즐판'));Q('progress').setAttribute('aria-label',t('Powered tiles','연결된 타일'))}
+function renderJournal(){let isDaily=mode==='daily';Q('storyTab').setAttribute('aria-pressed',String(!isDaily));Q('dailyTab').setAttribute('aria-pressed',String(isDaily));Q('levels').classList.toggle('hide',isDaily);Q('daily').classList.toggle('hide',!isDaily);Q('levels').innerHTML='';for(let l=1;l<=MAX;l++){let el=document.createElement('button'),s=Number(prefs.stars[l])||0,locked=l>prefs.unlocked;el.type='button';el.className='level'+(locked?' locked':'')+(s?' done':'')+(!isDaily&&l===level?' current':'');el.disabled=locked;el.setAttribute('aria-label',t('Plot ','정원 ')+l+(locked?t(', locked',', 잠김'):s?t(', '+s+' stars',', 별 '+s+'개'):''));
+el.textContent=l;if(s){let ss=document.createElement('small');ss.textContent='★'.repeat(s);el.append(ss)}el.onclick=()=>{if(mode!=='story'||l!==level)start('story',l);else tell('You are already in this garden.','현재 정원입니다.')};Q('levels').append(el)}
+let done=Object.keys(prefs.stars).length,sum=Object.values(prefs.stars).reduce((a,b)=>a+Number(b),0);Q('journalStatus').textContent=t(done+' / '+MAX+' in bloom · '+sum+' stars',done+' / '+MAX+' 완성 · 별 '+sum+'개');Q('dailyDate').textContent=dateKey();Q('dailyMsg').textContent=prefs.daily[dateKey()]?t('Completed today · '+prefs.daily[dateKey()]+' stars. A new puzzle arrives at local midnight.','오늘 완성 · 별 '+prefs.daily[dateKey()]+'개. 자정에 새로운 퍼즐이 도착합니다.'):t('A fresh 6×6 garden every day, with no timer. Make today bloom.','매일 새로운 6×6 정원을 시간 제한 없이 만나 보세요.');}
+Q('lang').onclick=()=>{lang=lang==='en'?'ko':'en';prefs.lang=lang;renderText();renderJournal();update(false);persist()};Q('help').onclick=()=>Q('helpDialog').showModal();Q('closeHelp').onclick=()=>Q('helpDialog').close();Q('undo').onclick=undo;Q('hint').onclick=hint;Q('restart').onclick=()=>{start(mode,level);tell('A fresh start.','새롭게 시작합니다.')};Q('storyTab').onclick=()=>{if(mode!=='story')start('story',storyLevel)};Q('dailyTab').onclick=()=>{if(mode!=='daily')start('daily')};Q('dailyPlay').onclick=()=>{if(mode!=='daily'||day!==dateKey()||won)start('daily');else Q('grid').scrollIntoView({block:'nearest',behavior:'smooth'})};Q('viewGarden').onclick=()=>Q('winDialog').close();Q('nextLevel').onclick=()=>{if(mode==='story'&&level<MAX)osAfterAd(()=>start('story',level+1));else if(mode==='daily')osAfterAd(()=>start('story',storyLevel));else Q('winDialog').close()};
+document.addEventListener('keydown',e=>{if(OS_PAUSED)return;if(Q('helpDialog').open||Q('winDialog').open||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key.toLowerCase()==='z'){e.preventDefault();undo()}else if(e.key.toLowerCase()==='h'){e.preventDefault();hint()}});
+let restore=prefs.active;if(restore&&restore.mode==='daily'&&restore.day===dateKey())start('daily',1,restore);else if(restore&&restore.mode==='story'&&restore.level>=1&&restore.level<=prefs.unlocked)start('story',restore.level,restore);else start('story',Math.min(MAX,Math.max(1,prefs.unlocked)));
+if(prefs.first){prefs.first=false;persist();Q('helpDialog').showModal()}
+function osAfterAd(cb){var h=window.__OS_HOST__;if(h&&typeof h.runWithAd==='function')h.runWithAd(cb);else cb();}
+function osInitFromPrefs(){if(prefs.active&&prefs.active.mode==='daily'&&prefs.active.day===dateKey())start('daily',1,prefs.active);else if(prefs.active&&prefs.active.mode==='story'&&prefs.active.level>=1&&prefs.active.level<=prefs.unlocked)start('story',prefs.active.level,prefs.active);else start('story',Math.min(MAX,Math.max(1,prefs.unlocked)));}
+window.__OS_GAME__={
+  pause:function(){OS_PAUSED=true;},
+  resume:function(){OS_PAUSED=false;},
+  saveProgress:function(){try{persist();}catch(e){}},
+  loadProgress:function(){return 100;},
+  setPlayerId:function(pid){if(!pid||typeof pid!=='string')return;STORAGE='sr_cg_'+pid+'_circuit-garden-v1';prefs=load();lang=prefs.lang==='ko'?'ko':'en';osInitFromPrefs();renderText();},
+  applySdkLanguage:function(l){l=String(l||'').toLowerCase();if(l!=='ko'&&l!=='en')return;if(lang!==l){lang=l;prefs.lang=lang;renderText();renderJournal();update(false);persist();}},
+  onBack:function(){if(Q('winDialog').open){Q('winDialog').close();return true;}if(Q('helpDialog').open){Q('helpDialog').close();return true;}return undefined;}
+};
+try{window.dispatchEvent(new Event('os:game-ready'));}catch(e){}
+</script>
+<script>setTimeout(function(){var b=document.getElementById("osBoot");if(b&&!b.classList.contains("done"))b.classList.add("done");},6000);</script>
+</body>
+</html>
+</body></html>

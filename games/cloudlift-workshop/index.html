@@ -1,0 +1,350 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Cloudlift Workshop</title><style>
+:root{--sky:#b9e8ee;--ink:#142d3d;--muted:#466474;--gold:#ffba58;--mint:#54d3aa;--paper:#f8fcf9;--navy:#153d53}*{box-sizing:border-box}body{margin:0;background:linear-gradient(#bce8fa,#f5e5be);color:var(--ink);font:600 15px/1.4 system-ui,sans-serif;min-height:100vh}button{font:inherit;cursor:pointer;color:inherit;border:0;touch-action:manipulation}button:focus-visible{outline:3px solid #c96a00;outline-offset:3px}button:disabled{opacity:.45;cursor:default}main{max-width:1040px;margin:auto;padding:14px 14px 32px}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:3px 0 12px}.brand{font-size:25px;letter-spacing:-1px;line-height:1}.sub{font-size:11px;color:var(--muted);letter-spacing:1.8px}.toolbar{display:flex;gap:7px}.toolbar button,.small{padding:8px 11px;border-radius:12px;background:#fff;color:var(--navy)}.hero{position:relative;border-radius:24px;overflow:hidden;background:linear-gradient(160deg,#d9f7f0,#8abed6 80%);height:240px;box-shadow:0 12px 30px #1e6c7840}.hero svg{width:100%;height:100%;display:block}.status{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:start;gap:10px}.pill{background:#173c51e8;color:white;padding:8px 12px;border-radius:999px;font-size:12px;box-shadow:0 2px 7px #22456122}.herotext{position:absolute;bottom:14px;left:15px;color:#fff;background:#173c51ec;padding:9px 12px;border-radius:10px;font-size:13px}.resources{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}.res{background:#fbffff;border:1px solid #fff;border-radius:17px;padding:12px;box-shadow:0 5px 12px #3b77701a}.res i{font-style:normal;font-size:22px;display:inline-block;vertical-align:middle}.res b{font-size:21px;display:block;letter-spacing:-.5px}.res span{font-size:11px;color:var(--muted)}.layout{display:grid;grid-template-columns:1.15fr 1fr;gap:12px}.panel{background:var(--paper);border:2px solid #fff;border-radius:22px;padding:15px;box-shadow:0 6px 15px #4b6b5720;margin-bottom:12px}.panel h2{margin:0 0 8px;font-size:18px;letter-spacing:-.5px}.caption{font-weight:500;color:var(--muted);font-size:12px;margin:0 0 12px}.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.action{background:#d8efe7;border-radius:14px;padding:13px;text-align:left;min-height:72px;transition:transform .12s}.action:active{transform:scale(.96)}.action:nth-child(2){background:#fcebc3}.action:nth-child(3){background:#d8e7f7}.action:nth-child(4){background:#fbe0be}.action strong{display:block;font-size:14px}.action small{display:block;color:#466474;font-size:11px;margin-top:3px}.upgrade{padding:11px 0;border-bottom:1px solid #e2ece8;display:flex;justify-content:space-between;gap:12px;align-items:center}.upgrade:last-child{border-bottom:0}.upgrade span{font-size:12px;color:var(--muted);display:block}.upgrade button,.primary{padding:9px 12px;background:var(--navy);color:white;border-radius:12px;white-space:nowrap}.upgrade button:not(:disabled):hover,.primary:hover{background:#1d5975}.goal{background:#e5f3ef;border-radius:16px;padding:12px;margin-top:9px}.goal strong{display:block}.progress{height:8px;border-radius:8px;background:#bed9d2;overflow:hidden;margin:8px 0}.progress div{height:100%;background:#40b48c;border-radius:8px;transition:width .3s}.goalrow{display:flex;justify-content:space-between;align-items:center;gap:10px}.goalrow small{color:var(--muted)}.challenge{background:#153d53;color:#fff;border:0}.challenge .caption{color:#c4e9eb}.track{height:24px;border-radius:20px;background:#42677a;position:relative;margin:12px 0;overflow:hidden;border:2px solid #96bcc7}.zone{height:100%;position:absolute;background:#6ee3b2;border-radius:6px}.needle{width:5px;height:100%;position:absolute;background:#ffe6a4;box-shadow:0 0 8px #fff7be;top:0}.challenge .primary{background:var(--gold);color:#183443;width:100%;padding:12px}.challenge .primary:disabled{opacity:.5}.tip{font-size:12px;color:var(--muted);margin-top:7px}.challenge .tip{color:#d4e7e9;min-height:17px}.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#112b39;color:#fff;padding:12px 18px;border-radius:20px;box-shadow:0 8px 28px #2233444d;z-index:20;max-width:90%;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}.foot{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);align-items:center;gap:7px}.foot button{background:transparent;color:#34596b;text-decoration:underline;padding:7px}.boat{animation:bob 4s ease-in-out infinite alternate}.cloud{animation:drift 12s ease-in-out infinite alternate}.gear{transform-box:fill-box;transform-origin:center;animation:spin 12s linear infinite}@keyframes bob{to{transform:translateY(-7px)}}@keyframes drift{to{transform:translateX(40px)}}@keyframes spin{to{transform:rotate(360deg)}}@media(max-width:700px){.layout{grid-template-columns:1fr}.hero{height:200px}.res{padding:8px}.res b{font-size:18px}.res span{font-size:10px}.brand{font-size:21px}.toolbar button{padding:8px}.panel{padding:12px}.resources{gap:5px}.challenge{order:0}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<!-- ===== ONE store H5 Game SDK v1.2.0 additions ===== -->
+<style id="os-bridge-css">
+:root{--os-safe-top:0px;--os-safe-right:0px;--os-safe-bottom:0px;--os-safe-left:0px;}
+body{padding-top:var(--os-safe-top);padding-right:var(--os-safe-right);padding-bottom:var(--os-safe-bottom);padding-left:var(--os-safe-left);}
+#osBoot{position:fixed;inset:0;z-index:9000;background:radial-gradient(circle at 50% 0%,#1b2b52 0%,#0b1022 60%,#060914 100%);display:flex;align-items:center;justify-content:center;padding:24px;color:#f2f6ff;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;}
+#osBoot.done{display:none;}
+.osBootCard{width:100%;max-width:300px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;}
+.osBootKicker{font-size:10.5px;font-weight:800;letter-spacing:.18em;color:#ffd166;}
+.osBootTitle{font-size:28px;font-weight:900;line-height:1.1;letter-spacing:-.02em;}
+.osBootBar{width:200px;max-width:100%;height:8px;border-radius:999px;background:#22305a;overflow:hidden;}
+.osBootFill{height:100%;width:0%;background:linear-gradient(90deg,#ffe29a,#f5b700);transition:width .12s linear;}
+.osBootText{font-size:12px;color:#9fb0d0;font-weight:600;}
+.osBadges{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:8px 0 0;}
+.osBadge{font-size:10px;font-weight:700;line-height:1.35;color:#f3f6ff;background:rgba(15,22,44,.72);border:1px solid rgba(160,180,255,.45);border-radius:999px;padding:3px 9px;letter-spacing:.01em;display:inline-block;}
+#osPause{position:fixed;inset:0;z-index:9500;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(6,9,20,.74);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:#f2f6ff;}
+#osPause.show{display:flex;}
+.osPauseCard{width:100%;max-width:320px;background:linear-gradient(180deg,#22335c,#121a33);border:2px solid rgba(150,170,255,.5);border-radius:22px;padding:20px 16px 16px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.55);}
+.osPauseTitle{margin:0;font-size:26px;font-weight:900;line-height:1.1;}
+.osPauseSub{margin:0 0 6px;font-size:13px;color:#c3d0ea;font-weight:600;}
+.osBtn{width:100%;min-height:48px;border-radius:15px;border:0;cursor:pointer;padding:8px 14px;font-size:18px;font-weight:800;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px;touch-action:manipulation;}
+.osBtnGold{background:linear-gradient(180deg,#ffe29a,#f5b700);color:#1b1b3a;box-shadow:0 4px 0 #9a6c00;}
+.osBtnGold:active{transform:translateY(3px);box-shadow:0 1px 0 #9a6c00;}
+.osBtnGhost{background:rgba(255,255,255,.08);color:#e6e9ff;border:2px solid rgba(150,170,255,.45);box-shadow:0 3px 0 rgba(8,10,24,.6);}
+.osBtnGhost:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(8,10,24,.6);}
+</style>
+<!-- ===== ONE store H5 Game SDK v1.2.0 bridge (official CDN, before game interaction) ===== -->
+<script type="module">
+import { createSDK } from "https://h5sdk.onestore.net/lib/v1.2.0/onestore-h5-sdk.min.js";
+
+/* ============================================================
+   ONE store H5 Game SDK bridge (v1.2.0)
+   - 전면 광고 지면 ID는 ONEconsole [수익화 > 인앱 광고]에서 발급받은 뒤
+     아래 INTERSTITIAL_PLACEMENT_ID 값만 교체한다.
+     자리표시자(PLACEHOLDER_INTERSTITIAL_ID)인 동안에는 광고 호출을 건너뛴다.
+   ============================================================ */
+var SDK_VERSION = "v1.2.0";
+var INTERSTITIAL_PLACEMENT_ID = "PLACEHOLDER_INTERSTITIAL_ID";
+var INTERSTITIAL_MIN_INTERVAL_MS = 45000;
+
+var sdk = null;
+var sdkInitialized = false;
+var interstitialSupported = false;
+var interstitialBusy = false;
+var lastInterstitialAt = 0;
+
+var gameApi = null;
+var pendingCalls = [];
+var readyHooked = false;
+
+var causes = { sdk: false, back: false };
+var gamePaused = false;
+var pendingRingerSilent;
+
+function placementConfigured(){
+  return typeof INTERSTITIAL_PLACEMENT_ID === "string" &&
+    INTERSTITIAL_PLACEMENT_ID.length > 0 &&
+    INTERSTITIAL_PLACEMENT_ID !== "PLACEHOLDER_INTERSTITIAL_ID" &&
+    INTERSTITIAL_PLACEMENT_ID.indexOf("PLACEHOLDER") !== 0;
+}
+
+function flushPending(){
+  if (!gameApi && window.__OS_GAME__) gameApi = window.__OS_GAME__;
+  if (!gameApi) return;
+  while (pendingCalls.length){
+    var fn = pendingCalls.shift();
+    try { fn(gameApi); } catch (e) { console.error("[onestore] game hook error", e); }
+  }
+}
+
+function withGame(fn){
+  if (!gameApi && window.__OS_GAME__) gameApi = window.__OS_GAME__;
+  if (gameApi){ try { fn(gameApi); } catch (e) { console.error("[onestore] game hook error", e); } return; }
+  pendingCalls.push(fn);
+  if (readyHooked) return;
+  readyHooked = true;
+  window.addEventListener("os:game-ready", flushPending);
+}
+
+function withGameSync(fn, fallback){
+  var g = gameApi || window.__OS_GAME__;
+  if (!g) return fallback;
+  try { return fn(g); } catch (e) { console.error("[onestore] game hook error", e); return fallback; }
+}
+
+/* ---------- boot / loading overlay ---------- */
+var bootEl = null, bootFill = null, pauseEl = null;
+function q(id){ return document.getElementById(id); }
+function hideBoot(){
+  if (bootEl) bootEl.classList.add("done");
+  try { document.documentElement.classList.add("os-ready"); } catch (e) {}
+}
+function setBootProgress(p){
+  if (bootFill) bootFill.style.width = Math.max(0, Math.min(100, Number(p) || 0)) + "%";
+}
+
+function applySafeArea(sa){
+  if (!sa) return;
+  var root = document.documentElement.style;
+  var keys = ["top", "right", "bottom", "left"];
+  for (var i = 0; i < keys.length; i++){
+    var v = Number(sa[keys[i]]);
+    if (!isFinite(v) || v < 0) v = 0;
+    root.setProperty("--os-safe-" + keys[i], Math.round(v) + "px");
+  }
+}
+
+/* ---------- pause / resume ---------- */
+function syncPause(){
+  var want = causes.sdk || causes.back;
+  if (want && !gamePaused){
+    gamePaused = true;
+    var reason = causes.back ? "back" : "sdk";
+    withGame(function(g){ if (typeof g.pause === "function") g.pause(reason); });
+  } else if (!want && gamePaused){
+    gamePaused = false;
+    var silent = pendingRingerSilent;
+    pendingRingerSilent = undefined;
+    withGame(function(g){ if (typeof g.resume === "function") g.resume(silent); });
+  }
+}
+function showPauseOverlay(){
+  causes.back = true;
+  if (pauseEl) pauseEl.classList.add("show");
+  syncPause();
+}
+function hidePauseOverlay(){
+  causes.back = false;
+  if (pauseEl) pauseEl.classList.remove("show");
+  syncPause();
+}
+function saveNow(){
+  withGame(function(g){ if (typeof g.saveProgress === "function") g.saveProgress(); });
+}
+
+/* ---------- interstitial (IAA) ---------- */
+function isInterstitialAvailable(){
+  return !!(sdk && sdkInitialized && interstitialSupported && placementConfigured() && !interstitialBusy);
+}
+function preloadInterstitial(){
+  if (!(sdk && sdkInitialized && interstitialSupported && placementConfigured())) return;
+  try { sdk.ads.loadInterstitial({ placementId: INTERSTITIAL_PLACEMENT_ID }); }
+  catch (e) { console.warn("[onestore] loadInterstitial error", e); }
+}
+function showInterstitial(){
+  return new Promise(function(resolve){
+    if (!(sdk && sdkInitialized && interstitialSupported && placementConfigured())){ resolve({ shown: false, skipped: "unavailable" }); return; }
+    if (interstitialBusy){ resolve({ shown: false, skipped: "busy" }); return; }
+    var now = Date.now();
+    if (lastInterstitialAt && now - lastInterstitialAt < INTERSTITIAL_MIN_INTERVAL_MS){ resolve({ shown: false, skipped: "interval" }); return; }
+    interstitialBusy = true;
+    lastInterstitialAt = now;
+    var done = function(res){ interstitialBusy = false; preloadInterstitial(); resolve(res || { shown: false }); };
+    var p;
+    try { p = sdk.ads.showInterstitialAsync({ placementId: INTERSTITIAL_PLACEMENT_ID }); }
+    catch (e){ console.warn("[onestore] showInterstitialAsync threw", e); done({ shown: false, reason: "exception" }); return; }
+    Promise.resolve(p).then(function(r){
+      if (r && r.status === "completed"){ done({ shown: true }); return; }
+      var reason = r && r.reason ? r.reason : ((r && r.status) || "failed");
+      if (reason !== "no_fill") console.warn("[onestore] interstitial failed:", reason);
+      done({ shown: false, reason: reason });
+    }, function(e){
+      console.warn("[onestore] interstitial rejected", e && (e.reason || e.message || e));
+      done({ shown: false, reason: (e && e.reason) || "rejected" });
+    });
+  });
+}
+/* 게임이 광고 뒤에 할 일을 넘기면: 광고가 끝나든 실패하든 항상 콜백을 실행 */
+function runWithAd(cb){
+  if (typeof cb !== "function") return;
+  if (!isInterstitialAvailable()){ cb(); return; }
+  var settled = false;
+  var done = function(){ if (settled) return; settled = true; clearTimeout(guard); cb(); };
+  var guard = setTimeout(done, 45000);
+  try { showInterstitial().then(done, done); } catch (e) { done(); }
+}
+
+/* ---------- back button ---------- */
+function onBackPressed(){
+  var r = withGameSync(function(g){ return typeof g.onBack === "function" ? g.onBack() : undefined; }, undefined);
+  if (r === true) return true;
+  if (r === false) return false;
+  if (causes.back) return false;   /* 일시정지 화면이 이미 떠 있으면 앱의 종료 확인 팝업으로 */
+  showPauseOverlay();
+  return true;
+}
+
+window.__OS_HOST__ = {
+  sdkVersion: SDK_VERSION,
+  isInterstitialAvailable: isInterstitialAvailable,
+  showInterstitial: showInterstitial,
+  runWithAd: runWithAd,
+  onBack: onBackPressed,
+  simulatePause: function(){ causes.sdk = true; syncPause(); },
+  simulateResume: function(ringerSilent){ if (typeof ringerSilent === "boolean") pendingRingerSilent = ringerSilent; causes.sdk = false; syncPause(); },
+  setSafeArea: applySafeArea,
+  isPaused: function(){ return gamePaused; },
+  pauseOverlayShown: function(){ return !!(pauseEl && pauseEl.classList.contains("show")); },
+  _testSetPlacement: function(id){ INTERSTITIAL_PLACEMENT_ID = String(id || ""); }
+};
+
+/* ---------- 초기화 ---------- */
+bootEl = q("osBoot"); bootFill = q("osBootFill"); pauseEl = q("osPause");
+(function(){
+  var resumeBtn = q("osResumeBtn"), quitBtn = q("osQuitBtn");
+  if (resumeBtn) resumeBtn.addEventListener("click", function(){ hidePauseOverlay(); });
+  if (quitBtn) quitBtn.addEventListener("click", function(){
+    saveNow();
+    causes.back = false; if (pauseEl) pauseEl.classList.remove("show");
+    if (sdk && sdkInitialized){
+      try { sdk.quit(); } catch (e) { console.warn("[onestore] quit error", e); }
+      syncPause();
+    } else {
+      gamePaused = false; causes.sdk = false; causes.back = false;
+      try { location.reload(); } catch (e) {}
+    }
+  });
+})();
+
+try { sdk = createSDK(); }
+catch (e) { console.error("[onestore] createSDK failed", e); sdk = null; }
+
+if (sdk){
+  /* 리스너는 initializeAsync() 이전에 등록한다 */
+  sdk.on("pause", function(){ causes.sdk = true; saveNow(); syncPause(); });
+  sdk.on("resume", function(ev){
+    if (ev && typeof ev.ringerSilent === "boolean") pendingRingerSilent = ev.ringerSilent;
+    causes.sdk = false; syncPause();
+  });
+  sdk.on("exit", function(){ saveNow(); });
+  sdk.onBackPressed(function(){ return onBackPressed(); });
+
+  sdk.initializeAsync().then(function(info){
+    if (!info || info.err){
+      console.info("[onestore] SDK unavailable:", info && info.err);
+      hideBoot();
+      return;
+    }
+    sdkInitialized = true;
+    withGame(function(g){
+      if (info.playerId && typeof g.setPlayerId === "function") g.setPlayerId(info.playerId);
+      var lang = info.userLanguage || (info.locale ? String(info.locale).split("-")[0] : "");
+      if (lang && typeof g.applySdkLanguage === "function") g.applySdkLanguage(lang);
+    });
+    if (info.safeArea) applySafeArea(info.safeArea);
+    beginLoading();
+  }).catch(function(e){
+    console.error("[onestore] initializeAsync failed:", e && e.reason, e && e.message);
+    hideBoot();
+  });
+} else {
+  hideBoot();
+}
+
+function beginLoading(){
+  var started = false;
+  var deadline = Date.now() + 4000;
+  var timer = setInterval(function(){
+    if (started) return;
+    var p = 100;
+    try { p = gameApi && typeof gameApi.loadProgress === "function" ? gameApi.loadProgress() : 100; } catch (e) { p = 100; }
+    if (Date.now() > deadline) p = 100;
+    p = Math.max(0, Math.min(100, Math.round(p)));
+    try { sdk.setLoadingProgress(p); } catch (e) {}
+    setBootProgress(p);
+    if (p < 100) return;
+    started = true;
+    clearInterval(timer);
+    sdk.startGameAsync().then(function(){
+      try { interstitialSupported = !!(sdk.ads && sdk.ads.isSupported("interstitial")); }
+      catch (e) { interstitialSupported = false; }
+      hideBoot();
+      preloadInterstitial();
+    }).catch(function(e){
+      console.error("[onestore] startGameAsync failed:", e && e.reason, e && e.message);
+      hideBoot();
+    });
+  }, 100);
+}
+</script>
+
+</head><body>
+<div id="osBoot" role="status" aria-live="polite">
+  <div class="osBootCard">
+    <div class="osBootKicker">SPOILED ROTTEN · AI GAME</div>
+    <div class="osBootTitle">Cloudlift Workshop</div>
+    <div class="osBootBar"><div class="osBootFill" id="osBootFill"></div></div>
+    <div class="osBootText" id="osBootText">불러오는 중…</div>
+  </div>
+</div>
+<div id="osPause" role="dialog" aria-modal="true" aria-label="일시정지">
+  <div class="osPauseCard">
+    <div class="osBootKicker">PAUSED</div>
+    <h2 class="osPauseTitle">일시정지</h2>
+    <p class="osPauseSub">잠깐 쉬는 중이에요.</p>
+    <button id="osResumeBtn" class="osBtn osBtnGold" type="button">▶ 계속하기</button>
+    <button id="osQuitBtn" class="osBtn osBtnGhost" type="button">게임 종료</button>
+  </div>
+</div>
+
+<main><div class="top"><div><div class="brand">☁ Cloudlift Workshop</div><div class="sub" data-t="tag"></div></div><div class="toolbar"><button id="language" aria-label="Language">한국어</button><button id="save" data-t="save"></button></div></div>
+<div class="hero"><svg viewBox="0 0 920 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sea" x2="0" y2="1"><stop stop-color="#5196b1"/><stop offset="1" stop-color="#25708f"/></linearGradient><linearGradient id="cliff" x2="0" y2="1"><stop stop-color="#685b62"/><stop offset="1" stop-color="#313f58"/></linearGradient></defs><circle cx="660" cy="65" r="48" fill="#fff0ba"/><g fill="#fff7e5" opacity=".65" class="cloud"><ellipse cx="150" cy="50" rx="100" ry="18"/><ellipse cx="106" cy="41" rx="42" ry="24"/><ellipse cx="195" cy="46" rx="32" ry="20"/><ellipse cx="790" cy="117" rx="110" ry="20"/></g><path d="M0 171Q130 139 245 183T520 174T920 179V250H0Z" fill="url(#sea)" opacity=".55"/><g class="boat"><path d="M222 164Q460 204 699 164L647 216 512 246 405 242 272 211Z" fill="url(#cliff)"/><path d="M222 164Q460 140 699 164L647 183 512 196 405 193 272 183Z" fill="#85bb93"/><path d="M290 154V100L350 64 413 100V154Z" fill="#f5c77f" stroke="#29485d" stroke-width="4"/><path d="M280 102L350 53 424 102Z" fill="#cf6e52" stroke="#29485d" stroke-width="4"/><rect x="315" y="111" width="31" height="34" rx="4" fill="#193f56"/><rect x="360" y="109" width="31" height="42" rx="4" fill="#fff2bc"/><path d="M445 158V65H525V158" fill="#b5dfce" stroke="#29485d" stroke-width="4"/><path d="M434 65L485 28 536 65Z" fill="#e7a04f" stroke="#29485d" stroke-width="4"/><rect x="463" y="80" width="43" height="44" rx="8" fill="#366077"/><g class="gear" stroke="#fdc777" stroke-width="6"><circle cx="485" cy="102" r="14" fill="none"/><path d="M485 78V126M461 102H509M468 85L502 119M468 119L502 85"/></g><path d="M553 158V118H634V158" fill="#f2e4bc" stroke="#29485d" stroke-width="4"/><path d="M543 119L594 84 645 119Z" fill="#6f93c3" stroke="#29485d" stroke-width="4"/><rect x="581" y="129" width="25" height="29" fill="#244957"/><path d="M250 148V162M268 143V162M284 148V162M650 143V162M665 148V162" stroke="#285265" stroke-width="5"/><g fill="#355a66"><ellipse cx="255" cy="149" rx="18" ry="8"/><ellipse cx="653" cy="148" rx="18" ry="8"/></g><g fill="#ffdd77"><circle cx="270" cy="173" r="4"/><circle cx="650" cy="173" r="4"/></g></g><g fill="#36596d"><path d="M80 89q10-11 20 0q10-11 20 0q-10-4-20 5q-10-9-20-5"/><path d="M730 60q8-8 16 0q8-8 16 0q-8-3-16 4q-8-7-16-4"/></g></svg><div class="status"><span class="pill" id="rank"></span><span class="pill" id="stars"></span></div><div class="herotext" id="heroHint"></div></div>
+<div class="resources" id="resources"></div><div class="layout"><section><div class="panel"><h2 data-t="workshop"></h2><p class="caption" data-t="workDesc"></p><div class="actions" id="actions"></div><p class="tip" id="rates"></p></div><div class="panel"><h2 data-t="upgrades"></h2><p class="caption" data-t="upgradeDesc"></p><div id="upgrades"></div></div></section><section><div class="panel"><h2 data-t="contracts"></h2><p class="caption" data-t="contractDesc"></p><div id="contract"></div><div class="goal"><div class="goalrow"><strong data-t="skyline"></strong><small id="goalCount"></small></div><div class="progress"><div id="goalBar"></div></div><div class="goalrow"><small id="goalText"></small><button class="small" id="ascend" data-t="launch"></button></div></div></div><div class="panel challenge"><h2 data-t="challenge"></h2><p class="caption" data-t="challengeDesc"></p><div class="track" id="track"><div class="zone" id="zone"></div><div class="needle" id="needle"></div></div><button class="primary" id="boost"></button><div class="tip" id="challengeTip" aria-live="polite"></div></div><div class="panel"><h2 data-t="milestones"></h2><div id="milestones"></div></div></section></div><div class="foot"><span data-t="privacy"></span><button id="reset" data-t="reset"></button></div><div class="osBadges"><span class="osBadge">이용등급: 자체등급분류 후 표시</span><span class="osBadge">AI 활용 제작 (AI Game)</span></div></main><div class="toast" id="toast" role="status"></div>
+<script>
+'use strict';const $=x=>document.getElementById(x), txt={
+en:{tag:'BUILD • AUTOMATE • FLY HIGHER',save:'Save',workshop:'Workstations',workDesc:'Gather, craft and dispatch. Tap or use keys 1–4.',upgrades:'Workshop upgrades',upgradeDesc:'Build your own production chain. Every level works while you play.',contracts:'Sky routes',contractDesc:'Ship cargo to unlock bigger contracts and earn coins.',skyline:'Skyline expedition',launch:'Launch',challenge:'Wind-lock challenge',challengeDesc:'Stop the golden needle inside the mint band to earn a free production boost.',milestones:'Workshop journal',privacy:'Offline save • no tracking • no purchases',reset:'Reset save',ore:'Ore',wood:'Timber',crate:'Cargo',coin:'Coins',gather:'Mine ore',chop:'Cut timber',craft:'Craft cargo',sell:'Dispatch cargo',gain:'Gain',need:'Needs',level:'Lv',rate:'per sec',buy:'Upgrade',ship:'Ship',ready:'READY',start:'Start wind-lock',stop:'Lock the wind!',cool:'Next wind-lock',boosted:'Wind boost',miss:'Missed! Try again shortly.',saved:'Workshop saved.',offline:'Welcome back! Offline production added.',contractDone:'Route complete!',launched:'New sky expedition! Permanent production bonus increased.',confirmReset:'Reset your entire local workshop save?',rank:'Island',stars:'Stars',hero:'Every great sky-town starts with one small workshop.',goal:'Complete 5 routes and reach all four stations at level 3.',done:'Complete',pending:'In progress',m1:'First cargo crafted',m2:'First sky route',m3:'10 upgrades built',m4:'First expedition launched',drill:'Ore drill',saw:'Timber mill',press:'Cargo press',dock:'Sky dock',fold:'Cargo press consumes 2 ore + 2 timber each.',auto:'Automation',bought:'Upgrade installed!',insufficient:'Not enough resources.',rankNames:['Harbor Sprout','Cloud Builder','Sky Artisan','Cloud Architect','Highwind Master'],routeNames:['Postcard Harbor','Lantern Cove','Mistwind Market','Golden Reach','Moonlit Summit'],challengeWin:'Perfect wind! 2× automation for 25s.',startHint:'Start when ready. Two complete sweeps allowed.',out:'Cargo shipped!'},
+ko:{tag:'채집 • 자동화 • 하늘을 향해',save:'저장',workshop:'작업대',workDesc:'자원을 모으고 제작해 배송하세요. 터치 또는 숫자키 1–4.',upgrades:'작업장 업그레이드',upgradeDesc:'나만의 생산 라인을 만드세요. 매 레벨 자동 생산이 증가합니다.',contracts:'하늘 항로',contractDesc:'화물을 보내 더 큰 항로와 코인을 얻으세요.',skyline:'하늘 탐험',launch:'출항',challenge:'바람 맞추기',challengeDesc:'황금 바늘을 민트색 구간에 멈추면 보너스를 얻어요.',milestones:'작업 일지',privacy:'오프라인 저장 • 추적 없음 • 결제 없음',reset:'초기화',ore:'광석',wood:'목재',crate:'화물',coin:'코인',gather:'광석 채집',chop:'목재 채집',craft:'화물 제작',sell:'화물 배송',gain:'획득',need:'필요',level:'레벨',rate:'초당',buy:'강화',ship:'배송',ready:'준비 완료',start:'바람 맞추기 시작',stop:'지금 멈추기!',cool:'다음 도전',boosted:'생산 보너스',miss:'아쉽네요! 잠시 후 다시 도전하세요.',saved:'저장 완료.',offline:'돌아오셨네요! 오프라인 생산량을 받았습니다.',contractDone:'항로 완료!',launched:'새로운 하늘 탐험! 영구 생산 보너스가 늘었습니다.',confirmReset:'저장된 작업장을 모두 초기화할까요?',rank:'섬',stars:'별',hero:'작은 작업장에서 거대한 하늘 마을이 시작됩니다.',goal:'항로 5개 완료 및 작업장 네 곳 모두 3레벨 달성.',done:'완료',pending:'진행 중',m1:'첫 화물 제작',m2:'첫 항로 완료',m3:'강화 10회',m4:'첫 탐험 출항',drill:'광석 드릴',saw:'목재 제재소',press:'화물 압축기',dock:'하늘 부두',fold:'화물 제작에는 광석 2개 + 목재 2개가 필요합니다.',auto:'자동 생산',bought:'강화 완료!',insufficient:'자원이 부족합니다.',rankNames:['새싹 항구','구름 건축가','하늘 장인','구름 설계자','바람의 달인'],routeNames:['엽서 항구','등불 만','안개 시장','황금 고지','달빛 정상'],challengeWin:'완벽한 바람! 자동 생산 25초간 2배.',startHint:'준비되면 시작하세요. 바늘이 두 번 왕복합니다.',out:'화물 배송 완료!'}};
+let KEY='cloudlift_workshop_v1';
+const base=()=>({ore:8,wood:8,crate:0,coin:12,l:[0,0,0,0],routes:0,stars:0,crafted:0,upgrades:0,totalRoutes:0,totalLaunch:0,boostUntil:0,coolUntil:0,lang:'en',last:Date.now()});
+let s=base(),challenge=null,toastTimer,OS_PAUSED=false,osPausedAt=0;
+function loadSaved(){s=base();try{let old=JSON.parse(localStorage.getItem(KEY));if(old&&Array.isArray(old.l)&&old.l.length===4){for(let k of ['ore','wood','crate','coin','routes','stars','crafted','upgrades','totalRoutes','totalLaunch','boostUntil','coolUntil','last'])if(Number.isFinite(old[k])&&old[k]>=0)s[k]=old[k];s.l=old.l.map(x=>Math.max(0,Math.min(30,Math.floor(Number(x)||0))));s.lang=old.lang==='ko'?'ko':'en';}}catch{}}
+loadSaved();
+const T=k=>txt[s.lang][k]??k,fmt=n=>n>=1e6?(n/1e6).toFixed(1)+'m':n>=10000?(n/1000).toFixed(1)+'k':Math.floor(n).toLocaleString(s.lang==='ko'?'ko-KR':'en-US');
+const bonus=()=>1+s.stars*.25,boost=()=>Date.now()<s.boostUntil?2:1;const rate=()=>[s.l[0]*.65,s.l[1]*.65,s.l[2]*.33,s.l[3]*.24].map(v=>v*bonus()*boost());
+function simulate(dt){let [o,w,c,d]=rate();s.ore+=o*dt;s.wood+=w*dt;let n=Math.min(c*dt,s.ore/2,s.wood/2);s.ore-=n*2;s.wood-=n*2;s.crate+=n;s.crafted+=n;let out=Math.min(d*dt,s.crate);s.crate-=out;s.coin+=out*5;for(let k of ['ore','wood','crate','coin'])s[k]=Math.min(1e12,Math.max(0,s[k]));}
+let elapsed=Math.max(0,Math.min(7200,(Date.now()-s.last)/1000));if(elapsed>20){let left=elapsed;while(left>0){let step=Math.min(10,left);simulate(step);left-=step;}setTimeout(()=>toast(T('offline')),500);}
+function save(announce=false){s.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(s));if(announce)toast(T('saved'));}catch{if(announce)toast('Save unavailable in this browser.');}}
+function toast(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2200)}
+function cost(k){return Math.ceil([10,10,25,40][k]*Math.pow(1.58,s.l[k]));}
+function contract(){let n=s.routes;return {count:5+Math.floor(n*2.2),reward:22+Math.floor(n*12),name:T('routeNames')[n%5]};}
+const goods=['ore','wood','crate','coin'],sym=['⛏','🪵','📦','✦'],works=['gather','chop','craft','sell'],ups=['drill','saw','press','dock'];
+function act(k){if(k===0)s.ore+=2*bonus();if(k===1)s.wood+=2*bonus();if(k===2){if(s.ore<2||s.wood<2){toast(T('insufficient'));return} s.ore-=2;s.wood-=2;s.crate++;s.crafted++;}if(k===3){if(s.crate<1){toast(T('insufficient'));return} s.crate--;s.coin+=5;toast(T('out'));}refresh();save()}
+function buy(k){if(s.coin<cost(k)||s.l[k]>=30)return;s.coin-=cost(k);s.l[k]++;s.upgrades++;toast(T('bought'));refresh();save()}
+function ship(){let g=contract();if(s.crate<g.count)return;s.crate-=g.count;s.coin+=g.reward;s.routes++;s.totalRoutes++;toast(T('contractDone'));refresh();save()}
+function ascend(){if(s.routes<5||!s.l.every(x=>x>=3))return;let keep={stars:s.stars+1,lang:s.lang,totalRoutes:s.totalRoutes,totalLaunch:s.totalLaunch+1,crafted:s.crafted,upgrades:s.upgrades};s={...base(),...keep,coin:12+5*keep.stars};challenge=null;toast(T('launched'));refresh();save()}
+const btn=(label,fn,disabled)=>{let e=document.createElement('button');e.textContent=label;e.disabled=disabled;e.onclick=fn;return e};
+function build(){document.documentElement.lang=s.lang;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T(e.dataset.t));$('language').textContent=s.lang==='en'?'한국어':'English';$('resources').innerHTML=goods.map((k,j)=>'<div class="res"><i>'+sym[j]+'</i> <span>'+T(k)+'</span><b id="r'+j+'">0</b><span id="rt'+j+'"></span></div>').join('');$('actions').innerHTML='';works.forEach((k,j)=>{let b=btn('',()=>act(j));b.className='action';b.innerHTML='<strong>'+sym[j]+' '+T(k)+'</strong><small id="a'+j+'"></small>';$('actions').append(b)});$('upgrades').innerHTML='';ups.forEach((k,j)=>{let e=document.createElement('div');e.className='upgrade';e.innerHTML='<div><strong>'+T(k)+'</strong><span id="u'+j+'"></span></div>';let b=btn('',()=>buy(j));b.id='b'+j;e.append(b);$('upgrades').append(e)});$('contract').innerHTML='<div class="goal"><div class="goalrow"><strong id="route"></strong><small id="routeReward"></small></div><div class="progress"><div id="routeBar"></div></div><div class="goalrow"><small id="routeCount"></small><button class="primary" id="ship"></button></div></div>';$('ship').onclick=ship;$('heroHint').textContent=T('hero');refresh()}
+function refresh(){let rr=rate();goods.forEach((k,j)=>{$('r'+j).textContent=fmt(s[k]);$('rt'+j).textContent=j===2?rr[2].toFixed(2)+' /s':j===3?(rr[3]*5).toFixed(2)+' /s':rr[j].toFixed(2)+' /s'});$('a0').textContent='+'+(2*bonus()).toFixed(1)+' '+T('ore');$('a1').textContent='+'+(2*bonus()).toFixed(1)+' '+T('wood');$('a2').textContent='2 '+T('ore')+' + 2 '+T('wood');$('a3').textContent='1 '+T('crate')+' → 5 '+T('coin');for(let j=0;j<4;j++){$('u'+j).textContent=T('level')+' '+s.l[j]+' • '+rr[j].toFixed(2)+' /s';$('b'+j).textContent=s.l[j]>=30?'MAX':'✦ '+cost(j);$('b'+j).disabled=s.coin<cost(j)||s.l[j]>=30}let g=contract();$('route').textContent=g.name+' #'+(s.routes+1);$('routeReward').textContent='✦ '+g.reward;$('routeBar').style.width=Math.min(100,s.crate/g.count*100)+'%';$('routeCount').textContent=fmt(Math.min(g.count,s.crate))+' / '+g.count+' '+T('crate');$('ship').textContent=T('ship');$('ship').disabled=s.crate<g.count;let n=Math.min(5,s.routes)+s.l.reduce((a,v)=>a+Math.min(3,v),0);$('goalCount').textContent=n+' / 17';$('goalBar').style.width=n/17*100+'%';$('goalText').textContent=T('goal');$('ascend').disabled=n!==17;$('rank').textContent=T('rank')+' '+(s.stars+1)+' · '+T('rankNames')[Math.min(4,s.stars)];$('stars').textContent='✦ '+T('stars')+' '+s.stars+' · +'+Math.round(s.stars*25)+'%';$('rates').textContent=T('fold');let vals=[s.crafted>=1,s.totalRoutes>=1,s.upgrades>=10,s.totalLaunch>=1];$('milestones').innerHTML=vals.map((v,j)=>'<div class="upgrade"><div>'+T('m'+(j+1))+'</div><span>'+(v?'✓ '+T('done'):'○ '+T('pending'))+'</span></div>').join('');if(!challenge){$('boost').textContent=Date.now()<s.coolUntil?T('cool')+' '+Math.ceil((s.coolUntil-Date.now())/1000)+'s':T('start');$('boost').disabled=Date.now()<s.coolUntil;$('challengeTip').textContent=Date.now()<s.boostUntil?T('boosted')+' '+Math.ceil((s.boostUntil-Date.now())/1000)+'s':T('startHint');$('zone').style.left='44%';$('zone').style.width='12%';$('needle').style.left='0%'}}
+function windPos(t){let u=(t/1800)%2;return u<=1?u:2-u}
+function finishWind(hit){challenge=null;s.coolUntil=Date.now()+(hit?35000:5000);if(hit){s.boostUntil=Date.now()+25000;s.coin+=8;toast(T('challengeWin'))}else toast(T('miss'));save();refresh()}
+$('boost').onclick=()=>{if(challenge){let pos=windPos(performance.now()-challenge.start);finishWind(pos>=challenge.left&&pos<=challenge.right);return}if(Date.now()<s.coolUntil)return;let left=.28+(s.routes%5)*.10;challenge={start:performance.now(),left,right:left+.13};$('zone').style.left=left*100+'%';$('zone').style.width='13%';$('boost').textContent=T('stop');$('challengeTip').textContent=''};
+function motion(t){if(challenge){let d=t-challenge.start;if(d>7200)finishWind(false);else $('needle').style.left=(windPos(d)*100)+'%'}requestAnimationFrame(motion)}
+$('language').onclick=()=>{s.lang=s.lang==='en'?'ko':'en';build();save()};$('save').onclick=()=>save(true);$('reset').onclick=()=>{if(confirm(T('confirmReset'))){s=base();challenge=null;build();save()}};$('ascend').onclick=()=>{if(s.routes<5||!s.l.every(x=>x>=3))return;osAfterAd(ascend)};document.addEventListener('keydown',e=>{if(OS_PAUSED||e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;if(/^[1-4]$/.test(e.key)){e.preventDefault();act(Number(e.key)-1)}});document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});window.addEventListener('pagehide',()=>save());build();requestAnimationFrame(motion);let now=performance.now();setInterval(()=>{let n=performance.now();if(OS_PAUSED){now=n;return}simulate(Math.min(2,(n-now)/1000));now=n;refresh()},250);setInterval(()=>save(),5000);
+function osAfterAd(cb){var h=window.__OS_HOST__;if(h&&typeof h.runWithAd==='function')h.runWithAd(cb);else cb();}
+window.__OS_GAME__={
+  pause:function(){if(OS_PAUSED)return;OS_PAUSED=true;osPausedAt=performance.now();},
+  resume:function(){if(!OS_PAUSED)return;OS_PAUSED=false;if(challenge)challenge.start+=performance.now()-osPausedAt;},
+  saveProgress:function(){try{save()}catch(e){}},
+  loadProgress:function(){return 100;},
+  setPlayerId:function(pid){if(!pid||typeof pid!=='string')return;KEY='sr_cw_'+pid+'_cloudlift_workshop_v1';loadSaved();build();save();},
+  applySdkLanguage:function(lang){var l=String(lang||'').toLowerCase();if(l!=='ko'&&l!=='en')return;if(s.lang!==l){s.lang=l;build();save();}},
+  onBack:function(){return undefined;}
+};
+try{window.dispatchEvent(new Event('os:game-ready'));}catch(e){}
+</script>
+<script>setTimeout(function(){var b=document.getElementById("osBoot");if(b&&!b.classList.contains("done"))b.classList.add("done");},6000);</script>
+</body></html>
