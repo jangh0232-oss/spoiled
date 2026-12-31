@@ -72,11 +72,12 @@ main{max-width:840px;margin:0 auto;padding:0 0 8px}
 /* 4cut */
 .fc-list{padding:4px 12px 8px;display:flex;flex-direction:column;gap:18px;max-width:800px;margin:0 auto}
 .fc-card{background:var(--card);border:2px solid var(--line);border-radius:16px;overflow:hidden}
-.fc-head{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:2px solid rgba(245,183,0,.35)}
-.fc-dot{width:30px;height:30px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;color:#14112b;border:2px solid #fff}
-.fc-name{font-family:var(--disp);font-size:19px;line-height:1.15;color:#fff}
-.fc-name small{display:block;font-family:var(--font);font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.02em}
-.fc-title{margin-left:auto;text-align:right;font-size:12.5px;font-weight:800;color:var(--gold2);max-width:46%}
+.fc-head{display:flex;align-items:flex-start;gap:10px;padding:10px 12px 10px;border-bottom:2px solid rgba(245,183,0,.35)}
+.fc-dot{width:32px;height:32px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;color:#14112b;border:2px solid #fff;margin-top:2px}
+.fc-info{flex:1;min-width:0}
+.fc-name{font-family:var(--disp);font-size:20px;line-height:1.15;color:#fff}
+.fc-name small{display:block;font-family:var(--font);font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.01em;margin-top:1px;line-height:1.4}
+.fc-title{margin-top:5px;font-size:14px;font-weight:800;color:var(--gold2);line-height:1.35}
 .fc-card img{display:block;width:100%;height:auto}
 
 /* ---------- footer ---------- */
@@ -168,11 +169,11 @@ footer{margin-top:10px;border-top:2px solid var(--line);background:#0b0919;paddi
   "use strict";
   var SLICES = {"ko": [{"src": "assets/ep01/ko/01_ko.jpg", "w": 800, "h": 711}, {"src": "assets/ep01/ko/02_ko.jpg", "w": 800, "h": 711}, {"src": "assets/ep01/ko/03_ko.jpg", "w": 800, "h": 1067}, {"src": "assets/ep01/ko/04_ko.jpg", "w": 800, "h": 1067}, {"src": "assets/ep01/ko/05_ko.jpg", "w": 800, "h": 1067}, {"src": "assets/ep01/ko/06_ko.jpg", "w": 800, "h": 1067}, {"src": "assets/ep01/ko/07_ko.jpg", "w": 800, "h": 711}, {"src": "assets/ep01/ko/08_ko.jpg", "w": 800, "h": 711}, {"src": "assets/ep01/ko/09_ko.jpg", "w": 800, "h": 1067}, {"src": "assets/ep01/ko/10_ko.jpg", "w": 800, "h": 1067}, {"src": "assets/ep01/ko/11_ko.jpg", "w": 800, "h": 1067}, {"src": "assets/ep01/ko/12_ko.jpg", "w": 800, "h": 903}, {"src": "assets/ep01/ko/13_ko.jpg", "w": 800, "h": 904}], "en": [{"src": "assets/ep01/en/01_en.jpg", "w": 800, "h": 711}, {"src": "assets/ep01/en/02_en.jpg", "w": 800, "h": 711}, {"src": "assets/ep01/en/03_en.jpg", "w": 800, "h": 1067}, {"src": "assets/ep01/en/04_en.jpg", "w": 800, "h": 1067}, {"src": "assets/ep01/en/05_en.jpg", "w": 800, "h": 1067}, {"src": "assets/ep01/en/06_en.jpg", "w": 800, "h": 1067}, {"src": "assets/ep01/en/07_en.jpg", "w": 800, "h": 711}, {"src": "assets/ep01/en/08_en.jpg", "w": 800, "h": 711}, {"src": "assets/ep01/en/09_en.jpg", "w": 800, "h": 1067}, {"src": "assets/ep01/en/10_en.jpg", "w": 800, "h": 1067}, {"src": "assets/ep01/en/11_en.jpg", "w": 800, "h": 1067}, {"src": "assets/ep01/en/12_en.jpg", "w": 800, "h": 903}, {"src": "assets/ep01/en/13_en.jpg", "w": 800, "h": 904}]};
   var FC = [
-    {key:'vex',  color:'#F5B700', num:'1', ko:{name:'벡스', desc:"벡슬리언 '벡스' · 장남 · 거짓말하면 금빛", title:'거울아, 거울아'}, en:{name:'VEX', desc:'Vexillion "Vex" · big brother · blushes gold when he lies', title:'Mirror, Mirror'}},
-    {key:'xan',  color:'#E63946', num:'2', ko:{name:'잔',   desc:"잔드라 '잔' · 괴력 공주 · 팔이 네 개", title:'싸워! 이게 내 사랑 표현이야'}, en:{name:'XAN', desc:'Xandra "Xan" · super-strong princess · four arms', title:"Fight Me. It's How I Show Love."}},
-    {key:'zim',  color:'#00B4D8', num:'3', ko:{name:'짐',   desc:"지미엘 '짐' · 세 눈 탐정 · 기록 담당", title:'기록에 남깁니다'}, en:{name:'ZIM', desc:'Zimiel "Zim" · three-eyed narrator · keeps the record', title:'For the Record'}},
-    {key:'lulu', color:'#52B788', num:'4', ko:{name:'루루', desc:"루메니아 '루루' · 식물 정보통 공주", title:'재채기 한 번'}, en:{name:'LULU', desc:'Lumenia "Lulu" · plant-gossip princess', title:'One Little Sneeze'}},
-    {key:'nyx',  color:'#9B5DE5', num:'5', ko:{name:'닉스', desc:'닉스 · 11살 공허 아기 · 뭐든 먹는다', title:'배고픈 주머니'}, en:{name:'NYX', desc:'Nyx · eleven-year-old void baby · eats anything', title:'The Hungry Pocket'}}
+    {key:'vex',  color:'#F5B700', num:'1', ko:{name:'벡스', desc:'장남 · 거짓말하면 얼굴이 금빛', title:'거울아, 거울아'}, en:{name:'VEX', desc:'Big brother · blushes gold when he lies', title:'Mirror, Mirror'}},
+    {key:'xan',  color:'#E63946', num:'2', ko:{name:'잔',   desc:'괴력 공주 · 팔이 네 개', title:'싸워! 이게 내 사랑 표현이야'}, en:{name:'XAN', desc:'Super-strong princess · four arms', title:"Fight Me. It's How I Show Love."}},
+    {key:'zim',  color:'#00B4D8', num:'3', ko:{name:'짐',   desc:'세 눈 탐정 · 기록 담당 (서술자)', title:'기록에 남깁니다'}, en:{name:'ZIM', desc:'Three-eyed narrator · keeps the record', title:'For the Record'}},
+    {key:'lulu', color:'#52B788', num:'4', ko:{name:'루루', desc:'식물 정보통 공주 · 재채기 가루', title:'재채기 한 번'}, en:{name:'LULU', desc:'Plant-gossip princess · sneeze pollen', title:'One Little Sneeze'}},
+    {key:'nyx',  color:'#9B5DE5', num:'5', ko:{name:'닉스', desc:'11살 공허 아기 · 뭐든 먹는다 (하루 세 입)', title:'배고픈 주머니'}, en:{name:'NYX', desc:'Eleven-year-old void baby · eats anything', title:'The Hungry Pocket'}}
   ];
   var T = {
     ko: {
@@ -234,11 +235,13 @@ footer{margin-top:10px;border-top:2px solid var(--line);background:#0b0919;paddi
       var card = document.createElement('div'); card.className='fc-card';
       var head = document.createElement('div'); head.className='fc-head';
       var dot = document.createElement('div'); dot.className='fc-dot'; dot.style.background = c.color; dot.textContent = c.num;
+      var info = document.createElement('div'); info.className='fc-info';
       var nm = document.createElement('div'); nm.className='fc-name';
       nm.textContent = d.name;
       var sm = document.createElement('small'); sm.textContent = d.desc; nm.appendChild(sm);
       var tt = document.createElement('div'); tt.className='fc-title'; tt.textContent = d.title;
-      head.appendChild(dot); head.appendChild(nm); head.appendChild(tt);
+      info.appendChild(nm); info.appendChild(tt);
+      head.appendChild(dot); head.appendChild(info);
       var img = document.createElement('img');
       img.src = 'assets/4cut/' + c.key + '_' + lang + '.jpg';
       img.width = 900; img.height = 1125;
