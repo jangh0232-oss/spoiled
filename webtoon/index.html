@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14112b">
+<title>편하게 살았겠지 / SPOILED ROTTEN — 웹툰관</title>
+<meta name="description" content="SPOILED ROTTEN 《편하게 살았겠지》 공식 웹툰관 — 1화 '웰컴 투 컴포트 존' (한·영) + 캐릭터 4컷 만화 5편. 원작·각본·연출 장형민.">
+<meta property="og:title" content="편하게 살았겠지 / SPOILED ROTTEN — 웹툰관">
+<meta property="og:description" content="우주 최고 재벌 5남매, 지구 유배기. 1화 웹툰 + 캐릭터 4컷 5편 (KO/EN).">
+<meta property="og:image" content="https://jangh0232-oss.github.io/spoiled/webtoon/assets/og_cover.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/thumb_series.jpg">
+<style>
+:root{
+  --bg:#0f0c24; --bg2:#171339; --card:#1c1744; --line:rgba(140,130,230,.32);
+  --ink:#f6f3ff; --muted:#b3adda; --gold:#f5b700; --gold2:#ffe066; --cyan:#6eecff;
+  --font:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Segoe UI',Roboto,'Noto Sans KR',sans-serif;
+  --disp:'Jua','Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-text-size-adjust:100%}
+body{overflow-x:hidden;background:
+  radial-gradient(1200px 480px at 50% -120px, rgba(110,80,230,.45), transparent 70%),
+  linear-gradient(180deg,#0f0c24 0%,#0c0a1e 100%);
+  min-height:100vh;}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* ---------- header ---------- */
+header#top{
+  position:sticky;top:0;z-index:50;
+  background:rgba(15,12,36,.92);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-bottom:2px solid var(--gold);
+  padding-top:env(safe-area-inset-top,0px);
+}
+.bar{max-width:840px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px 6px;}
+.brand{display:flex;flex-direction:column;min-width:0;text-decoration:none}
+.brand .kicker{font-size:10.5px;font-weight:800;letter-spacing:.16em;color:var(--gold);line-height:1.2}
+.brand .title{font-family:var(--disp);font-size:21px;line-height:1.15;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand .title em{font-style:normal;color:var(--cyan);font-size:16px;margin-left:4px}
+.lang{display:flex;flex:none;border:2px solid #4a4590;border-radius:12px;overflow:hidden;background:rgba(255,255,255,.05)}
+.lang button{border:0;background:transparent;padding:0 12px;height:40px;font-weight:800;font-size:14px;color:#cfc9f5;min-width:56px}
+.lang button.active{background:var(--gold);color:#14112b}
+.tabs{max-width:840px;margin:0 auto;display:flex;gap:6px;padding:0 12px 8px}
+.tab{flex:1;min-width:0;border:2px solid var(--line);background:rgba(255,255,255,.05);border-radius:12px;height:42px;font-weight:800;font-size:14.5px;color:#d7d2fa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tab span{font-size:12px;color:var(--gold2);font-weight:800}
+.tab.active{background:linear-gradient(180deg,#3a2f8a,#2a2170);border-color:var(--gold);color:#fff;box-shadow:0 0 0 2px rgba(245,183,0,.18) inset}
+
+/* ---------- main ---------- */
+main{max-width:840px;margin:0 auto;padding:0 0 8px}
+.panel{display:none}
+.panel.active{display:block}
+.ep-head{padding:16px 16px 10px;text-align:center}
+.ep-badge{display:inline-block;background:var(--gold);color:#14112b;font-weight:900;font-size:12px;letter-spacing:.12em;padding:4px 10px;border-radius:999px}
+.ep-head h1{margin:8px 0 4px;font-family:var(--disp);font-weight:400;font-size:27px;line-height:1.2;color:#fff}
+.ep-sub{margin:0 auto;max-width:620px;color:var(--muted);font-size:14px;line-height:1.6}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+.chip{font-size:11.5px;font-weight:800;color:#14112b;background:var(--gold2);border-radius:999px;padding:4px 10px}
+.chip.alt{background:#cfc9f5}
+.strip{width:100%;max-width:800px;margin:0 auto;background:#0b0919;line-height:0}
+.strip img{display:block;width:100%;height:auto}
+.strip .gap{height:10px;background:#0b0919}
+/* end card */
+.endcard{max-width:800px;margin:0 auto;padding:22px 16px 8px;text-align:center;background:#0b0a1e;border-top:3px solid var(--gold)}
+.endcard h2{margin:0 0 6px;font-family:var(--disp);font-weight:400;font-size:22px;color:var(--gold2)}
+.endcard p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.6}
+
+/* 4cut */
+.fc-list{padding:4px 12px 8px;display:flex;flex-direction:column;gap:18px;max-width:800px;margin:0 auto}
+.fc-card{background:var(--card);border:2px solid var(--line);border-radius:16px;overflow:hidden}
+.fc-head{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:2px solid rgba(245,183,0,.35)}
+.fc-dot{width:30px;height:30px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;color:#14112b;border:2px solid #fff}
+.fc-name{font-family:var(--disp);font-size:19px;line-height:1.15;color:#fff}
+.fc-name small{display:block;font-family:var(--font);font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.fc-title{margin-left:auto;text-align:right;font-size:12.5px;font-weight:800;color:var(--gold2);max-width:46%}
+.fc-card img{display:block;width:100%;height:auto}
+
+/* ---------- footer ---------- */
+footer{margin-top:10px;border-top:2px solid var(--line);background:#0b0919;padding:18px 16px calc(26px + env(safe-area-inset-bottom,0px))}
+.fwrap{max-width:800px;margin:0 auto}
+.notice{border:2px solid rgba(110,236,255,.4);background:rgba(110,236,255,.07);border-radius:14px;padding:12px 14px;font-size:12.5px;line-height:1.65;color:#d9f6ff}
+.notice b{color:var(--cyan)}
+.notice p{margin:0}
+.notice p+p{margin-top:6px;color:#b9c9e6}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 10px}
+.foot-links a{flex:1 1 150px;text-decoration:none;text-align:center;border:2px solid var(--line);border-radius:12px;padding:10px 8px;font-weight:800;font-size:13.5px;background:rgba(255,255,255,.04);color:#fff}
+.foot-links a span{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-top:2px}
+.copy{color:#8f89bb;font-size:11.5px;line-height:1.6;text-align:center}
+.top-btn{position:fixed;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:60;width:46px;height:46px;border-radius:50%;border:2px solid var(--gold);background:rgba(20,17,43,.92);color:var(--gold2);font-weight:900;font-size:12px;display:none}
+.top-btn.show{display:block}
+@media (min-width:820px){
+  .ep-head h1{font-size:32px}
+  .brand .title{font-size:24px}
+}
+</style>
+</head>
+<body>
+<header id="top">
+  <div class="bar">
+    <a class="brand" href="./" aria-label="SPOILED ROTTEN 웹툰관">
+      <span class="kicker">SPOILED ROTTEN</span>
+      <span class="title"><span id="brand-title">편하게 살았겠지</span><em id="brand-em">웹툰관</em></span>
+    </a>
+    <div class="lang" role="group" aria-label="Language / 언어">
+      <button type="button" id="btn-ko" data-lang="ko" class="active" aria-pressed="true">한국어</button>
+      <button type="button" id="btn-en" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button type="button" class="tab active" id="tab-ep01" data-tab="ep01" role="tab" aria-selected="true">1화 웹툰</button>
+    <button type="button" class="tab" id="tab-fourcut" data-tab="fourcut" role="tab" aria-selected="false">캐릭터 4컷 <span>5편</span></button>
+  </nav>
+</header>
+
+<main>
+  <section class="panel active" id="panel-ep01" role="tabpanel" aria-labelledby="tab-ep01">
+    <div class="ep-head">
+      <div class="ep-badge" id="ep-badge">EP. 01</div>
+      <h1 id="ep-title">웰컴 투 컴포트 존</h1>
+      <p class="ep-sub" id="ep-sub">우주 최고 재벌 5남매, 통째로 지구 유배. 능력 봉인, 통장 0원, 27일 뒤 월세 1,450달러.</p>
+      <div class="chips">
+        <span class="chip" id="chip-age">전체이용가</span>
+        <span class="chip alt" id="chip-cuts">10컷</span>
+        <span class="chip alt" id="chip-scroll">세로 스크롤</span>
+      </div>
+    </div>
+    <div class="strip" id="strip"></div>
+    <div class="endcard">
+      <h2 id="end-title">다음 화 — 오전 6시 59분</h2>
+      <p id="end-sub">매일 아침 6시 59분, 다섯 손목에서 동시에 울린다.</p>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-fourcut" role="tabpanel" aria-labelledby="tab-fourcut">
+    <div class="ep-head">
+      <div class="ep-badge">4-CUT</div>
+      <h1 id="fc-h1">캐릭터 4컷 만화 5편</h1>
+      <p class="ep-sub" id="fc-sub">다섯 남매의 개성이 4컷 만에 터지는 짧고 웃긴 코믹 스트립.</p>
+    </div>
+    <div class="fc-list" id="fc-list"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="fwrap">
+    <div class="notice" id="notice">
+      <p><b>AI 제작 고지</b> — 이 만화는 장형민 작가의 원작·각본·연출을 바탕으로 생성형 AI 이미지 도구를 활용해 제작되었습니다. 말풍선·대사·편집은 직접 작업했습니다.</p>
+      <p lang="en">Created with generative AI art tools based on original story, script, and direction by Jang Hyungmin. Dialogue, lettering and editing are handmade.</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://www.youtube.com/@SpoiledRottenOfficial" target="_blank" rel="noopener">SPOILED ROTTEN Official<span id="lnk-yt">유튜브 · 예고편 · 쇼츠</span></a>
+      <a href="../" target="_blank" rel="noopener">SPOILED ROTTEN 게임<span id="lnk-game">행성 합체 퍼즐 (무료)</span></a>
+    </div>
+    <div class="copy">
+      <div id="copy-1">© 2026 장형민 (Jang Hyungmin). All rights reserved. · 원작·각본·연출 장형민</div>
+      <div>jangh0232-oss.github.io/spoiled/webtoon/</div>
+    </div>
+  </div>
+</footer>
+<button type="button" class="top-btn" id="topBtn" aria-label="Back to top">TOP</button>
+
+<script>
+(function(){
+  "use strict";
+  var SLICES = {"ko": [{"src": "assets/ep01/ko/01_ko.jpg", "w": 800, "h": 711}, {"src": "assets/ep01/ko/02_ko.jpg", "w": 800, "h": 711}, {"src": "assets/ep01/ko/03_ko.jpg", "w": 800, "h": 1067}, {"src": "assets/ep01/ko/04_ko.jpg", "w": 800, "h": 1067}, {"src": "assets/ep01/ko/05_ko.jpg", "w": 800, "h": 1067}, {"src": "assets/ep01/ko/06_ko.jpg", "w": 800, "h": 1067}, {"src": "assets/ep01/ko/07_ko.jpg", "w": 800, "h": 711}, {"src": "assets/ep01/ko/08_ko.jpg", "w": 800, "h": 711}, {"src": "assets/ep01/ko/09_ko.jpg", "w": 800, "h": 1067}, {"src": "assets/ep01/ko/10_ko.jpg", "w": 800, "h": 1067}, {"src": "assets/ep01/ko/11_ko.jpg", "w": 800, "h": 1067}, {"src": "assets/ep01/ko/12_ko.jpg", "w": 800, "h": 903}, {"src": "assets/ep01/ko/13_ko.jpg", "w": 800, "h": 904}], "en": [{"src": "assets/ep01/en/01_en.jpg", "w": 800, "h": 711}, {"src": "assets/ep01/en/02_en.jpg", "w": 800, "h": 711}, {"src": "assets/ep01/en/03_en.jpg", "w": 800, "h": 1067}, {"src": "assets/ep01/en/04_en.jpg", "w": 800, "h": 1067}, {"src": "assets/ep01/en/05_en.jpg", "w": 800, "h": 1067}, {"src": "assets/ep01/en/06_en.jpg", "w": 800, "h": 1067}, {"src": "assets/ep01/en/07_en.jpg", "w": 800, "h": 711}, {"src": "assets/ep01/en/08_en.jpg", "w": 800, "h": 711}, {"src": "assets/ep01/en/09_en.jpg", "w": 800, "h": 1067}, {"src": "assets/ep01/en/10_en.jpg", "w": 800, "h": 1067}, {"src": "assets/ep01/en/11_en.jpg", "w": 800, "h": 1067}, {"src": "assets/ep01/en/12_en.jpg", "w": 800, "h": 903}, {"src": "assets/ep01/en/13_en.jpg", "w": 800, "h": 904}]};
+  var FC = [
+    {key:'vex',  color:'#F5B700', num:'1', ko:{name:'벡스', desc:"벡슬리언 '벡스' · 장남 · 거짓말하면 금빛", title:'거울아, 거울아'}, en:{name:'VEX', desc:'Vexillion "Vex" · big brother · blushes gold when he lies', title:'Mirror, Mirror'}},
+    {key:'xan',  color:'#E63946', num:'2', ko:{name:'잔',   desc:"잔드라 '잔' · 괴력 공주 · 팔이 네 개", title:'싸워! 이게 내 사랑 표현이야'}, en:{name:'XAN', desc:'Xandra "Xan" · super-strong princess · four arms', title:"Fight Me. It's How I Show Love."}},
+    {key:'zim',  color:'#00B4D8', num:'3', ko:{name:'짐',   desc:"지미엘 '짐' · 세 눈 탐정 · 기록 담당", title:'기록에 남깁니다'}, en:{name:'ZIM', desc:'Zimiel "Zim" · three-eyed narrator · keeps the record', title:'For the Record'}},
+    {key:'lulu', color:'#52B788', num:'4', ko:{name:'루루', desc:"루메니아 '루루' · 식물 정보통 공주", title:'재채기 한 번'}, en:{name:'LULU', desc:'Lumenia "Lulu" · plant-gossip princess', title:'One Little Sneeze'}},
+    {key:'nyx',  color:'#9B5DE5', num:'5', ko:{name:'닉스', desc:'닉스 · 11살 공허 아기 · 뭐든 먹는다', title:'배고픈 주머니'}, en:{name:'NYX', desc:'Nyx · eleven-year-old void baby · eats anything', title:'The Hungry Pocket'}}
+  ];
+  var T = {
+    ko: {
+      brand:'편하게 살았겠지', brandEm:'웹툰관',
+      tab1:'1화 웹툰', tab2:'캐릭터 4컷', tab2s:'5편',
+      epTitle:'웰컴 투 컴포트 존',
+      epSub:'우주 최고 재벌 5남매, 통째로 지구 유배. 능력 봉인, 통장 0원, 27일 뒤 월세 1,450달러.',
+      chips:['전체이용가','10컷','세로 스크롤'],
+      endTitle:'다음 화 — 오전 6시 59분',
+      endSub:'매일 아침 6시 59분, 다섯 손목에서 동시에 울린다.',
+      fcH1:'캐릭터 4컷 만화 5편',
+      fcSub:'다섯 남매의 개성이 4컷 만에 터지는 짧고 웃긴 코믹 스트립. (전체이용가)',
+      yt:'유튜브 · 예고편 · 쇼츠', game:'행성 합체 퍼즐 (무료)',
+      copy:'© 2026 장형민 (Jang Hyungmin). All rights reserved. · 원작·각본·연출 장형민',
+      docTitle:'편하게 살았겠지 / SPOILED ROTTEN — 웹툰관',
+      more:'4컷 더 보기: 캐릭터 4컷 탭 →'
+    },
+    en: {
+      brand:'SPOILED ROTTEN', brandEm:'Webtoon',
+      tab1:'EP.1 Webtoon', tab2:'4-Panel Comics', tab2s:'5 strips',
+      epTitle:'Welcome to the Comfort Zone',
+      epSub:'Five billionaire alien heirs get grounded on Earth: powers sealed, bank account $0, rent $1,450 due in 27 days.',
+      chips:['All Ages','10 cuts','Vertical scroll'],
+      endTitle:'NEXT — 6:59 A.M.',
+      endSub:'Every morning at 6:59, all five wrists ring at once.',
+      fcH1:'Character 4-Panel Comics (5)',
+      fcSub:'Quick, silly strips where each of the five siblings gets one big punchline. (All Ages)',
+      yt:'YouTube · trailer · shorts', game:'Planet Merge puzzle (free)',
+      copy:'© 2026 Jang Hyungmin. All rights reserved. · Story, script & direction: Jang Hyungmin',
+      docTitle:'SPOILED ROTTEN — Webtoon',
+      more:'More on the 4-Panel tab →'
+    }
+  };
+  var state = {lang:'ko', tab:'ep01'};
+  var strip = document.getElementById('strip');
+  var fcList = document.getElementById('fc-list');
+
+  function buildStrip(lang){
+    var frag = document.createDocumentFragment();
+    var arr = SLICES[lang];
+    for (var i=0;i<arr.length;i++){
+      var s = arr[i];
+      var img = document.createElement('img');
+      img.src = s.src;
+      img.width = s.w; img.height = s.h;
+      img.alt = (lang==='ko' ? '1화 웹툰 ' : 'Episode 1 webtoon ') + (i+1) + '/' + arr.length;
+      img.decoding = 'async';
+      if (i > 1) img.loading = 'lazy';
+      frag.appendChild(img);
+      if (i === 1 || i === 6) { var g = document.createElement('div'); g.className='gap'; frag.appendChild(g); }
+    }
+    strip.textContent = '';
+    strip.appendChild(frag);
+  }
+  function buildFourcut(lang){
+    fcList.textContent = '';
+    FC.forEach(function(c){
+      var d = c[lang];
+      var card = document.createElement('div'); card.className='fc-card';
+      var head = document.createElement('div'); head.className='fc-head';
+      var dot = document.createElement('div'); dot.className='fc-dot'; dot.style.background = c.color; dot.textContent = c.num;
+      var nm = document.createElement('div'); nm.className='fc-name';
+      nm.textContent = d.name;
+      var sm = document.createElement('small'); sm.textContent = d.desc; nm.appendChild(sm);
+      var tt = document.createElement('div'); tt.className='fc-title'; tt.textContent = d.title;
+      head.appendChild(dot); head.appendChild(nm); head.appendChild(tt);
+      var img = document.createElement('img');
+      img.src = 'assets/4cut/' + c.key + '_' + lang + '.jpg';
+      img.width = 900; img.height = 1125;
+      img.alt = d.name + ' — ' + d.title;
+      img.loading = 'lazy'; img.decoding = 'async';
+      card.appendChild(head); card.appendChild(img);
+      fcList.appendChild(card);
+    });
+  }
+  function applyLang(lang){
+    state.lang = lang;
+    var t = T[lang];
+    document.documentElement.lang = lang;
+    document.title = t.docTitle;
+    document.getElementById('brand-title').textContent = t.brand;
+    document.getElementById('brand-em').textContent = t.brandEm;
+    document.getElementById('tab-ep01').textContent = t.tab1;
+    var t2 = document.getElementById('tab-fourcut');
+    t2.textContent = t.tab2 + ' ';
+    var sp = document.createElement('span'); sp.textContent = t.tab2s; t2.appendChild(sp);
+    document.getElementById('ep-title').textContent = t.epTitle;
+    document.getElementById('ep-sub').textContent = t.epSub;
+    document.getElementById('chip-age').textContent = t.chips[0];
+    document.getElementById('chip-cuts').textContent = t.chips[1];
+    document.getElementById('chip-scroll').textContent = t.chips[2];
+    document.getElementById('end-title').textContent = t.endTitle;
+    document.getElementById('end-sub').textContent = t.endSub;
+    document.getElementById('fc-h1').textContent = t.fcH1;
+    document.getElementById('fc-sub').textContent = t.fcSub;
+    document.getElementById('lnk-yt').textContent = t.yt;
+    document.getElementById('lnk-game').textContent = t.game;
+    document.getElementById('copy-1').textContent = t.copy;
+    document.getElementById('btn-ko').classList.toggle('active', lang==='ko');
+    document.getElementById('btn-en').classList.toggle('active', lang==='en');
+    document.getElementById('btn-ko').setAttribute('aria-pressed', lang==='ko');
+    document.getElementById('btn-en').setAttribute('aria-pressed', lang==='en');
+    buildStrip(lang);
+    buildFourcut(lang);
+  }
+  function applyTab(tab){
+    state.tab = tab;
+    document.getElementById('panel-ep01').classList.toggle('active', tab==='ep01');
+    document.getElementById('panel-fourcut').classList.toggle('active', tab==='fourcut');
+    var a = document.getElementById('tab-ep01'), b = document.getElementById('tab-fourcut');
+    a.classList.toggle('active', tab==='ep01'); b.classList.toggle('active', tab==='fourcut');
+    a.setAttribute('aria-selected', tab==='ep01'); b.setAttribute('aria-selected', tab==='fourcut');
+    window.scrollTo(0,0);
+  }
+  document.getElementById('btn-ko').addEventListener('click', function(){ applyLang('ko'); });
+  document.getElementById('btn-en').addEventListener('click', function(){ applyLang('en'); });
+  document.getElementById('tab-ep01').addEventListener('click', function(){ applyTab('ep01'); });
+  document.getElementById('tab-fourcut').addEventListener('click', function(){ applyTab('fourcut'); });
+  var topBtn = document.getElementById('topBtn');
+  window.addEventListener('scroll', function(){
+    topBtn.classList.toggle('show', window.scrollY > 600);
+  }, {passive:true});
+  topBtn.addEventListener('click', function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+
+  var initial = (location.hash === '#4cut') ? 'fourcut' : 'ep01';
+  applyLang('ko');
+  applyTab(initial);
+})();
+</script>
+</body>
+</html>
