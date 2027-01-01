@@ -84,4 +84,5 @@ $('delete').onclick=()=>{try{localStorage.removeItem('fortune-orchard-birth');$(
 $('dailyDate').onchange=renderDaily;$('compareForm').onsubmit=e=>{e.preventDefault();try{current=make('a');second=make('b');$('compareError').textContent='';renderLife();renderDaily();renderCompare()}catch(err){second=null;$('compareOutput').innerHTML='';$('compareError').textContent=msg(err)}};
 try{let s=localStorage.getItem('fortune-orchard-birth');if(s){fill('a',JSON.parse(s));current=make('a');renderLife();$('saveStatus').textContent=D.saved}}catch{}
 renderDaily();
-</script></body></html>
+</script><script src="../feedback.js?v=1" defer data-game="fortune-orchard"></script>
+</body></html>
