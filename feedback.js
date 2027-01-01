@@ -57,7 +57,17 @@
     'arcana-world': 'ARCANA WORLD',
     'fortune-orchard': '운수정원 (Fortune Orchard)',
     'rent-rush': 'Rent Rush',
-    'webtoon': 'SPOILED ROTTEN 웹툰관'
+    'webtoon': 'SPOILED ROTTEN 웹툰관',
+    'smartcalcs-home': 'SmartCalcs',
+    'hourly-pay': 'Hourly Pay Calculator',
+    'rental-yield': 'Rental Yield Calculator',
+    'trucking-cpm': 'Trucking Cost Per Mile Calculator',
+    'freelancer-tax': 'Freelancer Tax Calculator',
+    'import-duty': 'Import Duty Calculator',
+    'ai-pricing': 'AI Tool Pricing Calculator',
+    'creator-payout': 'Creator & Publishing Payout Calculator',
+    'used-cars': 'Used Car Hub (TCO Calculator)',
+    'today': '오늘한눈 (DaySnap)'
   };
 
   function cleanTitle(t) {
@@ -94,6 +104,8 @@
   }
   var lang = pickLang();
   var S = T[lang] || T.en;
+  var IS_TOOL = /^(smartcalcs-home|hourly-pay|rental-yield|trucking-cpm|freelancer-tax|import-duty|ai-pricing|creator-payout|used-cars)$/.test(gameId);
+  if (IS_TOOL) { S = {}; for (var tk in T[lang] || T.en) { S[tk] = (T[lang] || T.en)[tk]; } S.note = (lang === 'ko') ? '보낸 내용은 이 도구를 고치는 데만 씁니다.' : 'Used only to improve this tool.'; }
   function fmt(s, g) { return s.replace('{g}', g || ''); }
 
   /* ---------- 스타일 (Shadow DOM 으로 게임 CSS와 격리) ---------- */
