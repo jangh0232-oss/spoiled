@@ -1583,15 +1583,16 @@ function syncHud(){
   $('doneVal').textContent=completedCount()+'/'+colors;
   $('startInfo').textContent=s.startInfo(stageNo, colors);
   var busy=mode==='ready'||mode==='paused'||mode==='pouring'||mode==='won';
+  var badgeOff=mode==='ready'||mode==='won';
   var ub=$('undoBadge');
   if(undoCredits>0){ ub.textContent=String(undoCredits); } else { ub.textContent=s.ad; }
-  ub.hidden=busy;
+  ub.hidden=badgeOff;
   $('btnUndo').classList.toggle('on', undoCredits>0);
   $('btnUndo').disabled = rewardBusy||busy;
   $('btnHint').disabled = rewardBusy||busy||mode==='stuck';
-  $('hintBadge').hidden = busy||mode==='stuck';
+  $('hintBadge').hidden = badgeOff||mode==='stuck';
   $('btnBottle').disabled = rewardBusy||busy||extraBottles>=2;
-  $('bottleBadge').hidden = busy||extraBottles>=2;
+  $('bottleBadge').hidden = badgeOff||extraBottles>=2;
   $('btnRestart').disabled = rewardBusy||mode==='paused'||mode==='pouring'||mode==='ready';
   $('btnNext').disabled = rewardBusy;
   $('btnReplay').disabled = rewardBusy;
