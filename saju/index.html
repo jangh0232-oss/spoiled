@@ -858,6 +858,7 @@ C.ui = {
   wipe: { ko: '저장된 생년월일 지우기', en: 'Delete saved birth date' },
   wiped: { ko: '이 기기에 저장된 생년월일을 지웠어요.', en: 'Saved birth date deleted from this device.' },
   version: { ko: '운수정원 v2.1', en: 'Fortune Orchard v2.1' },
+  statsNote: { ko: '익명 방문 통계(GoatCounter, 쿠키 없음)', en: 'Anonymous visit stats (GoatCounter, no cookies)' },
   gate: { ko: '화면을 불러오지 못했어요. 앱을 완전히 껐다가 다시 열어 주세요.', en: 'Could not load the screen. Please close and reopen the app.' },
   seal: { ko: '運', en: '運' },
   ganjiToday: { ko: '오늘 일진', en: "Today's day pillar" },
@@ -1037,7 +1038,7 @@ C.ui = {
       '<div class="lnk"><a href="' + privHref + '" data-act="privacy">' + T(C.ui.privacy) + '</a>' +
       (inApp ? '<button type="button" data-act="adsettings">' + T(C.ui.adsBtn) + '</button>' : '') +
       '<button type="button" data-act="wipe">' + T(C.ui.wipe) + '</button></div>' +
-      '<p class="ver">' + T(C.ui.version) + '</p>' +
+      '<p class="ver">' + T(C.ui.version) + (inApp ? '' : ' · ' + T(C.ui.statsNote)) + '</p>' +
       '</div></footer>';
   }
 
@@ -1658,5 +1659,7 @@ C.ui = {
 </script>
 <script>(function(){var g=document.getElementById('gate');if(!g)return;if(window.__SAJU_OK__){g.className='gate hidden';}else{g.className='gate';g.innerHTML='<b>운수정원</b>'+(window.__SAJU_GATE_MSG__||'화면을 불러오지 못했어요. 앱을 완전히 껐다가 다시 열어 주세요.');}})();</script>
 <script src="../feedback.js?v=1" defer data-game="fortune-orchard"></script>
+<!-- 익명 방문 통계(GoatCounter, 쿠키 없음) — 웹 페이지에만 적용, Android 앱 자산에서는 build.py가 제거 -->
+<script data-goatcounter="https://jangh0232.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
