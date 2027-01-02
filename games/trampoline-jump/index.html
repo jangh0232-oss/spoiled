@@ -2106,7 +2106,8 @@ window.__TRAMP__={
   _testFall:function(){ if(mode==='playing') doFall(); return this.state(); },
   _testSetSibling:function(i){ sibling=clamp(Math.floor(Number(i)||0),0,4); state.sibling=sibling; saveState(); syncCharUI(); syncHud(); return this.state(); },
   _testGrant:function(t,n){ if(TOOL_TYPES.indexOf(t)>=0){ state.tools[t]=(state.tools[t]||0)+Math.max(0,Math.floor(n)||0); saveState(); autoSelectTool(); buildToolButtons(); syncHud(); } return this.state(); },
-  _testSetTool:function(t){ if(TOOL_TYPES.indexOf(t)>=0){ state.selTool=t; saveState(); buildToolButtons(); syncHud(); } return this.state(); }
+  _testSetTool:function(t){ if(TOOL_TYPES.indexOf(t)>=0){ state.selTool=t; saveState(); buildToolButtons(); syncHud(); } return this.state(); },
+  portrait:function(i,size){ return portraitDataURL(clamp(Math.floor(Number(i)||0),0,4), Math.max(64, Math.min(1024, Math.floor(Number(size)||256)))); }
 };
 
 /* ============================== boot ============================== */
