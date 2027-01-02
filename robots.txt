@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jangh0232-oss.github.io/spoiled/sitemap.xml
