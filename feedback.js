@@ -29,6 +29,7 @@
   /* ---------- 게임 이름 (응답의 '게임/Game' 값과 위젯 제목에 사용) ---------- */
   var GAMES = {
     'planet-merge': '행성 합체',
+    'trampoline-jump': '트램펄린 점프',
     'potion-sort': '별빛 포션 정렬',
     'star-stacker': '별빛 탑 쌓기',
     'cosmic-match3': '코스믹 3매치',
