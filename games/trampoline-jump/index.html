@@ -709,7 +709,7 @@ var STR={
     helpNote:'5남매마다 특기가 달라요. 벡스=코인 2배, 잔=바운스 강화, 짐=에어 점프, 루루=낙하 완만, 닉스=미니 자석.',
     dialogClose:'확인',
     cpKicker:function(m){ return m+' m 달성!'; },
-    cpTitle:function(name, toolName, bonus){ return name+'와 교대! 🎁 '+toolName+' +1 · 코인 +'+bonus; },
+    cpTitle:function(name, toolName, bonus, si){ return name+KO_WA[si]+' 교대! 🎁 '+toolName+' +1 · 코인 +'+bonus; },
     airJump:'에어 점프!',
     overKicker:'GAME OVER',
     overNewBest:'NEW BEST!',
@@ -764,7 +764,7 @@ var STR={
     helpNote:'Each sibling has a perk. Vex = coins ×2, Xan = stronger bounce, Zim = air jump, Lulu = slow fall, Nyx = mini magnet.',
     dialogClose:'Got it',
     cpKicker:function(m){ return m+' m reached!'; },
-    cpTitle:function(name, toolName, bonus){ return 'Baton to '+name+'! 🎁 '+toolName+' +1 · Coins +'+bonus; },
+    cpTitle:function(name, toolName, bonus, si){ return 'Baton to '+name+'! 🎁 '+toolName+' +1 · Coins +'+bonus; },
     airJump:'Air jump!',
     overKicker:'GAME OVER',
     overNewBest:'NEW BEST!',
@@ -797,6 +797,7 @@ var lang='ko';
 
 /* ============================== constants ============================== */
 var SIB_IDS=['vex','xan','zim','lulu','nyx'];
+var KO_WA=['와','과','과','와','와']; /* 벡스와·잔과·짐과·루루와·닉스와 */
 var TOOL_TYPES=['magnet','shield','jet','gold'];
 var TOOL_ICON={magnet:'🧲', shield:'🛡', jet:'🚀', gold:'🌟'};
 var GRAV=1900, BOUNCE_V=760, SPRING_MULT=1.62, BOOST_MULT=2.15, JET_V=1450, PX_PER_M=8;
@@ -1398,7 +1399,7 @@ function doCheckpoint(cp){
   state.sibling=sibling;
   autoSelectTool();
   saveState();
-  showBanner(STR[lang].cpKicker(cp), STR[lang].cpTitle(STR[lang].charNames[sibling], STR[lang].toolNames[toolIdx(tool)], bonus*mult));
+  showBanner(STR[lang].cpKicker(cp), STR[lang].cpTitle(STR[lang].charNames[sibling], STR[lang].toolNames[toolIdx(tool)], bonus*mult, sibling));
   confetti();
   addFloat(hero.x, hero.wy+34, '🎁 '+STR[lang].toolNames[toolIdx(tool)]+' +1', '#ffd35c');
   sfx('checkpoint');
